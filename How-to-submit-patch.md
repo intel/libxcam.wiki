@@ -21,6 +21,7 @@
 1. Go to github home, create 'pull request'
 1. Wait for review, If accepted, maintainer would merge to upstream; else, continue edit patch
 
+#### How to sync up local repo with upstream
 * Every time, before edit source code, run <BR>
       `git fetch upstream` <BR>
       `git rebase upstream` <BR>
