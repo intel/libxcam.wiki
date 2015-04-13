@@ -24,3 +24,12 @@
 * Every time, before edit source code, run <BR>
       `git fetch upstream` <BR>
       `git rebase upstream` <BR>
+* If there's conflicts but you are sure can be fixed. try to edit conflict files, then<BR>
+      `git add  xxxx`  # xxxx means conflict files<BR>
+      `git rebase --continue`
+
+* If maintainer fixed your patch. Try <BR>
+      `git fetch upstream` <BR>
+      `git format-patch -2` #backup your local patches, 2 means there are 2 local patches to backup  <BR>
+      `git reset --hard upstream/master ` # be careful of --hard, this may reset all your local patches. that's why need to backup at first <BR>
+      `git am 000*.patch ` # to restore you local patches, if there's conflicts, try to fix.
