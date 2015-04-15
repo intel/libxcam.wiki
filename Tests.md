@@ -19,6 +19,12 @@
          ./test-device-manager -m mmap -s -n 30 -f NV12 -d video
          ./test-device-manager -m mmap -s -n 30 -f BA10 -d still
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still
+     local display with CL image process
+
+         ./test-device-manager -f BA10 -m dma -c -d still -p
+     local display with isp process
+
+         ./test-device-manager -f YUYV -m dma -d video -p
 
 1. cl feature tests  <BR>
    Options:
