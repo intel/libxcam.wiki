@@ -3,7 +3,7 @@
 
           ./test-device-manager [-a analyzer] -m [mem_type] [-s] [-f format]
              -a analyzer  specify a analyzer
-                          select from [simple, aiq], default is [simple]
+                          select from [simple, aiq, dynamic], default is [simple]
              -m mem_type  specify video memory type
                           mem_type select from [dma, mmap], default is [mmap]
              -s           save file to capture_buffer.raw
@@ -21,10 +21,10 @@
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still
      local display with CL image process
 
-         ./test-device-manager -f BA10 -m dma -c -d still -p
+         ./test-device-manager -f BA10 -m dma -c -d still -p -a dynamic
      local display with isp process
 
-         ./test-device-manager -f YUYV -m dma -d video -p
+         ./test-device-manager -f YUYV -m dma -d video -p -a aiq
 
 1. cl feature tests  <BR>
    Options:
