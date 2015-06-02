@@ -6,5 +6,6 @@
         --enable-gst            enable gstreamer plugin build, [default=no]
         --enable-aiq            enable Aiq 3A algorithm build, [default=no]
         --enable-libcl          enable libcl ima
+        --enable-3alib          enable 3A lib build, [default=no]
 
 * `make && make install`
