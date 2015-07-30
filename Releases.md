@@ -1,5 +1,8 @@
-# libxcam 0.2 release
+# libxcam 0.2.0 release
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+
+0.2.0 release branch: [github 0.2.0 branch](https://github.com/01org/libxcam/tree/0.2.0)
+
 ## 0.2 features
 ### Basic pipeline
 * **Statistic info extraction**
