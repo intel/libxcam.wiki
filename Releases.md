@@ -8,7 +8,6 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
 * **Statistic info extraction**
 
 It defines standard statistics info APIs for external users. 
-Separate raw bayer image into 16x16 blocks, calculate statistics of average R, Gr, Gb, B color channels and average Luma in each block  which can be used for auto exposure and auto white balance analysis.
 
 * **Customized 3A reference code**
 
@@ -26,8 +25,6 @@ Demosaic Raw bayer format into any collection of RGBA/RGBx (8bit/16bit) pixel im
 
 This module includes 2 parts: Black Level Correction and normalization. 
 The coming image data no matter what format it is, do the black level correction first, and then transform to 16bit. 
-And the algorithm is different between 10bit and 12bit to transform to 16bit. From 10bit to 16bit, just shift left 6 bits. 
-For 12bit of sony IMX185, since the current supported 12bit data is the output of build-in WDR, the 12bit to 16bit decompression follows the build-in WDR compression algorithm.
 
 * **White balance** 
 
@@ -77,40 +74,15 @@ DPC is performed on bayer data for defect pixel detection and correction. 4 para
 
 * **Temporal Noise Reduction (TNR)**
 
-	**_filtering is implemented at RGB & YUV domain:_**
-
-	 a. At YUV domain apply a temporal IIR filter, which uses its previous output frame as one of the inputs. The new output is again stored to the delay buffer for the next frame.
-
-	output^(i, j, k) = |1- a(i, j, k)| * output^(i, j, k-1) + a(i, j, k) * input(i, j, k)
-
-	 b. At RGB domain buffering 3 frames to do average filtering
-
-	output^(i, j, k) = a(i, j, k-2) * input(i, j, k-2) + a(i, j, k-1) * input(i, j, k-1) + a(i, j, k) * input(i, j, k)
-
-	**_Merits and demerits of TNR_**
-
-	a. In general, magnitude of noise fluctuation drops by the square root of the number of images averaged, so average 4 images could cut the noise magnitude in half.
-
-	b. Image details can be preserved greatly using temporal filtering.
-
-	c. The image may be heavily degraded by motion blur.
-
-	**_TNR filtering based on motion detect_**
-
-	a. The motion of image sequence can be measured by calculating the correlations of adjacent images’ vertical & horizontal histogram vectors
-	b. To avoid motion blur, when detect image motion between adjacent frames, assign a low TNR gain or just skip TNR filtering for the particular frames.
-
+Temporal video denoising method provides the best image quality especially in low light. In this method, noise between frames is reduced.
+	
 * **YEENR**
 
 It’s based on Y plane of YUV color space. It operates noise reduction and edge enhancement.
-It will choose 5*5 pixels around the target pixel, and then calculate the horizontally, verticallyand no direction gradient. According to the gradient value, choose corresponding Laplace operator to implement noise reduction and edge enhancement.
 
 * **SNR**
 
 Simple Noise Reduction is using the average filtering refer to the 9 pixels nearby, including the pixel itself. And it is performed on RGBA color space.
-
-       Pixel_out =  (pixel_in(x-1, y-1) + pixel_in(x, y-1) + pixel_in(x+1, y-1) + pixel_in(x-1, y) + pixel_in(x, y) + pixel_in(x+1, y) + pixel_in(x-1, y+1) + pixel_in(x, y+1) + pixel_in(x+1, y+1)) / 9
-
 
 * **Bi-lateral Noise Reduction**
 
