@@ -38,13 +38,11 @@ It’s gamma adjustment, to change the pixel’s RGB value to the new RGB value 
 
 It divided UV axis to 16 different UV areas. According to this pixel’s UV value, choose the corresponding UV area’s  macc table coefficient, and calculate the new UV value.
 
-* **Color effect applying** 
+* **Color effect applying and color space conversion** 
 
-It uses color matrix to support rgb to yuv and color effect. It’s use for the coefficient adjustment when converting RGB to NV12.
+Color effect applying uses color matrix to support rgb to yuv and color effect. It’s use for the coefficient adjustment when converting RGB to NV12.
 
-* **Color space conversion**
-
-It’s the different color space conversion. It includes rgb2nv12，rgb2lab，rgb64torgb32，nv12torgb，yuyv2rgb。
+Color space conversion provides the different color space conversion. It includes rgb2nv12，rgb2lab，rgb64torgb32，nv12torgb，yuyv2rgb。
 
 * **local preview** 
 
