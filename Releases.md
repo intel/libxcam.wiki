@@ -1,7 +1,12 @@
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
 #libxcam 0.2.1 release
+libxcam 0.2.1 mainly provided some performance tuning fixes and ability to work with intel's new 3A library.
 
-libxcam 0.2.1 provides combined cl kernel for basic pipeline(blc, 3a-stats, wb, gamma, demosaic, macc, csc) which can save the IO bandwidth.
+lixcam 0.2.1 release link: [libxcam 0.2.1 release](https://github.com/01org/libxcam/releases/tag/release_0.2.1)
+
+## 0.2.1 detailed features
+
+libxcam 0.2.1 provided combined cl kernel for basic pipeline(blc, 3a-stats, wb, gamma, demosaic, macc, csc) which can save the IO bandwidth.
 
 libxcam 0.2.1 provided the async processing and tiling surface operation.
 
@@ -13,7 +18,7 @@ libxcam 0.2.0 provided the basic and advanced features for image capturing and p
 
 0.2.0 release branch: [github 0.2.0 branch](https://github.com/01org/libxcam/tree/0.2.0)
 
-## 0.2 features
+## 0.2.0 detailed features
 ### Basic pipeline
 * **Statistic info extraction**
 
