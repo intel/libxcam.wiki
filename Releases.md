@@ -2,7 +2,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
 #libxcam 0.2.1 release
 libxcam 0.2.1 mainly provided some performance tuning fixes and ability to work with intel's new 3A library.
 
-lixcam 0.2.1 release link: [libxcam 0.2.1 release](https://github.com/01org/libxcam/releases/tag/release_0.2.1)
+libxcam 0.2.1 release link: [libxcam 0.2.1 release](https://github.com/01org/libxcam/releases/tag/release_0.2.1)
 
 ## 0.2.1 detailed features
 
