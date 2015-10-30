@@ -8,7 +8,8 @@ To register libxcam public maillist, please go to: https://lists.01.org/mailman/
 #### Framework Overview
 ![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20151010.png)
 
-## Dataflow Diagram
-![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_dataflow_20151010.png)
+
+#### LibXCam Dataflow Diagram
+![xcam dataflow](https://github.com/01org/libxcam/blob/master/doc/xcam_dataflow_20151010.png)
 
 
