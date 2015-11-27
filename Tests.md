@@ -25,6 +25,9 @@
      local display with isp process
 
          ./test-device-manager -f YUYV -m dma -d video -p -a aiq
+     local display with WDR on CL pipeline
+
+         ./test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --enable-wdr
 
 1. cl feature tests  <BR>
    Options:
@@ -40,4 +43,6 @@
    Example:
 
         ./test-cl-image -f BA10 -t demosaic -i capture_buffer.grbg  -o capture_buffer.rgba
+
+
         
