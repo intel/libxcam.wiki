@@ -1,5 +1,5 @@
 * `./autogen.sh`
-* `./configure [options]`  <BR>
+* `./configure [options]`
 
         --prefix=PREFIX         install architecture-independent files in PREFIX
                                 [/usr/local]
@@ -13,8 +13,14 @@
         --enable-3alib          enable 3A lib build, [default=no]
         --enable-smartlib       enable smart analysis lib build, [default=no
 
-   `Example:`
+   *Example:*
 
-        ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst --enable-drm --enable-libcl --enable-profiling --enable-smartlib
+        OCL:
+        ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst --enable-drm \
+              --enable-libcl --enable-profiling --enable-smartlib
+
+        ISP:
+        ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst --enable-drm \
+              --enable-libcl --enable-profiling --enable-smartlib
 
 * `make && make install`
