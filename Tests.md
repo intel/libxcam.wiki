@@ -42,17 +42,27 @@
 
              ./test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --enable-wdr
 
-1. **Cl feature tests**  <BR>
+2. **Gstreamer tests**  <BR>
+
+             gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 fake-input="capture_buffer.raw" \
+                 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 \
+                 rate-control=cbr ! fakesink
+
+3. **Cl feature tests**  <BR>
    Options:
 
         ./test-cl-image [-f format] -t type -i input -o output
-            -t type      specify image handler type
-                         select from [demo, blacklevel, defect, demosaic, csc, hdr]
-            -f format    specify a format
-                         select from [NV12, BA10]
-            -i input     specify input file path
-            -o output    specify output file path
-            -h           help
+             -t type      specify image handler type
+                          select from [demo, blacklevel, demosaic, tonemapping, csc, denoise, bayerpipe, yuvpipe]
+             -f input_format    specify a input format
+             -g output_format    specify a output format
+                          select from [NV12, BA10, RGBA, RGBA64]
+             -i input     specify input file path
+             -o output    specify output file path
+             -c csc_type  specify csc type, default:rgba2nv12
+                          select from [rgbatonv12, rgbatolab, rgba64torgba, yuyvtorgba, nv12torgba]
+             -b           enable bayer-nr, default: disable
+             -h           help
    Example:
 
         ./test-cl-image -f BA10 -t demosaic -i capture_buffer.grbg  -o capture_buffer.rgba
