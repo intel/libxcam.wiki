@@ -47,7 +47,7 @@
    Example:
 
              1). Capture a raw video stream
-                 # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
+                 ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
                  ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
                  ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
@@ -63,16 +63,14 @@
 
 2. **Gstreamer tests**  <BR>
 
-     1. Fakesink
+             1). Fakesink
+                 # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 fake-input="capture_buffer.raw" ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
-                gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 fake-input="capture_buffer.raw" ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
-
-     2. preview with raw file
-
+             2). preview with raw file
                 Command on Linux server:
-                  gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
+                # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
                 Command on device:
-                  gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.1" port=3000 blocksize=1024000
+                # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.1" port=3000 blocksize=1024000
 
 3. **Cl feature tests**  <BR>
    Options:
