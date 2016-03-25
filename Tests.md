@@ -1,6 +1,7 @@
 1. **ISP/3A tests**  <BR>
    Options:
 
+        ./test-device-manager -m [mem_type] [-f format] -c -d [cap_mode] -a [analyzer] -p
              -a analyzer   specify a analyzer
                            select from [simple, aiq, dynamic], default is [simple]
              -m mem_type   specify video memory type
