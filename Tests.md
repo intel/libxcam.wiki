@@ -1,5 +1,6 @@
 1. **ISP/3A tests**  <BR>
    Options:
+
              -a analyzer   specify a analyzer
                            select from [simple, aiq, dynamic], default is [simple]
              -m mem_type   specify video memory type
