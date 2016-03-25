@@ -1,7 +1,5 @@
 1. **ISP/3A tests**  <BR>
    Options:
-
-          ./test-device-manager [-a analyzer] -m [mem_type] [-s] [-f format] ......
              -a analyzer   specify a analyzer
                            select from [simple, aiq, dynamic], default is [simple]
              -m mem_type   specify video memory type
@@ -16,31 +14,51 @@
              -b brightness specify brightness level
                            brightness level select from [0, 256], default is [128]
              -i frame_save specify the frame count to save, default is 0 which means endless
-             -p            preview on local display
-             --usb         specify node for usb camera device, enables capture path through USB camera 
+             -p preview on local display
+             --usb          specify node for usb camera device, enables capture path through USB camera 
                            specify [/dev/video4, /dev/video5] depending on which node USB camera is attached
-             --resolution  specify the resolution of usb camera
+             --resolution   specify the resolution of usb camera
                            select from [1920x1080, 1280x720 ...], default is [1920x1080]
              -e display_mode    preview mode
                            select from [primary, overlay], default is [primary]
              --sync        set analyzer in sync mode
              -r raw_input  specify the path of raw image as fake source instead of live camera
              -h            help
+   CL features:
+             --capture capture_stage      specify the capture stage of image
+                           capture_stage select from [bayer, tonemapping], default is [tonemapping]
+             --hdr         specify hdr type, default is hdr off
+                           select from [rgb, lab]
+             --tnr         specify temporal noise reduction type, default is tnr off
+                           select from [rgb, yuv, both]
+             --wdr-mode    specify wdr mode. select from [gaussian, haleq]
+             --bilateral   enable bilateral noise reduction
+             --enable-snr  enable simple noise reduction
+             --enable-ee   enable YEENR
+             --enable-bnr  enable bayer noise reduction
+             --enable-dpc  enable defect pixel correction
+             --enable-retinex  enable retinex
+             --wavelet-mode  specify wavelet mode
+             --pipeline    pipe mode
+                           select from [basic, advance, extreme], default is [basic]
+             --disable-post disable cl post image processor
+
    Example:
      1. Capture a raw video stream
 
-             ./test-device-manager -m mmap -s -n 30 -f NV12 -d video
-             ./test-device-manager -m mmap -s -n 30 -f BA10 -d still
-             ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still
-     2. Local display with CL image process
+             ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
+             ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
+             ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
+     2. Local display with CL + CL-post image process
 
-             ./test-device-manager -f BA10 -m dma -c -d still -p -a dynamic
-     3. Local display with isp process
+             ./test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
+     3. Local display with isp + CL-post image process
 
-             ./test-device-manager -f YUYV -m dma -d video -p -a aiq
+             ./test-device-manager -m dma -f NV12 -d video -p -a aiq
      4. Local display with WDR on CL pipeline
 
-             ./test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --enable-wdr
+             ./test-device-manager -m dma -c -d still -f BA12 -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
+             ./test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
 
 2. **Gstreamer tests**  <BR>
 
