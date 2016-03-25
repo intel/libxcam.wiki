@@ -25,7 +25,6 @@
              --sync        set analyzer in sync mode
              -r raw_input  specify the path of raw image as fake source instead of live camera
              -h            help
-   CL features:
 
              --capture capture_stage      specify the capture stage of image
                            capture_stage select from [bayer, tonemapping], default is [tonemapping]
