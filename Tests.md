@@ -77,16 +77,20 @@
 
         ./test-cl-image [-f format] -t type -i input -o output
              -t type      specify image handler type
-                          select from [demo, blacklevel, demosaic, tonemapping, csc, denoise, bayerpipe, yuvpipe]
+	              select from [demo, blacklevel, defect, demosaic, tonemapping, csc, hdr, wb, denoise, gamma, snr, bnr, macc, ee, bayerpipe, yuvpipe, retinex, gauss, wavelet]
              -f input_format    specify a input format
              -g output_format    specify a output format
                           select from [NV12, BA10, RGBA, RGBA64]
              -i input     specify input file path
              -o output    specify output file path
+             -p count     specify cl kernel loop count
              -c csc_type  specify csc type, default:rgba2nv12
                           select from [rgbatonv12, rgbatolab, rgba64torgba, yuyvtorgba, nv12torgba]
+             -d hdr_type  specify hdr type, default:rgb
+                          select from [rgb, lab]
              -b           enable bayer-nr, default: disable
              -h           help
+
    Example:
 
         ./test-cl-image -f BA10 -t demosaic -i capture_buffer.grbg  -o capture_buffer.rgba
