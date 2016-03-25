@@ -45,7 +45,7 @@
              --disable-post disable cl post image processor
 
    Example:
-     1. Capture a raw video stream
+             1. Capture a raw video stream
 
              ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
              ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
