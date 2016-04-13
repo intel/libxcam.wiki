@@ -104,7 +104,7 @@
    Options:
         
        Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
-  Configurations:
+       Configurations:
              -a analyzer   specify a analyzer
                        select from [simple, aiq, dynamic], default is [simple]
              -m mem_type   specify video memory type
