@@ -43,16 +43,16 @@
           1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
 
-          2) haar-Wavelet preview
+          2) Haar-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
 
-          3) hat-Wavelet preview
+          3) Hat-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2
 
-          4) WDR-gaussian preview
+          4) Gaussian-WDR preview
            # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
 
-          5) WDR-haleq preview
+          5) Haleq-WDR preview
            # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
 
           6) Retinex preview
@@ -71,16 +71,16 @@
           1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -e overlay
 
-          2) haar-Wavelet preview
+          2) Haar-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -e overlay
 
-          3) hat-Wavelet preview
+          3) Hat-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -e overlay
 
-          4) WDR-gaussian preview
+          4) Gaussian-WDR preview
            # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -e overlay
 
-          5) WDR-haleq preview
+          5) Haleq-WDR preview
            # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -e overlay
 
           6) Retinex preview
@@ -99,22 +99,22 @@
           1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
 
-          2) haar-Wavelet preview
+          2) Haar-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -r capture_buffer_ba10.raw
 
-          3) hat-Wavelet preview
+          3) Hat-Wavelet preview
            # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -r capture_buffer_ba10.raw
 
-          4) WDR-gaussian preview
+          4) Gaussian-WDR preview
            # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -r capture_buffer_ba12.raw
 
-          5) WDR-haleq preview
+          5) Haleq-WDR preview
            # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -r capture_buffer_ba12.raw
 
           6) Retinex preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
 
-    1.4 Raw file grabbing test  <BR>
+    1.4 Raw file grabbing tests  <BR>
 
         1) BA10 format: 
          # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
@@ -133,7 +133,7 @@
    Options:
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
-             -t type      specify image handler type
+             -t type       specify image handler type
                            select from [demo, blacklevel, defect, demosaic, tonemapping, csc, hdr, wb, denoise, gamma, snr, bnr, macc, ee, bayerpipe, yuvpipe, retinex, gauss, wavelet-hat, wavelet-haar]
              -f input_format    specify a input format
              -W image width     specify input image width
@@ -150,13 +150,13 @@
              -b            enable bayer-nr, default: disable
              -h            help
 
-    2.1 Image processing test  <BR>
+    2.1 Image processing tests  <BR>
 
         1) Demo test
          # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
            e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
 
-        2) BLC(blacklevel) test
+        2) BLC (blacklevel) test
          # test-cl-image -t blacklevel -f BA10 -i <inputfile> -o <outputfile>
            e.g.: # test-cl-image -t blacklevel -f BA10 -i capture.raw -o blc.raw
 
@@ -164,7 +164,7 @@
          # test-cl-image -t defect -f BA10 -i <inputfile> -o <inputfile>
            e.g.: # test-cl-image -t defect -f BA10 -i blc.raw -o dpc.raw
 
-        4) WB(white balance) test
+        4) WB (white balance) test
          # test-cl-image -t wb -f BA10 -i <inputfile> -o <inputfile>
            e.g.: # test-cl-image -t wb -f BA10 -i dpc.raw -o wb.raw
 
@@ -240,11 +240,11 @@
            e.g.: # test-cl-image -t gauss -f NV12 -i input.nv12 -o output.nv12
 
         17) Wavelet test
-          a. haar-wavelet
+          a. Haar-wavelet
            # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
              e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-          b. hat-wavelet
+          b. Hat-wavelet
            # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
              e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
 
@@ -260,16 +260,16 @@
             1) CL preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            2) haar-Wavelet preview
+            2) Haar-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
 
-            3) hat-Wavelet preview
+            3) Hat-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
 
-            4) WDR-gaussian preview
+            4) Gaussian-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            5) WDR-haleq preview
+            5) Haleq-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
             6) Retinex preview
@@ -292,16 +292,16 @@
             1) CL preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-            2) haar-Wavelet preview
+            2) Haar-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-            3) hat-Wavelet preview
+            3) Hat-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-            4) WDR-gaussian preview
+            4) Gaussian-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-            5) WDR-haleq preview
+            5) Haleq-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
             6) Retinex preview
@@ -320,16 +320,16 @@
             1) CL preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            2) haar-Wavelet preview
+            2) Haar-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            3) hat-Wavelet preview
+            3) Hat-Wavelet preview
              # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            4) WDR-gaussian preview
+            4) Gaussian-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-            5) WDR-haleq preview
+            5) Haleq-WDR preview
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
             6) Retinex preview
@@ -343,7 +343,7 @@
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
-4. **SOC USB test**  <BR>
+4. **SOC USB tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
