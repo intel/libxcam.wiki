@@ -123,9 +123,9 @@
 
     1.5 Capture a raw video stream  <BR>
 
-       # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
-       # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
-       # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
+         # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
+         # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
+         # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
 
 2. **Test-cl-image parameter interpret**  <BR>
