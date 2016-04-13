@@ -141,7 +141,7 @@
 
     1.1 Local preview test
 
-       Primary mode:
+        Primary mode:
          Cl feature tests:
          1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
