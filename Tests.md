@@ -98,7 +98,7 @@
 
 
 
-5.24. **Test-device-manager parameters interpret：**
+5.24. **Test-device-manager parameters interpret：**  <BR>
     Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
     Configurations:
          -a analyzer   specify a analyzer
@@ -226,7 +226,7 @@
          ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
-5.25. **Test-cl-image parameter interpret：**
+5.25. **Test-cl-image parameter interpret：**  <BR>
   Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
          -t type      specify image handler type
                       select from [demo, blacklevel, defect, demosaic, tonemapping, csc, hdr, wb, denoise, gamma, snr, bnr, macc, ee, bayerpipe, yuvpipe, retinex, gauss, wavelet-hat, wavelet-haar]
@@ -338,7 +338,7 @@
          # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
            e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
 
-5.25. **Gstreamer tests**
+5.25. **Gstreamer tests**  <BR>
        Preview tests:
          Command on linux PC:
            # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
@@ -429,8 +429,7 @@
          2) Retinex preview
            # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-5.25. **SOC USB test**
-
+5.25. **SOC USB test**  <BR>
     720P:
      # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
      or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -440,8 +439,7 @@
      or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-5.25. **Performance tests**
-
+5.25. **Performance tests**  <BR>
       Please refer to: Gstreamer tests --> Preview with raw-file tests
 
       e.g.: performance test for haar-Wavelet
