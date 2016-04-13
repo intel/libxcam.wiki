@@ -155,93 +155,93 @@
          # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
            e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
 
-            2) BLC(blacklevel) test
-             # test-cl-image -t blacklevel -f BA10 -i <inputfile> -o <outputfile>
-               e.g.: # test-cl-image -t blacklevel -f BA10 -i capture.raw -o blc.raw
+        2) BLC(blacklevel) test
+         # test-cl-image -t blacklevel -f BA10 -i <inputfile> -o <outputfile>
+           e.g.: # test-cl-image -t blacklevel -f BA10 -i capture.raw -o blc.raw
 
-            3) DPC test
-             # test-cl-image -t defect -f BA10 -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t defect -f BA10 -i blc.raw -o dpc.raw
+        3) DPC test
+         # test-cl-image -t defect -f BA10 -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t defect -f BA10 -i blc.raw -o dpc.raw
 
-            4) WB(white balance) test
-             # test-cl-image -t wb -f BA10 -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t wb -f BA10 -i dpc.raw -o wb.raw
+        4) WB(white balance) test
+         # test-cl-image -t wb -f BA10 -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t wb -f BA10 -i dpc.raw -o wb.raw
 
-            5) Gamma test
-             # test-cl-image -t gamma -f BA10 -i <inputfile> -o <outputfile>
-               e.g.: # test-cl-image -t gamma -f BA10 -i wb.raw -o gamma.raw
+        5) Gamma test
+         # test-cl-image -t gamma -f BA10 -i <inputfile> -o <outputfile>
+           e.g.: # test-cl-image -t gamma -f BA10 -i wb.raw -o gamma.raw
 
-            6) HDR test
-              a. RGBA mode:
-               # test-cl-image -t hdr -f BA10 -i <inputfile> -o <outputfile>
-                 e.g.: # test-cl-image -t hdr -f BA10 -i gamma.raw -o hdr.raw
-              b. LAB mode
-               # test-cl-image -t hdr -f RGBA -d lab -i <inputfile> -o <outputfile>
-                 e.g.: # test-cl-image -t hdr -f RGBA -d lab -i gamma.rgba -o hdr.lab
+        6) HDR test
+          a. RGBA mode:
+           # test-cl-image -t hdr -f BA10 -i <inputfile> -o <outputfile>
+             e.g.: # test-cl-image -t hdr -f BA10 -i gamma.raw -o hdr.raw
+          b. LAB mode
+           # test-cl-image -t hdr -f RGBA -d lab -i <inputfile> -o <outputfile>
+             e.g.: # test-cl-image -t hdr -f RGBA -d lab -i gamma.rgba -o hdr.lab
 
-            7) BNR test
-             # test-cl-image -t bnr -f BA10 -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t bnr -f BA10 -i hdr.raw -o bnr.raw
+        7) BNR test
+         # test-cl-image -t bnr -f BA10 -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t bnr -f BA10 -i hdr.raw -o bnr.raw
 
-            8) Demosaic test
-              a. Raw to RGBA (32-bit)
-               # test-cl-image -t demosaic -f BA10 -i <inputfile> -o <outputfile>
-                 e.g.: # test-cl-image -t demosaic -f BA10 -i hdr.raw -o demosaic.rgba
-              b. Raw to RGBA64 (64-bit)
-               # test-cl-image -t demosaic -f BA10 -g RGBA64 -i <inputfile> -o <outputfile>
-                 e.g.: # test-cl-image -t demosaic -f BA10 -g RGBA64 -i hdr.raw -o demosaic.rgba64
+        8) Demosaic test
+          a. Raw to RGBA (32-bit)
+           # test-cl-image -t demosaic -f BA10 -i <inputfile> -o <outputfile>
+             e.g.: # test-cl-image -t demosaic -f BA10 -i hdr.raw -o demosaic.rgba
+          b. Raw to RGBA64 (64-bit)
+           # test-cl-image -t demosaic -f BA10 -g RGBA64 -i <inputfile> -o <outputfile>
+             e.g.: # test-cl-image -t demosaic -f BA10 -g RGBA64 -i hdr.raw -o demosaic.rgba64
 
-            9) MACC test
-             # test-cl-image -t macc -f RGBA -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t macc -f RGBA -i demosaic.rgba -o macc.rgba
+        9) MACC test
+         # test-cl-image -t macc -f RGBA -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t macc -f RGBA -i demosaic.rgba -o macc.rgba
 
-            10) SNR test
-             # test-cl-image -t snr -f RGBA -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t snr -f RGBA -i macc.rgba -o snr.rgba
+        10) SNR test
+         # test-cl-image -t snr -f RGBA -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t snr -f RGBA -i macc.rgba -o snr.rgba
 
-            11) Bilateral (denoise) test
-             # test-cl-image -t denoise -f RGBA -i <inputfile> -o <outputfile>
-               e.g.: # test-cl-image -t denoise -f RGBA -i macc.rgba -o bilateral.rgba
+        11) Bilateral (denoise) test
+         # test-cl-image -t denoise -f RGBA -i <inputfile> -o <outputfile>
+           e.g.: # test-cl-image -t denoise -f RGBA -i macc.rgba -o bilateral.rgba
 
-            12) Color conversion test
-              a. RGBA to NV12
-               # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatonv12
-                 e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
+        12) Color conversion test
+          a. RGBA to NV12
+           # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatonv12
+             e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
 
-              b. RGBA to LAB
-               # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatolab
-                 e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o macc.lab -c rgbatolab
+          b. RGBA to LAB
+           # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatolab
+             e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o macc.lab -c rgbatolab
 
-              c. NV12 to RGBA
-               # test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
-                 e.g.: # test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
+          c. NV12 to RGBA
+           # test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
+             e.g.: # test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
 
-              d. 64-bit to 32-bit
-               # test-cl-image -t csc -f RGBA64 -g RGBA -i <inputfile> -o <outputfile> -c rgba64torgba
-                 e.g.: # test-cl-image -t csc -f RGBA64 -g RGBA -i hdr.rgba64 -o hdr.rgba64to32 -c rgba64torgba
+          d. 64-bit to 32-bit
+           # test-cl-image -t csc -f RGBA64 -g RGBA -i <inputfile> -o <outputfile> -c rgba64torgba
+             e.g.: # test-cl-image -t csc -f RGBA64 -g RGBA -i hdr.rgba64 -o hdr.rgba64to32 -c rgba64torgba
 
-            13) YEENR test
-             # test-cl-image -t ee -f NV12 -i <inputfile> -o <inputfile>
-               e.g.: # test-cl-image -t ee -f NV12 -i csc.nv12 -o ee.nv12
+        13) YEENR test
+         # test-cl-image -t ee -f NV12 -i <inputfile> -o <inputfile>
+           e.g.: # test-cl-image -t ee -f NV12 -i csc.nv12 -o ee.nv12
 
-            14) Retinex test
-             # test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-               e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
+        14) Retinex test
+         # test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+           e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
 
-            15) Tonemapping test
-             # test-cl-image -t tonemapping -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-               e.g.: # test-cl-image -t tonemapping -f NV12 -i input.nv12 -o output.nv12
+        15) Tonemapping test
+         # test-cl-image -t tonemapping -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+           e.g.: # test-cl-image -t tonemapping -f NV12 -i input.nv12 -o output.nv12
 
-            16) Gauss test
-             # test-cl-image -t gauss -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-               e.g.: # test-cl-image -t gauss -f NV12 -i input.nv12 -o output.nv12
+        16) Gauss test
+         # test-cl-image -t gauss -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+           e.g.: # test-cl-image -t gauss -f NV12 -i input.nv12 -o output.nv12
 
-            17) Wavelet test
-             # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-               e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
+        17) Wavelet test
+         # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+           e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-             # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-               e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
+         # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+           e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
 
 5.25. **Gstreamer tests**  <BR>
        Preview tests:
