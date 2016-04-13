@@ -94,30 +94,30 @@
              # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
 
     1.2 Preview with raw file  <BR>
-         1) CL preview
-           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
+          Cl feature tests:
+            1) CL preview
+             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
 
-         2) haar-Wavelet preview
-           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -r capture_buffer_ba10.raw
+            2) haar-Wavelet preview
+             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -r capture_buffer_ba10.raw
 
-         3) hat-Wavelet preview
-           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -r capture_buffer_ba10.raw
+            3) hat-Wavelet preview
+             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -r capture_buffer_ba10.raw
 
-         4) WDR-gaussian preview
-           # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -r capture_buffer_ba12.raw
+            4) WDR-gaussian preview
+             # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -r capture_buffer_ba12.raw
 
-         5) WDR-haleq preview
-           # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -r capture_buffer_ba12.raw
+            5) WDR-haleq preview
+             # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -r capture_buffer_ba12.raw
 
-         6) Retinex preview
-           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
+            6) Retinex preview
+             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
 
-
-    5.24.3 Raw file grabbing test
-         1) BA10 format: 
-           # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
-         2) BA12 format: 
-           # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
+    1.2 Raw file grabbing test  <BR>
+            1) BA10 format: 
+             # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
+            2) BA12 format: 
+             # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
     5.24.4 Capture a raw video stream
          ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
