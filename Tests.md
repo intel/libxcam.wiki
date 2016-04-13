@@ -103,9 +103,9 @@
 
         Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
     Configurations:
-         -a analyzer   specify a analyzer
+             -a analyzer   specify a analyzer
                        select from [simple, aiq, dynamic], default is [simple]
-         -m mem_type   specify video memory type
+             -m mem_type   specify video memory type
                        mem_type select from [dma, mmap], default is [mmap]
          -s            save file to capture_buffer
          -n interval   save file on every [interval] frame
