@@ -101,7 +101,7 @@
 5.24. **Test-device-manager parameters interpret：**  <BR>
    Options:
 
-        Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
+             Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
     Configurations:
              -a analyzer   specify a analyzer
                        select from [simple, aiq, dynamic], default is [simple]
