@@ -150,6 +150,7 @@
              -h            help
 
     1.3 Image processing test  <BR>
+
             1) Demo test
              # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
                e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
