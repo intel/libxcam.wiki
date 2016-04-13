@@ -251,6 +251,7 @@
 3. **Gstreamer tests**  <BR>
 
     3.1 Preview tests  <BR>
+
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -281,66 +282,69 @@
             2) Retinex preview
              # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+    3.2 Preview with raw-file tests  <BR>
 
-       Preview with raw-file tests:
-         Command on linux PC:
-           # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
+        Command on linux PC:
+        # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
-         Command on camera device:
-         Cl feature tests:
-         1) CL preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+        Command on camera device:
+          Cl feature tests:
+            1) CL preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         2) haar-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+            2) haar-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         3) hat-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+            3) hat-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         4) WDR-gaussian preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+            4) WDR-gaussian preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         5) WDR-haleq preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+            5) WDR-haleq preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         6) Retinex preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+            6) Retinex preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-         7) Fakesink
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
+            7) Fakesink
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
-       Record videos:
-         Command on linux PC:
-           # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! h264parse ! video/x-h264, stream-format=byte-stream ! tee name=rec ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false rec. ! queue ! h264parse ! video/x-h264, stream-format=avc ! qtmux faststart=false ! filesink location=video.mp4
+    3.3 Record videos  <BR>
 
-         Command on camera device:
-         Cl feature tests:
-         1) CL preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+        Command on linux PC:
+        # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! h264parse ! video/x-h264, stream-format=byte-stream ! tee name=rec ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false rec. ! queue ! h264parse ! video/x-h264, stream-format=avc ! qtmux faststart=false ! filesink location=video.mp4
 
-         2) haar-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+        Command on camera device:
+          Cl feature tests:
+            1) CL preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         3) hat-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            2) haar-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         4) WDR-gaussian preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            3) hat-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         5) WDR-haleq preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            4) WDR-gaussian preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         6) Retinex preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            5) WDR-haleq preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         ISP feature tests:
-         1) ISP preview
-           # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            6) Retinex preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         2) Retinex preview
-           # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+          ISP feature tests:
+            1) ISP preview
+             # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-5.25. **SOC USB test**  <BR>
+            2) Retinex preview
+             # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+
+4. **SOC USB test**  <BR>
+
     720P:
      # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
      or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
