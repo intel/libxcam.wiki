@@ -37,9 +37,8 @@
                            select from [basic, advance, extreme], default is [basic]
              --disable-post disable cl post image processor
 
-    1.1 Local preview test  <BR>
+    1.1 Local preview with primary mode  <BR>
 
-        1.1.1 Primary mode:
           Cl feature tests:
             1) CL preview
              # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
@@ -66,7 +65,8 @@
             2) Retinex preview
              # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex
 
-        1.1.1 Overlay mode:
+    1.2 Local preview with overlay mode  <BR>
+
           Cl feature tests:
             1) CL preview
              # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -e overlay
@@ -93,7 +93,7 @@
             2) Retinex preview
              # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
 
-    1.2 Preview with raw file  <BR>
+    1.3 Preview with raw file  <BR>
 
           Cl feature tests:
             1) CL preview
@@ -114,14 +114,14 @@
             6) Retinex preview
              # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
 
-    1.3 Raw file grabbing test  <BR>
+    1.4 Raw file grabbing test  <BR>
 
             1) BA10 format: 
              # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
             2) BA12 format: 
              # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
-    1.4 Capture a raw video stream  <BR>
+    1.5 Capture a raw video stream  <BR>
 
          ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
          ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
