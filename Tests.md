@@ -106,40 +106,40 @@
         Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
         Configurations:
              -a analyzer   specify a analyzer
-                       select from [simple, aiq, dynamic], default is [simple]
+                           select from [simple, aiq, dynamic], default is [simple]
              -m mem_type   specify video memory type
-                       mem_type select from [dma, mmap], default is [mmap]
-         -s            save file to capture_buffer
-         -n interval   save file on every [interval] frame
-         -c            process image with cl kernel
-         -f pixel_fmt  specify output pixel format
-                       pixel_fmt select from [NV12, YUYV, BA10, BA12], default is [NV12]
-         -d cap_mode   specify capture mode
-                       cap_mode select from [video, still], default is [video]
-         -b brightness specify brightness level
-                       brightness level select from [0, 256], default is [128]
-         -i frame_save specify the frame count to save, default is 0 which means endless
-         -p preview on local display
-         --usb         specify node for usb camera device, enables capture path through USB camera 
-                       specify [/dev/video4, /dev/video5] depending on which node USB camera is attached
-         --resolution  specify the resolution of usb camera
-                       select from [1920x1080, 1280x720 ...], default is [1920x1080]
-         -e display_mode    preview mode
-                        select from [primary, overlay], default is [primary]
-         --sync        set analyzer in sync mode
-         -r raw_input  specify the path of raw image as fake source instead of live camera
-         -h            help
+                           mem_type select from [dma, mmap], default is [mmap]
+             -s            save file to capture_buffer
+             -n interval   save file on every [interval] frame
+             -c            process image with cl kernel
+             -f pixel_fmt  specify output pixel format
+                           pixel_fmt select from [NV12, YUYV, BA10, BA12], default is [NV12]
+             -d cap_mode   specify capture mode
+                           cap_mode select from [video, still], default is [video]
+             -b brightness specify brightness level
+                           brightness level select from [0, 256], default is [128]
+             -i frame_save specify the frame count to save, default is 0 which means endless
+             -p preview on local display
+             --usb         specify node for usb camera device, enables capture path through USB camera 
+                           specify [/dev/video4, /dev/video5] depending on which node USB camera is attached
+             --resolution  specify the resolution of usb camera
+                           select from [1920x1080, 1280x720 ...], default is [1920x1080]
+             -e display_mode    preview mode
+                           select from [primary, overlay], default is [primary]
+             --sync        set analyzer in sync mode
+             -r raw_input  specify the path of raw image as fake source instead of live camera
+             -h            help
     CL features:
-         --capture capture_stage      specify the capture stage of image
-                       capture_stage select from [bayer, tonemapping], default is [tonemapping]
-         --tnr         specify temporal noise reduction type, default is tnr off
-                       select from [rgb, yuv, both]
-         --wdr-mode    specify wdr mode. select from [gaussian, haleq]
-         --enable-retinex  enable retinex
-         --wavelet-mode  specify wavelet mode
-         --pipeline    pipe mode
-                       select from [basic, advance, extreme], default is [basic]
-         --disable-post disable cl post image processor
+             --capture capture_stage      specify the capture stage of image
+                           capture_stage select from [bayer, tonemapping], default is [tonemapping]
+             --tnr         specify temporal noise reduction type, default is tnr off
+                           select from [rgb, yuv, both]
+             --wdr-mode    specify wdr mode. select from [gaussian, haleq]
+             --enable-retinex  enable retinex
+             --wavelet-mode  specify wavelet mode
+             --pipeline    pipe mode
+                           select from [basic, advance, extreme], default is [basic]
+             --disable-post disable cl post image processor
 
 
     5.24.1 Local preview test
