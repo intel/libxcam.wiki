@@ -140,8 +140,8 @@
              --disable-post disable cl post image processor
 
     1.1 Local preview test  <BR>
-        1.1.1 Primary mode:
 
+        1.1.1 Primary mode:
          Cl feature tests:
          1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
