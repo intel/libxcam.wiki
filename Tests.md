@@ -1,4 +1,4 @@
-1. **Test-device-manager parameters interpret：**  <BR>
+1. **Test-device-manager parameters interpret**  <BR>
    Options:
 
         Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
@@ -128,7 +128,7 @@
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
 
-2. **Test-cl-image parameter interpret：**  <BR>
+2. **Test-cl-image parameter interpret**  <BR>
    Options:
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
