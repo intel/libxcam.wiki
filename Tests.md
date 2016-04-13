@@ -127,24 +127,27 @@
          ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
-5.25. **Test-cl-image parameter interpret：**  <BR>
-  Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
-         -t type      specify image handler type
-                      select from [demo, blacklevel, defect, demosaic, tonemapping, csc, hdr, wb, denoise, gamma, snr, bnr, macc, ee, bayerpipe, yuvpipe, retinex, gauss, wavelet-hat, wavelet-haar]
-         -f input_format    specify a input format
-         -W image width     specify input image width
-         -H image height    specify input image height
-         -g output_format   specify a output format
-                      select from [NV12, BA10, RGBA, RGBA64]
-         -i input     specify input file path
-         -o output    specify output file path
-         -p count     specify cl kernel loop count
-         -c csc_type  specify csc type, default:rgba2nv12
-                      select from [rgbatonv12, rgbatolab, rgba64torgba, yuyvtorgba, nv12torgba]
-         -d hdr_type  specify hdr type, default:rgb
-                      select from [rgb, lab]
-         -b           enable bayer-nr, default: disable
-         -h           help
+
+2. **Test-cl-image parameter interpret：**  <BR>
+   Options:
+
+        Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
+             -t type      specify image handler type
+                           select from [demo, blacklevel, defect, demosaic, tonemapping, csc, hdr, wb, denoise, gamma, snr, bnr, macc, ee, bayerpipe, yuvpipe, retinex, gauss, wavelet-hat, wavelet-haar]
+             -f input_format    specify a input format
+             -W image width     specify input image width
+             -H image height    specify input image height
+             -g output_format   specify a output format
+                           select from [NV12, BA10, RGBA, RGBA64]
+             -i input      specify input file path
+             -o output     specify output file path
+             -p count      specify cl kernel loop count
+             -c csc_type   specify csc type, default:rgba2nv12
+                           select from [rgbatonv12, rgbatolab, rgba64torgba, yuyvtorgba, nv12torgba]
+             -d hdr_type   specify hdr type, default:rgb
+                           select from [rgb, lab]
+             -b            enable bayer-nr, default: disable
+             -h            help
 
     5.25.1 Image processing test
        1) Demo test
