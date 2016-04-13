@@ -93,7 +93,7 @@
             2) Retinex preview
              # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
 
-    1.3 Preview with raw file  <BR>
+    1.3 Local preview with raw file  <BR>
 
           Cl feature tests:
             1) CL preview
