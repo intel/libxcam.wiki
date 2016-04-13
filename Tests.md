@@ -139,7 +139,7 @@
                            select from [basic, advance, extreme], default is [basic]
              --disable-post disable cl post image processor
 
-    1.1 Local preview test
+    1.1 Local preview test  <BR>
         1.1.1 Primary mode:
 
          Cl feature tests:
