@@ -143,30 +143,30 @@
 
         1.1.1 Primary mode:
           Cl feature tests:
-             1) CL preview
-           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
+            1) CL preview
+             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
 
-         2) haar-Wavelet preview
-           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
+            2) haar-Wavelet preview
+             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
 
-         3) hat-Wavelet preview
-           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2
+            3) hat-Wavelet preview
+             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2
 
-         4) WDR-gaussian preview
-           # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
+            4) WDR-gaussian preview
+             # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
 
-         5) WDR-haleq preview
-           # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
+            5) WDR-haleq preview
+             # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
 
-         6) Retinex preview
-           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex
+            6) Retinex preview
+             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex
 
-         ISP feature tests:
-         1) ISP preview
-           # test-device-manager -m dma -f NV12 -d video -p -a aiq
+          ISP feature tests:
+            1) ISP preview
+             # test-device-manager -m dma -f NV12 -d video -p -a aiq
 
-         2) Retinex preview
-           # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex
+            2) Retinex preview
+             # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex
 
 
        Overlay mode:
