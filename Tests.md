@@ -118,6 +118,7 @@
 
         1) BA10 format: 
          # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
+
         2) BA12 format: 
          # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
@@ -149,7 +150,7 @@
              -b            enable bayer-nr, default: disable
              -h            help
 
-    1.3 Image processing test  <BR>
+    2.1 Image processing test  <BR>
 
         1) Demo test
          # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
@@ -175,6 +176,7 @@
           a. RGBA mode:
            # test-cl-image -t hdr -f BA10 -i <inputfile> -o <outputfile>
              e.g.: # test-cl-image -t hdr -f BA10 -i gamma.raw -o hdr.raw
+
           b. LAB mode
            # test-cl-image -t hdr -f RGBA -d lab -i <inputfile> -o <outputfile>
              e.g.: # test-cl-image -t hdr -f RGBA -d lab -i gamma.rgba -o hdr.lab
@@ -187,6 +189,7 @@
           a. Raw to RGBA (32-bit)
            # test-cl-image -t demosaic -f BA10 -i <inputfile> -o <outputfile>
              e.g.: # test-cl-image -t demosaic -f BA10 -i hdr.raw -o demosaic.rgba
+
           b. Raw to RGBA64 (64-bit)
            # test-cl-image -t demosaic -f BA10 -g RGBA64 -i <inputfile> -o <outputfile>
              e.g.: # test-cl-image -t demosaic -f BA10 -g RGBA64 -i hdr.raw -o demosaic.rgba64
@@ -237,43 +240,46 @@
            e.g.: # test-cl-image -t gauss -f NV12 -i input.nv12 -o output.nv12
 
         17) Wavelet test
-         # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-           e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
+          a. haar-wavelet
+           # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+             e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-         # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
-           e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
+          b. hat-wavelet
+           # test-cl-image -t wavelet-hat -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
+             e.g.: # test-cl-image -t wavelet-hat -f NV12 -i input.nv12 -o output.nv12
 
-5.25. **Gstreamer tests**  <BR>
-       Preview tests:
-         Command on linux PC:
-           # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
+3. **Gstreamer tests**  <BR>
 
-         Command on camera device:
-         Cl feature tests:
-         1) CL preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+    3.1 Preview tests  <BR>
+        Command on linux PC:
+        # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
-         2) haar-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
+        Command on camera device:
+          Cl feature tests:
+            1) CL preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         3) hat-Wavelet preview
-           # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
+            2) haar-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
 
-         4) WDR-gaussian preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            3) hat-Wavelet preview
+             # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wavelet-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 sync=false
 
-         5) WDR-haleq preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            4) WDR-gaussian preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         6) Retinex preview
-           # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+            5) WDR-haleq preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         ISP feature tests:
-         1) ISP preview
-           # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="<host_ip>" port=3000 blocksize=1024000 sync=false
+            6) Retinex preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-         2) Retinex preview
-           # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+          ISP feature tests:
+            1) ISP preview
+             # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="<host_ip>" port=3000 blocksize=1024000 sync=false
+
+            2) Retinex preview
+             # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
        Preview with raw-file tests:
