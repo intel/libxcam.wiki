@@ -39,9 +39,9 @@
 
     1.1 Local preview with primary mode  <BR>
 
-          Cl feature tests:
-            1) CL preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
+        Cl feature tests:
+          1) CL preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
 
             2) haar-Wavelet preview
              # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
