@@ -94,6 +94,7 @@
              # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
 
     1.2 Preview with raw file  <BR>
+
           Cl feature tests:
             1) CL preview
              # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
@@ -113,13 +114,14 @@
             6) Retinex preview
              # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
 
-    1.2 Raw file grabbing test  <BR>
+    1.3 Raw file grabbing test  <BR>
+
             1) BA10 format: 
              # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
             2) BA12 format: 
              # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
-    5.24.4 Capture a raw video stream
+    1.4 Capture a raw video stream  <BR>
          ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
          ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
