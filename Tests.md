@@ -43,89 +43,89 @@
           1) CL preview
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
 
-            2) haar-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
+          2) haar-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5
 
-            3) hat-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2
+          3) hat-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2
 
-            4) WDR-gaussian preview
-             # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
+          4) WDR-gaussian preview
+           # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian
 
-            5) WDR-haleq preview
-             # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
+          5) WDR-haleq preview
+           # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq
 
-            6) Retinex preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex
+          6) Retinex preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex
 
-          ISP feature tests:
-            1) ISP preview
-             # test-device-manager -m dma -f NV12 -d video -p -a aiq
+        ISP feature tests:
+          1) ISP preview
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq
 
-            2) Retinex preview
-             # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex
+          2) Retinex preview
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex
 
     1.2 Local preview with overlay mode  <BR>
 
-          Cl feature tests:
-            1) CL preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -e overlay
+        Cl feature tests:
+          1) CL preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -e overlay
 
-            2) haar-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -e overlay
+          2) haar-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -e overlay
 
-            3) hat-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -e overlay
+          3) hat-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -e overlay
 
-            4) WDR-gaussian preview
-             # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -e overlay
+          4) WDR-gaussian preview
+           # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -e overlay
 
-            5) WDR-haleq preview
-             # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -e overlay
+          5) WDR-haleq preview
+           # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -e overlay
 
-            6) Retinex preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -e overlay
+          6) Retinex preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -e overlay
 
-          ISP feature tests:
-            1) ISP preview
-             # test-device-manager -m dma -f NV12 -d video -p -a aiq -e overlay
+        ISP feature tests:
+          1) ISP preview
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq -e overlay
 
-            2) Retinex preview
-             # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
+          2) Retinex preview
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-retinex -e overlay
 
     1.3 Local preview with raw file  <BR>
 
-          Cl feature tests:
-            1) CL preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
+        Cl feature tests:
+          1) CL preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
 
-            2) haar-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -r capture_buffer_ba10.raw
+          2) haar-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=5 -r capture_buffer_ba10.raw
 
-            3) hat-Wavelet preview
-             # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -r capture_buffer_ba10.raw
+          3) hat-Wavelet preview
+           # export OCL_TILING=0 && test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme --wavelet-mode=2 -r capture_buffer_ba10.raw
 
-            4) WDR-gaussian preview
-             # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -r capture_buffer_ba12.raw
+          4) WDR-gaussian preview
+           # test-device-manager -m dma -c -f BA12 -d still -p -a dynamic --pipeline=extreme --wdr-mode=gaussian -r capture_buffer_ba12.raw
 
-            5) WDR-haleq preview
-             # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -r capture_buffer_ba12.raw
+          5) WDR-haleq preview
+           # test-device-manager -m dma -c -d still -p -a dynamic --pipeline=extreme --wdr-mode=haleq -r capture_buffer_ba12.raw
 
-            6) Retinex preview
-             # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
+          6) Retinex preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-retinex -r capture_buffer_ba10.raw
 
     1.4 Raw file grabbing test  <BR>
 
-            1) BA10 format: 
-             # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
-            2) BA12 format: 
-             # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
+        1) BA10 format: 
+         # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
+        2) BA12 format: 
+         # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
     1.5 Capture a raw video stream  <BR>
 
-         ./test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
-         ./test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
-         ./test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
+       # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
+       # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
+       # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
 
 2. **Test-cl-image parameter interpret**  <BR>
