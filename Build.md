@@ -1,3 +1,11 @@
+* Prerequisite
+ * install gcc/g++, automake, autoconf, libtool
+ * linux kernel > 3.10
+ * install libdrm-dev
+ * If --enable-libcl, need compile ocl driver <beignet> https://www.freedesktop.org/wiki/Software/Beignet/
+ * If --enable-gst, need install libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev
+ * If --enable-aiq, need get ia_imaging lib which we don't support.
+
 * **`./autogen.sh`**
 
 * **`./configure [options]`**
