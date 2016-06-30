@@ -1,4 +1,11 @@
-1. **Test-device-manager parameters interpret**  <BR>
+1. Install 3a/smart plugins if needed
+
+        cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
+        cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
+
+        Libxcam will load the dynamic libraries automatically.
+
+2. **Test-device-manager parameters interpret**  <BR>
    Options:
 
         Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
@@ -132,7 +139,7 @@
          # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
 
-2. **Test-cl-image parameter interpret**  <BR>
+3. **Test-cl-image parameter interpret**  <BR>
    Options:
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
@@ -173,7 +180,7 @@
            # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
              e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-3. **Gstreamer tests**  <BR>
+4. **Gstreamer tests**  <BR>
 
     3.1 Preview tests  <BR>
 
@@ -268,7 +275,7 @@
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
-4. **USB camera tests**  <BR>
+5. **USB camera tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -279,7 +286,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-5. **Performance tests**  <BR>
+6. **Performance tests**  <BR>
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
