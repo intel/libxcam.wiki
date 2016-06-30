@@ -35,8 +35,6 @@
              -h            help
              --capture capture_stage      specify the capture stage of image
                            capture_stage select from [bayer, tonemapping], default is [tonemapping]
-             --tnr         specify temporal noise reduction type, default is tnr off
-                           select from [rgb, yuv, both]
              --wdr-mode    specify wdr mode. select from [gaussian, haleq]
              --defog-mode mode   enable defog
                            select from [disabled, retinex, dcp], default is [disabled]
