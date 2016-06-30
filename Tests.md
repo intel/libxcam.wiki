@@ -145,10 +145,8 @@
                                 select from [NV12, BA10, RGBA]
              -i input           specify input file path
              -o output          specify output file path
-             -p count           specify cl kernel loop count
              -c csc_type        specify csc type, default:rgba2nv12
                                 select from [rgbatonv12, yuyvtorgba, nv12torgba]
-             -b                 enable bayer-nr, default: disable
              -h                 help
 
     2.1 Image processing tests  <BR>
