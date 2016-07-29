@@ -33,7 +33,6 @@
                            select from [primary, overlay], default is [primary]
              --sync        set analyzer in sync mode
              -r raw_input  specify the path of raw image as fake source instead of live camera
-             -h            help
              --capture capture_stage      specify the capture stage of image
                            capture_stage select from [bayer, tonemapping], default is [tonemapping]
              --wdr-mode    specify wdr mode. select from [gaussian, haleq]
@@ -41,10 +40,13 @@
                            select from [disabled, retinex, dcp], default is [disabled]
              --wavelet-mode specify wavelet denoise mode, default is off
                            select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
+             --3d-denoise  specify 3D Denoise mode
+                           select from [disabled, yuv, uv], default is [disabled]
              --enable-wireframe  enable wire frame
              --pipeline    pipe mode
                            select from [basic, advance, extreme], default is [basic]
              --disable-post disable cl post image processor
+             -h            help
 
     2.1 Local preview with primary mode  <BR>
 
@@ -67,12 +69,18 @@
           6) Wireframe preview (need face detection plugin)
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-wireframe
 
+          7) 3D-Denoise preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --3d-denoise=yuv
+
         ISP feature tests:
           1) ISP preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq
 
           2) Retinex preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq --defog-mode=retinex
+
+          3) Wireframe preview (need face detection plugin)
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-wireframe
 
     2.2 Local preview with overlay mode  <BR>
 
@@ -95,12 +103,18 @@
           6) Wireframe preview (need face detection plugin)
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-wireframe  -e overlay
 
+          7) 3D-Denoise preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --3d-denoise=yuv -e overlay
+
         ISP feature tests:
           1) ISP preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq -e overlay
 
           2) Retinex preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq --defog-mode=retinex -e overlay
+
+          3) Wireframe preview (need face detection plugin)
+           # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-wireframe -e overlay
 
     2.3 Local preview with raw file  <BR>
 
@@ -122,6 +136,9 @@
 
           6) Wireframe preview (need face detection plugin)
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-wireframe -r capture_buffer_ba10_face.raw
+
+          7) 3D-Denoise preview
+           # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --3d-denoise=yuv -r capture_buffer_ba10.raw
 
     2.4 Raw file grabbing tests  <BR>
 
@@ -172,6 +189,9 @@
 
           5) Wireframe preview (need face detection plugin)
            # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
+
+          5) 3D-Denoise preview
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
 
 
 4. **Test-cl-image parameter interpret**  <BR>
@@ -243,12 +263,18 @@
             6) Wireframe preview (need face detection plugin)
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+            7) 3D-Denoise preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 denoise-3d=yuv ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
           ISP feature tests:
             1) ISP preview
              # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="<host_ip>" port=3000 blocksize=1024000 sync=false
 
             2) Retinex preview
              # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+            3) Wireframe preview (need face detection plugin)
+             # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
     5.2 Preview with raw-file tests  <BR>
 
@@ -275,7 +301,10 @@
             6) Wireframe preview (need face detection plugin)
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer_face.raw" input-format="BA10" pipe-profile=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-            7) Fakesink
+            7) 3D-Denoise preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer_face.raw" input-format="BA10" pipe-profile=1 denoise-3d=yuv ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+
+            8) Fakesink
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
     5.3 Record videos  <BR>
@@ -303,12 +332,18 @@
             6) Wireframe preview (need face detection plugin)
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+            7) 3D-Denoise preview
+             # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 pipe-profile=1 denoise-3d=yuv ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
           ISP feature tests:
             1) ISP preview
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
             2) Retinex preview
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+            3) Wireframe preview (need face detection plugin)
+             # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
 5. **Gstreamer xcamfilter tests**  <BR>
@@ -342,6 +377,8 @@
           5) Wireframe preview (need face detection plugin)
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+          6) 3D-Denoise preview
+           # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
     5.3 Record videos  <BR>
 
@@ -360,6 +397,9 @@
 
           5) Wireframe preview (need face detection plugin)
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
+
+          6) 3D-Denoise preview
+           # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 
 6. **USB camera tests**  <BR>
