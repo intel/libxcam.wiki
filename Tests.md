@@ -5,6 +5,7 @@
 
         Libxcam will load the dynamic libraries automatically.
 
+
 2. **Test-device-manager parameters interpret**  <BR>
    Options:
 
@@ -45,7 +46,7 @@
                            select from [basic, advance, extreme], default is [basic]
              --disable-post disable cl post image processor
 
-    1.1 Local preview with primary mode  <BR>
+    2.1 Local preview with primary mode  <BR>
 
         Cl feature tests:
           1) CL preview
@@ -73,7 +74,7 @@
           2) Retinex preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq --defog-mode=retinex
 
-    1.2 Local preview with overlay mode  <BR>
+    2.2 Local preview with overlay mode  <BR>
 
         Cl feature tests:
           1) CL preview
@@ -101,7 +102,7 @@
           2) Retinex preview
            # test-device-manager -m dma -f NV12 -d video -p -a aiq --defog-mode=retinex -e overlay
 
-    1.3 Local preview with raw file  <BR>
+    2.3 Local preview with raw file  <BR>
 
         Cl feature tests:
           1) CL preview
@@ -122,7 +123,7 @@
           6) Wireframe preview (need face detection plugin)
            # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --enable-wireframe -r capture_buffer_ba10_face.raw
 
-    1.4 Raw file grabbing tests  <BR>
+    2.4 Raw file grabbing tests  <BR>
 
         1) BA10 format: 
          # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
@@ -130,14 +131,50 @@
         2) BA12 format: 
          # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
-    1.5 Capture a raw video stream  <BR>
+    2.5 Capture a raw video stream  <BR>
 
          # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
          # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
 
-3. **Test-cl-image parameter interpret**  <BR>
+3. **Test-pipe-manager parameters interpret**  <BR>
+   Options:
+
+        Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
+             --format           specify output pixel format, default is NV12
+             --width            specify input image width, default is 1920
+             --height           specify input image height, default is 1080
+             --fake-input       specify the path of image as fake source
+             --defog-mode       specify defog mode
+                                select from [disabled, retinex, dcp], default is [disabled]
+             --wavelet-mode     specify wavelet denoise mode, default is disable
+                                select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
+             --3d-denoise       specify 3D Denoise mode
+                                select from [disabled, yuv, uv], default is [disabled]
+             --enable-wireframe enable wire frame
+             -p                 enable local display
+             -h                 help
+
+    3.1 Local preview test <BR>
+
+          1) Normal preview
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
+
+          2) Haar-Wavelet preview
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
+
+          3) Haar-BayesShrink preview
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
+
+          4) Defog preview
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
+
+          5) Wireframe preview (need face detection plugin)
+           # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
+
+
+4. **Test-cl-image parameter interpret**  <BR>
    Options:
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
@@ -154,7 +191,7 @@
                                 select from [rgbatonv12, yuyvtorgba, nv12torgba]
              -h                 help
 
-    2.1 Image processing tests  <BR>
+    4.1 Image processing tests  <BR>
 
         1) Demo test
          # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
@@ -178,9 +215,10 @@
            # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile> -c rgba64torgba
              e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-4. **Gstreamer tests**  <BR>
 
-    3.1 Preview tests  <BR>
+5. **Gstreamer tests**  <BR>
+
+    5.1 Preview tests  <BR>
 
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
@@ -212,7 +250,7 @@
             2) Retinex preview
              # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-    3.2 Preview with raw-file tests  <BR>
+    5.2 Preview with raw-file tests  <BR>
 
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
@@ -240,7 +278,7 @@
             7) Fakesink
              # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
-    3.3 Record videos  <BR>
+    5.3 Record videos  <BR>
 
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! h264parse ! video/x-h264, stream-format=byte-stream ! tee name=rec ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false rec. ! queue ! h264parse ! video/x-h264, stream-format=avc ! qtmux faststart=false ! filesink location=video.mp4
@@ -273,7 +311,7 @@
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-retinex=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
-5. **USB camera tests**  <BR>
+6. **USB camera tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -284,7 +322,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-6. **Performance tests**  <BR>
+7. **Performance tests**  <BR>
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
