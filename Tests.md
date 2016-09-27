@@ -217,7 +217,7 @@
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
              -t type            specify image handler type
-                                select from [demo, csc, retinex, dcp, gauss, wavelet-haar]
+                                select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise]
              -f input_format    specify a input format
              -W image width     specify input image width
              -H image height    specify input image height
