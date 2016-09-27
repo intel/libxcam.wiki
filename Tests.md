@@ -449,8 +449,6 @@
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 
-
-
 6. **Test-image-blend parameters interpret**  <BR>
    Options:
 
@@ -473,7 +471,7 @@
           # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
 
 
-6. **USB camera tests**  <BR>
+7. **USB camera tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -484,7 +482,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-7. **Performance tests**  <BR>
+8. **Performance tests**  <BR>
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
