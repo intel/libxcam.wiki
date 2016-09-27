@@ -465,8 +465,6 @@
              --enable-geo, optional, enable geo map image frist. default: no
              --help,       usage
 
-    2.1 Local preview with primary mode  <BR>
-
         Blender example:
           # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
 
