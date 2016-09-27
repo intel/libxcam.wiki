@@ -449,6 +449,30 @@
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 
+
+
+6. **Test-image-blend parameters interpret**  <BR>
+   Options:
+
+        Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
+             --input0,     first image(NV12)
+             --input1,     second image(NV12)
+             --output,     output image(NV12) PREFIX
+             --input-w0,   optional, input width; default:1280
+             --input-w1,   optional, input width; default:1280
+             --input-h,    optional, input height; default:960
+             --output-w,   optional, output width; default:1920, output height is same as input height.
+             --loop,       optional, how many loops need to run for performance test, default 0; 
+             --save,       optional, save file or not, default true; select from [true/false]
+             --enable-geo, optional, enable geo map image frist. default: no
+             --help,       usage
+
+    2.1 Local preview with primary mode  <BR>
+
+        Blender example:
+          # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
+
+
 6. **USB camera tests**  <BR>
 
         720P:
