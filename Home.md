@@ -16,7 +16,8 @@ Features:
     - Advanced features
        - Noise reduction: simple bilateral NR, temporal NR, wavelet NR
        - WDR: gaussian-based tone-mapping, histogram adjustment tone-mapping
-       - Fog removal: retinex algorithm.
+       - Fog removal: support retinex and dark channel prior algorithm.
+       - Blender: multi-band blender and fisheye geometry map correction.
   * Capture features support memory type of mmap and dma buffer.
   * Support 3rd party 3A lib which can be loaded dynamically.
   * Image processing based on both ISP and Open CL.
