@@ -28,12 +28,12 @@ Features:
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
 
 #### Framework Overview
-![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20151230.png)
+![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20160930.png)
 
 
 #### LibXCam Dataflow Diagram
-![xcam dataflow](https://github.com/01org/libxcam/blob/master/doc/xcam_dataflow_20151230.png)
+![xcam dataflow](https://github.com/01org/libxcam/blob/master/doc/xcam_dataflow_20160930.png)
 
 #### LibXCam OCL Image Processing Pipeline
-![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20151230.png)
+![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20160930.png)
 
