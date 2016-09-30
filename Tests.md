@@ -466,6 +466,7 @@
              --help,       usage
 
     6.1 Quality test  <BR>
+
           1) Blender
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
 
@@ -473,6 +474,7 @@
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo
 
     6.2 Performance test  <BR>
+
           1) Blender
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --save false --loop 1000
 
