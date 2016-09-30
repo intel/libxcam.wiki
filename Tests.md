@@ -387,9 +387,9 @@
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
-5. **Gstreamer xcamfilter tests**  <BR>
+6. **Gstreamer xcamfilter tests**  <BR>
 
-    5.1 Preview with videotestsrc plugin  <BR>
+    6.1 Preview with videotestsrc plugin  <BR>
 
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
@@ -397,7 +397,7 @@
         Command on camera device:
         # gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1920,height=1080 ! xcamfilter copy-mode=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-    5.2 Preview with filesrc plugin  <BR>
+    6.2 Preview with filesrc plugin  <BR>
 
         Command on linux PC:
         # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
@@ -424,7 +424,7 @@
           7) 3D-Denoise preview
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-    5.3 Record videos  <BR>
+    6.3 Record videos  <BR>
 
         Command on camera device:
           1) Normal preview
@@ -449,7 +449,7 @@
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 
-6. **Test-image-blend parameters interpret**  <BR>
+7. **Test-image-blend parameters interpret**  <BR>
    Options:
 
         Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
@@ -465,7 +465,7 @@
              --enable-geo, optional, enable geo map image frist. default: no
              --help,       usage
 
-    6.1 Quality test  <BR>
+    7.1 Quality test  <BR>
 
           1) Blender
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
@@ -473,7 +473,7 @@
           2) Blender + geometry
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo
 
-    6.2 Performance test  <BR>
+    7.2 Performance test  <BR>
 
           1) Blender
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --save false --loop 1000
@@ -482,7 +482,7 @@
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo --save false --loop 1000
 
 
-7. **USB camera tests**  <BR>
+8. **USB camera tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -493,7 +493,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-8. **Performance tests**  <BR>
+9. **Performance tests**  <BR>
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
