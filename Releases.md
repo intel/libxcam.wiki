@@ -1,6 +1,29 @@
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+#libxcam 0.7.0 release
+2016/09/30: release libxcam version 0.7.0 (https://github.com/01org/libxcam/releases/tag/release_0.7.0)
+ * 3D-NR quality and performance improvement.
+   - use image exposure parameters to adjust global denoise strength.
+   - calculate image local variation to adjust local denoise strength.
+   - optimize OCL kernel by shared local memory and sub-group to
+     improve performance.
+ * defog/dehaze quality improvement based on DCP(dark channel prior).
+   - enable dark channel prior to improve hazy image quality.
+   - fix image corruption in recover step.
+   - add lateral-range filter to smooth dark channel and remove
+     halo effect.
+ * enable multi-band blender for image stitching.
+   - based on gaussian and laplacian pyramid and blend images in each
+     band, then reconstruct stitching image from pyramid level.
+   - blender can smooth seams and prevent ghosting.
+ * enable geometry correction.
+   - map 2D image from src to dst image based on coordinate table which
+     is center aligned.
+   - prevent sawtooth edge by OCL sampler.
+ * gst-xcamfilter feature supports.
+   - xcamfilter can co-work with different camera source.
+
 #libxcam 0.6.1 release
-2016/07/29: release libxcam version 0.6.1(https://github.com/01org/libxcam/releases/tag/release_0.6.1)
+2016/07/29: release libxcam version 0.6.1 (https://github.com/01org/libxcam/releases/tag/release_0.6.1)
 * enable 3D noise reduction, performance stay tuned.
    - suppress image noise in both temporal and spatial domain.
    - the algorithm applies denoise filter based on pixel-block differences
@@ -17,7 +40,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
      co-work with isp processor(as pre-image processor).
 
 #libxcam 0.6.0 release
-2016/06/30: release libxcam version 0.6.0(https://github.com/01org/libxcam/releases/tag/release_0.6.0)
+2016/06/30: release libxcam version 0.6.0 (https://github.com/01org/libxcam/releases/tag/release_0.6.0)
 * enable block-split version of histogram based WDR tone-mapping algorithm.
    - divide image into several blocks and apply bidirectional log based
      function on luminance to improve the contrast inside each block.
