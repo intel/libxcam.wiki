@@ -1,9 +1,8 @@
 #### Introduction
 
-libXCam is a project for extended camera features, especially 3A process.
-It separates 3A algorithm and image processors, and makes user defined
-algorithm possible. This framework also makes GPU/CPU/ISP joining image
-processing.
+libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots features supported in image processing, 3A processing and smart analysis.
+It separates 3A algorithms and image processors which mostly accelerated by HW, and makes user defined
+algorithms possible. This library makes GPU/CPU/ISP working together to improve image quality.
 
 Features:
   * Image processing features.
