@@ -250,7 +250,7 @@
 
         4) Dcp test
          # test-cl-image -t dcp -f NV12 -i <inputfile> -o <outputfile>
-           e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
+           e.g.: # test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
 
         5) Wavelet test
           a. Haar-wavelet
