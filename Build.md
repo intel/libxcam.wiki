@@ -1,4 +1,4 @@
-* Prerequisite
+* **`Prerequisite`**
  * install gcc/g++, automake, autoconf, libtool
  * Linux kernel > 3.10
  * install libdrm-dev
