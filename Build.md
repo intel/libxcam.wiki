@@ -18,6 +18,7 @@
         --enable-aiq            enable Aiq 3A algorithm build, [default=no]
         --enable-gst            enable gstreamer plugin build, [default=no]
         --enable-libcl          enable libcl image processor, [default=no]
+        --enable-opencv         enable opencv library, [default=no]
         --enable-docs           build Doxygen documentation [default=no]
         --enable-3alib          enable 3A lib build, [default=no]
         --enable-smartlib       enable smart analysis lib build, [default=no]
@@ -25,6 +26,6 @@
    *Example:*
 
         ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst --enable-drm \
-              --enable-libcl --enable-profiling --enable-smartlib
+              --enable-libcl --enable-opencv --enable-profiling --enable-smartlib
 
 * **`make && make install`**
