@@ -1,6 +1,5 @@
 * **`Prerequisite`**
-
-        * install gcc/g++, automake, autoconf, libtool
+ * install gcc/g++, automake, autoconf, libtool
  * Linux kernel > 3.10
  * install libdrm-dev
  * If --enable-libcl, need compile ocl driver <beignet> https://www.freedesktop.org/wiki/Software/Beignet/
