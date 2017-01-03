@@ -11,7 +11,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
    - enable feature detection and match based on OpenCV optical flow algorithm.
    - enable seam mask to improve the quality of blender.
 
- * xcamfilter can co-work with xcamsrc
+ * gstreamer plugin xcamfilter can co-work with xcamsrc
 
 #libxcam 0.7.0 release
 2016/09/30: release libxcam version 0.7.0 (https://github.com/01org/libxcam/releases/tag/release_0.7.0)
