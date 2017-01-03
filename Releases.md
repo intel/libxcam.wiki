@@ -1,4 +1,18 @@
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+#libxcam 0.8.0 release
+2016/12/30: release libxcam version 0.8.0
+ * Digital Video Stabilization (DVS)
+   - enable DVS smart analysis plugin.
+   - algorithms used in DVS (feature detect, optical flow, motion model estimation) are based on OpenCV.
+   - implement image warp perspective algorithm in CL kernel.
+
+ * Image stitching to create panorama photography
+   - implement fisheye calculation which map location to equirectangular.
+   - enable feature detection and match based on OpenCV optical flow algorithm.
+   - enable seam mask to improve the quality of blender.
+
+ * xcamfilter can co-work with xcamsrc
+
 #libxcam 0.7.0 release
 2016/09/30: release libxcam version 0.7.0 (https://github.com/01org/libxcam/releases/tag/release_0.7.0)
  * 3D-NR quality and performance improvement.
