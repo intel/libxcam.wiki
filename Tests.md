@@ -217,7 +217,7 @@
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
              -t type            specify image handler type
-                                select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise]
+                                select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise, fisheye]
              -f input_format    specify a input format
              -W image width     specify input image width
              -H image height    specify input image height
@@ -260,6 +260,10 @@
         6) 3D-Denoise test
          # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
            e.g.: # test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
+
+        7) fisheye test
+         # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
+           e.g.: # test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
 5. **Gstreamer xcamsrc tests**  <BR>
@@ -424,6 +428,9 @@
           7) 3D-Denoise preview
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+          8) DVS preview
+           # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
     6.3 Record videos  <BR>
 
         Command on camera device:
@@ -448,6 +455,8 @@
           7) 3D-Denoise preview
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
+          7) DVS preview
+           # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1  ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 7. **Test-image-blend parameters interpret**  <BR>
    Options:
@@ -481,8 +490,40 @@
           2) Blender + geometry
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo --save false --loop 1000
 
+8. **Test-image-stitching parameters interpret**  <BR>
+   Options:
 
-8. **USB camera tests**  <BR>
+        Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
+             --input       input image(NV12)
+             --output      output image(NV12)
+             --input-w     optional, input width, default: 1920
+             --input-h     optional, input height, default: 1080
+             --output-w    optional, output width, default: 1920
+             --output-h    optional, output width, default: 960
+             --loop        optional, how many loops need to run for performance test, default: 0
+             --save        optional, save file or not, select from [true/false], default: true
+             --stitch-mode optional, image stitching mode, select from [360/blend], default: 360
+             --enable-seam optional, enable seam finder in blending area, default: no
+             --help        usage
+
+    8.1 Quality test  <BR>
+
+          1) Image stitching test
+           # test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960
+
+          2) Blender(fisheye + blender) test
+           # test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --stitch-mode blend
+
+    8.2 Performance test  <BR>
+
+          1) Image stitching test
+           # test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --save false --loop 1000
+
+          2) Blender(fisheye + blender) test
+           # test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --stitch-mode blend --save false --loop 1000
+
+
+9. **USB camera tests**  <BR>
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -493,7 +534,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-9. **Performance tests**  <BR>
+10. **Performance tests**  <BR>
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
