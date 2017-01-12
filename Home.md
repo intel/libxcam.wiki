@@ -1,6 +1,6 @@
 #### Introduction
 
-libXCam is a project for extended camera features. and focus on image/video quality improvement. There are lots features supported in image pre-processing, image post-processing and smart analysis.
+libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots features supported in image pre-processing, image post-processing and smart analysis.
 This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
 Features:
