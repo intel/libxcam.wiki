@@ -11,19 +11,18 @@ Features:
     - Basic features
        Gamma correction, MACC, color space, demosaicing, noise reduction,
        edge enhancement.
-    - Advanced features
+    - Advanced features (OpenCL)
        - Noise reduction: simple bilateral NR, temporal NR, wavelet NR
        - WDR: gaussian-based tone-mapping, histogram adjustment tone-mapping
        - Fog removal: support retinex and dark channel prior algorithm.
        - Blender: multi-band blender and fisheye geometry map correction.
        - Digital video stabilization.
        - 360 degree video stitching.
-  * Capture features support memory type of mmap and dma buffer.
-  * Support 3rd party 3A lib which can be loaded dynamically.
-  * Image processing based on both ISP and Open CL.
-  * Support 3a analysis tuning framework for different features
+  * support buffer-sharing from capture, image processing to HW encoder.
+  * Support 3rd party 3A tuning lib which can be loaded dynamically.
+  * Image processing based on Open CL and ISP.
   * Support smart analysis framework
-  * Support as gstreamer plugin <xcamsrc>
+  * Support as gstreamer plugin <xcamsrc> and <xcamfilter>
 
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
 
