@@ -26,8 +26,8 @@
    *Example:*
 
         $ ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst \
-          --enable-drm --enable-libcl --enable-opencv --enable-profiling \
-          --enable-smartlib
+              --enable-drm --enable-libcl --enable-opencv --enable-profiling \
+              --enable-smartlib
 
 * **`make`**
 
