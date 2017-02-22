@@ -29,6 +29,6 @@
               --enable-drm --enable-libcl --enable-opencv --enable-profiling \
               --enable-smartlib
 
-* **`make`**
+* **`$ make`**
 
-* **`sudo make install`**
+* **`$ sudo make install`**
