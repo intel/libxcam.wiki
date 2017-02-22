@@ -10,7 +10,8 @@
 
 * **`$ ./autogen.sh [options]`**
 
-        --prefix=PREFIX         install architecture-independent files in PREFIX [default=/usr/local]
+        --prefix=PREFIX         install architecture-independent files in PREFIX
+                                [default=/usr/local]
         --enable-debug          enable debug, [default=no]
         --enable-profiling      enable profiling, [default=no]
         --enable-drm            enable drm buffer, [default=yes]
@@ -24,8 +25,9 @@
 
    *Example:*
 
-        $ ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst --enable-drm \
-              --enable-libcl --enable-opencv --enable-profiling --enable-smartlib
+        $ ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst \
+          --enable-drm --enable-libcl --enable-opencv --enable-profiling \
+          --enable-smartlib
 
 * **`make`**
 
