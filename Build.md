@@ -25,9 +25,8 @@
 
    *Example:*
 
-        $ ./configure --prefix=/usr --enable-3alib --enable-gst \
-              --enable-drm --enable-libcl --enable-opencv --enable-profiling \
-              --enable-smartlib
+        $ ./autogen.sh --prefix=/usr --enable-3alib --enable-gst --enable-drm \
+           --enable-libcl --enable-opencv --enable-profiling --enable-smartlib
 
 * **`$ make`**
 
