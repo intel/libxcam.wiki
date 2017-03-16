@@ -25,7 +25,7 @@
 
    *Example:*
 
-        $ ./configure --prefix=/usr --enable-3alib --enable-aiq --enable-gst \
+        $ ./configure --prefix=/usr --enable-3alib --enable-gst \
               --enable-drm --enable-libcl --enable-opencv --enable-profiling \
               --enable-smartlib
 
