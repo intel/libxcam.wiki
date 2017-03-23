@@ -36,3 +36,6 @@ To register libxcam public maillist, please go to: https://lists.01.org/mailman/
 #### LibXCam OCL Image Processing Pipeline
 ![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20160930.png)
 
+#### Report Bugs
+    * Public issues, go to https://github.com/01org/libxcam/issues 
+    * Security issues, please mail to feng.yuan@intel.com directly
