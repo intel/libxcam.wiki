@@ -1,11 +1,7 @@
 [[Home]]<br>
 [[Build]]<br>
 [[How to submit patch]]<br>
-[[Releases]]<br>
-* 
-1. 
-***
-
+- [[Releases]]<br>
     - [[libxcam 0.8.0 release|Releases#libxcam-080-release]]<br>
     - [[libxcam 0.7.0 release|Releases#libxcam-070-release]]<br>
     - [[libxcam 0.6.1 release|Releases#libxcam-061-release]]<br>
