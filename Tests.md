@@ -165,7 +165,7 @@
          # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
-#### 3. Test-pipe-manager parameters interpret
+#### 3. Test-pipe-manager
    Options:
 
         Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
