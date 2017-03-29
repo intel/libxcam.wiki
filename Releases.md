@@ -1,5 +1,6 @@
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
-#libxcam 0.8.0 release
+
+## libxcam 0.8.0 release
 2016/12/30: release libxcam version 0.8.0 (https://github.com/01org/libxcam/releases/tag/release_0.8.0)
  * Digital Video Stabilization (DVS)
    - enable DVS smart analysis plugin.
@@ -13,7 +14,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
 
  * gstreamer plugin xcamfilter can co-work with xcamsrc
 
-#libxcam 0.7.0 release
+## libxcam 0.7.0 release
 2016/09/30: release libxcam version 0.7.0 (https://github.com/01org/libxcam/releases/tag/release_0.7.0)
  * 3D-NR quality and performance improvement.
    - use image exposure parameters to adjust global denoise strength.
@@ -36,7 +37,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
  * gst-xcamfilter feature supports.
    - xcamfilter can co-work with different camera source.
 
-#libxcam 0.6.1 release
+## libxcam 0.6.1 release
 2016/07/29: release libxcam version 0.6.1 (https://github.com/01org/libxcam/releases/tag/release_0.6.1)
 * enable 3D noise reduction, performance stay tuned.
    - suppress image noise in both temporal and spatial domain.
@@ -53,7 +54,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
    - wireframe/scaler/waveletNR moved to post image processor which can
      co-work with isp processor(as pre-image processor).
 
-#libxcam 0.6.0 release
+## libxcam 0.6.0 release
 2016/06/30: release libxcam version 0.6.0 (https://github.com/01org/libxcam/releases/tag/release_0.6.0)
 * enable block-split version of histogram based WDR tone-mapping algorithm.
    - divide image into several blocks and apply bidirectional log based
@@ -85,7 +86,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
    - separate major code into different modules, e.g. xcore/isp/ocl/3a.
    - support NV12 stream as fake input instead of camera sensor.
 
-#libxcam 0.5.0 release
+## libxcam 0.5.0 release
 2016/03/28: release libxcam version 0.5.0 (https://github.com/01org/libxcam/releases/tag/release_0.5.0)
 * enable new WDR tone mapping based on histogram adjustment.
     - apply bidirectional log based function on luminance to improve
@@ -112,7 +113,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
 * support swap-buffer on nv12 format if only single plane need to
    process.
 
-#libxcam 0.4.0 release
+## libxcam 0.4.0 release
 2015/12/30: release libxcam version 0.4.0 (https://github.com/01org/libxcam/releases/tag/release_0.4.0)
 * improve performance on OCL pipeline.
     - design new formats and pipeline to save memory IO.
@@ -134,7 +135,7 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
       neighbor pixels with a Gaussian blur filter.
 * add bayer raw video input to simulate camera sensor.
 
-#libxcam 0.2.1 release
+## libxcam 0.2.1 release
 libxcam 0.2.1 mainly provided some performance tuning fixes and ability to work with intel's new 3A library.
 
 libxcam 0.2.1 release link: [libxcam 0.2.1 release](https://github.com/01org/libxcam/releases/tag/release_0.2.1)
@@ -148,12 +149,12 @@ libxcam 0.2.1 provided the async processing and tiling surface operation.
 libxcam 0.2.1 can work with intel's new 3A library and firmware.
 
 
-# libxcam 0.2.0 release
+## libxcam 0.2.0 release
 libxcam 0.2.0 provided the basic and advanced features for image capturing and processing by opencl.
 
 0.2.0 release branch: [github 0.2.0 branch](https://github.com/01org/libxcam/tree/0.2.0)
 
-## 0.2.0 detailed features
+### 0.2.0 detailed features:
 ### Basic pipeline
 * **Statistic info extraction**
 
