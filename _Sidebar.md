@@ -1,24 +1,23 @@
 - [Home](Home)
-- [[Home]]
-- [[Build]]
+- [Build](Build)
 - [How to submit patch](How-to-submit-patch)
-- [[Releases]]
-    - [[libxcam 0.8.0 release|Releases#libxcam-080-release]]
-    - [[libxcam 0.7.0 release|Releases#libxcam-070-release]]
-    - [[libxcam 0.6.1 release|Releases#libxcam-061-release]]
-    - [[libxcam 0.6.0 release|Releases#libxcam-060-release]]
-    - [[libxcam 0.5.0 release|Releases#libxcam-050-release]]
-    - [[libxcam 0.4.0 release|Releases#libxcam-040-release]]
-    - [[libxcam 0.2.1 release|Releases#libxcam-021-release]]
-    - [[libxcam 0.2.0 release|Releases#libxcam-020-release]]
-- [[Tests]]
-    - [[1. Install 3a/smart plugins if needed|Tests#1-install-3asmart-plugins-if-needed]]
-    - [[2. Test-device-manager parameters interpret|Tests#2-test-device-manager-parameters-interpret]]
-    - [[3. Test-pipe-manager parameters interpret|Tests#3-test-pipe-manager-parameters-interpret]]
-    - [[4. Test-cl-image parameter interpret|Tests#4-test-cl-image-parameter-interpret]]
-    - [[5. Gstreamer xcamsrc tests|Tests#5-gstreamer-xcamsrc-tests]]
-    - [[6. Gstreamer xcamfilter tests|Tests#6-gstreamer-xcamfilter-tests]]
-    - [[7. Test-image-blend parameters interpret|Tests#7-test-image-blend-parameters-interpret]]
-    - [[8. Test-image-stitching parameters interpret|Tests#8-test-image-stitching-parameters-interpret]]
-    - [[9. USB camera tests|Tests#9-usb-camera-tests]]
-    - [[10. Performance tests|Tests#10-performance-tests]]
+- [Releases](Releases)
+    - [libxcam 0.8.0 release](Releases#libxcam-080-release)
+    - [libxcam 0.7.0 release](Releases#libxcam-070-release)
+    - [libxcam 0.6.1 release](Releases#libxcam-061-release)
+    - [libxcam 0.6.0 release](Releases#libxcam-060-release)
+    - [libxcam 0.5.0 release](Releases#libxcam-050-release)
+    - [libxcam 0.4.0 release](Releases#libxcam-040-release)
+    - [libxcam 0.2.1 release](Releases#libxcam-021-release)
+    - [libxcam 0.2.0 release](Releases#libxcam-020-release)
+- [Tests](Tests)
+    - [1. Install 3a/smart plugins if needed](Tests#1-install-3asmart-plugins-if-needed)
+    - [2. Test-device-manager parameters interpret](Tests#2-test-device-manager-parameters-interpret)
+    - [3. Test-pipe-manager parameters interpret](Tests#3-test-pipe-manager-parameters-interpret)
+    - [4. Test-cl-image parameter interpret](Tests#4-test-cl-image-parameter-interpret)
+    - [5. Gstreamer xcamsrc tests](Tests#5-gstreamer-xcamsrc-tests)
+    - [6. Gstreamer xcamfilter tests](Tests#6-gstreamer-xcamfilter-tests)
+    - [7. Test-image-blend parameters interpret](Tests#7-test-image-blend-parameters-interpret)
+    - [8. Test-image-stitching parameters interpret](Tests#8-test-image-stitching-parameters-interpret)
+    - [9. USB camera tests](Tests#9-usb-camera-tests)
+    - [10. Performance tests](Tests#10-performance-tests)
