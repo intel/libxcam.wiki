@@ -16,6 +16,8 @@
       -c                 process image with cl kernel
       -f pixel_fmt       specify output pixel format
                          pixel_fmt select from [NV12, YUYV, BA10, BA12], default is [NV12]
+      -W image_width     specify image width, default is [1920]
+      -H image_height    specify image height, default is [1080]
       -d cap_mode        specify capture mode
                          cap_mode select from [video, still], default is [video]
       -b brightness      specify brightness level
@@ -24,8 +26,6 @@
       -p preview on      local display
       --usb              specify node for usb camera device, enables capture path through USB camera 
                          specify [/dev/video4, /dev/video5] depending on which node USB camera is attached
-      --resolution       specify the resolution of usb camera
-                         select from [1920x1080, 1280x720 ...], default is [1920x1080]
       -e display_mode    preview mode
                          select from [primary, overlay], default is [primary]
       --sync             set analyzer in sync mode
@@ -175,12 +175,18 @@
       --3d-denoise       specify 3D Denoise mode
                          select from [disabled, yuv, uv], default is [disabled]
       --enable-wireframe enable wire frame
-      -p                 enable local display
+      --enable-warp      enable image warp
+      --display-mode     display mode
+                         select from [primary, overlay], default is [primary]
+      -p                 enable local display, need root privilege
       -h                 help
 
 ###### 3.1 Local preview test
     1) Normal preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
+      1080p:
+       # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
+      720p:
+       # test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
 
     2) Haar-Wavelet preview
      # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
@@ -412,6 +418,9 @@
       8) DVS preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
+      9) Stitch preview
+       # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
 ###### 6.3 Record videos
     Command on camera device:
       1) Normal preview
@@ -436,8 +445,10 @@
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
       8) DVS preview
-       # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1  ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
+       # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
+      9) Stitch preview
+       # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 ### 7. Test-image-blend
     Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
@@ -478,17 +489,17 @@
       --output-h    optional, output width, default: 960
       --loop        optional, how many loops need to run for performance test, default: 0
       --save        optional, save file or not, select from [true/false], default: true
-      --stitch-mode optional, image stitching mode, select from [360/blend], default: 360
+      --scale-mode  optional, image scaling mode, select from [local/global], default: local
       --enable-seam optional, enable seam finder in blending area, default: no
       --help        usage
 
 ###### 8.1 Quality test
 
-      1) local scale mode
-       # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --save true
+    1) local scale mode
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --save true
 
-      2) global scale mode
-       # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --save false
+    2) global scale mode
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --save false
 
 ###### 8.2 Performance test
 > This result is just for reference. For the actual results, please refer to [[10. Performance](Tests#10-performance)].
@@ -502,21 +513,51 @@
 
 ### 9. USB camera
     720P:
-      # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
-      or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
+      # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
+      or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
 
     1080P:
-      # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
-      or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
+      # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
+      or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
 
 
 ### 10. Performance
+    Command on linux PC:
+      # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
-    Please refer to: Gstreamer tests --> Preview with raw-file tests
+    Command on camera device:
+      1) Basic profile
+       # export OCL_TILING=1 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=0 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
 
-    e.g.: performance test for haar-Wavelet
-      a. On linux PC, run command:
-       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
-      b. On camera device, run command:
-       # export OCL_TILING=0 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 wavelet-mode=5 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
-      c. Record Current fps
+      2) Advanced profile
+       # export OCL_TILING=1 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=1 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+
+      3) Extreme profile
+       # export OCL_TILING=1 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA10" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+
+      4) Haleq-WDR preview
+       # export OCL_TILING=1 && gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" input-format="BA12" pipe-profile=2 wdr-mode=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr cabac=true ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000
+
+      5) Haar-Wavelet preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 wavelet-mode=5 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      6) Haar-BayesShrink preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 wavelet-mode=6 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      7) Retinex preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=retinex ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      8) Dcp preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=dcp ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      9) Wireframe preview (need face detection plugin)
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      10) 3D-Denoise preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      11) DVS preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
+
+      12) Stitch preview
+       # export OCL_TILING=1 && gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
