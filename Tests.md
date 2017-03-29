@@ -167,8 +167,7 @@
          # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
          # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
 
-
-3. **Test-pipe-manager parameters interpret**  <BR>
+#### 3. Test-pipe-manager parameters interpret
    Options:
 
         Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
@@ -210,7 +209,7 @@
            # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
 
 
-4. **Test-cl-image parameter interpret**  <BR>
+#### 4. Test-cl-image parameter interpret
    Options:
 
         Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
@@ -264,7 +263,7 @@
            e.g.: # test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
-5. **Gstreamer xcamsrc tests**  <BR>
+#### 5. Gstreamer xcamsrc tests
 
     5.1 Preview tests  <BR>
 
@@ -389,7 +388,7 @@
              # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 
-6. **Gstreamer xcamfilter tests**  <BR>
+#### 6. Gstreamer xcamfilter tests
 
     6.1 Preview with videotestsrc plugin  <BR>
 
@@ -456,7 +455,7 @@
           7) DVS preview
            # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1  ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-7. **Test-image-blend parameters interpret**  <BR>
+#### 7. Test-image-blend parameters interpret
    Options:
 
         Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
@@ -488,7 +487,8 @@
           2) Blender + geometry
            # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo --save false --loop 1000
 
-8. **Test-image-stitching parameters interpret**  <BR>
+
+#### 8. Test-image-stitching parameters interpret
    Options:
 
         Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
@@ -521,7 +521,7 @@
            # test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --stitch-mode blend --save false --loop 1000
 
 
-9. **USB camera tests**  <BR>
+#### 9. USB camera tests
 
         720P:
           # test-device-manager -m dma -f YUYV -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1280x960
@@ -532,7 +532,7 @@
           or: # test-device-manager -m dma -f NV12 -d video -e overlay -p --disable-post --usb /dev/videoX --resolution 1920x1080
 
 
-10. **Performance tests**  <BR>
+#### 10. Performance tests
 
         Please refer to: Gstreamer tests --> Preview with raw-file tests
 
