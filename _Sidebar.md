@@ -1,8 +1,8 @@
-[[Home]]
-[[Build]]
-[[How to submit patch]]
-[[Releases]]
-[[Tests]]
+[[Home]]<br>
+[[Build]]<br>
+[[How to submit patch]]<br>
+[[Releases]]<br>
+[[Tests]]<br>
 
 
     - [[Tests|Tests]]
