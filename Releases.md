@@ -6,12 +6,10 @@ Libxcam is an eXtented CAMera features Framework. It connects 3A image processin
    - enable DVS smart analysis plugin.
    - algorithms used in DVS (feature detect, optical flow, motion model estimation) are based on OpenCV.
    - implement image warp perspective algorithm in CL kernel.
-
  * Image stitching to create panorama photography
    - implement fisheye calculation which map location to equirectangular.
    - enable feature detection and match based on OpenCV optical flow algorithm.
    - enable seam mask to improve the quality of blender.
-
  * gstreamer plugin xcamfilter can co-work with xcamsrc
 
 ## libxcam 0.7.0 release
