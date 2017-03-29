@@ -11,4 +11,4 @@
     - [[libxcam 0.2.1 release|Releases#libxcam-021-release]]
     - [[libxcam 0.2.0 release|Releases#libxcam-020-release]]
 - [[Tests]]
-    - [[2. Test-device-manager parameters interpret|Tests#2. Test-device-manager parameters interpret]]
+    - [[2. Test-device-manager parameters interpret|Tests#2-test-device-manager-parameters-interpret]]
