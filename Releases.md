@@ -138,7 +138,7 @@ libxcam 0.2.1 mainly provided some performance tuning fixes and ability to work 
 
 libxcam 0.2.1 release link: [libxcam 0.2.1 release](https://github.com/01org/libxcam/releases/tag/release_0.2.1)
 
-## 0.2.1 detailed features
+### 0.2.1 detailed features:
 
 libxcam 0.2.1 provided combined cl kernel for basic pipeline(blc, 3a-stats, wb, gamma, demosaic, macc, csc) which can save the IO bandwidth.
 
