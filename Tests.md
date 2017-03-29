@@ -1,52 +1,50 @@
-#### 1. Install 3a/smart plugins if needed
+### 1. Install 3a/smart plugins
+> Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
+
     $ cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
     $ cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
 
-    Libxcam will load the dynamic libraries automatically.
-
-#### 2. Test-device-manager parameters interpret
-   Options:
-
-        Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
-             -a analyzer   specify a analyzer
+### 2. Test-device-manager parameters interpret
+    Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
+        -a analyzer        specify a analyzer
                            select from [simple, aiq, dynamic], default is [simple]
-             -m mem_type   specify video memory type
+        -m mem_type        specify video memory type
                            mem_type select from [dma, mmap], default is [mmap]
-             -s            save file to capture_buffer
-             -n interval   save file on every [interval] frame
-             -c            process image with cl kernel
-             -f pixel_fmt  specify output pixel format
+        -s                 save file to capture_buffer
+        -n interval        save file on every [interval] frame
+        -c                 process image with cl kernel
+        -f pixel_fmt       specify output pixel format
                            pixel_fmt select from [NV12, YUYV, BA10, BA12], default is [NV12]
-             -d cap_mode   specify capture mode
+        -d cap_mode        specify capture mode
                            cap_mode select from [video, still], default is [video]
-             -b brightness specify brightness level
+        -b brightness      specify brightness level
                            brightness level select from [0, 256], default is [128]
-             -i frame_save specify the frame count to save, default is 0 which means endless
-             -p preview on local display
-             --usb         specify node for usb camera device, enables capture path through USB camera 
+        -i frame_save      specify the frame count to save, default is 0 which means endless
+        -p preview on      local display
+        --usb              specify node for usb camera device, enables capture path through USB camera 
                            specify [/dev/video4, /dev/video5] depending on which node USB camera is attached
-             --resolution  specify the resolution of usb camera
+        --resolution       specify the resolution of usb camera
                            select from [1920x1080, 1280x720 ...], default is [1920x1080]
-             -e display_mode    preview mode
+        -e display_mode    preview mode
                            select from [primary, overlay], default is [primary]
-             --sync        set analyzer in sync mode
-             -r raw_input  specify the path of raw image as fake source instead of live camera
-             --capture capture_stage      specify the capture stage of image
+        --sync             set analyzer in sync mode
+        -r raw_input       specify the path of raw image as fake source instead of live camera
+        --capture          capture_stage specify the capture stage of image
                            capture_stage select from [bayer, tonemapping], default is [tonemapping]
-             --wdr-mode    specify wdr mode. select from [gaussian, haleq]
-             --defog-mode mode   enable defog
+        --wdr-mode         specify wdr mode. select from [gaussian, haleq]
+        --defog-mode mode  enable defog
                            select from [disabled, retinex, dcp], default is [disabled]
-             --wavelet-mode specify wavelet denoise mode, default is off
+        --wavelet-mode     specify wavelet denoise mode, default is off
                            select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
-             --3d-denoise  specify 3D Denoise mode
+        --3d-denoise       specify 3D Denoise mode
                            select from [disabled, yuv, uv], default is [disabled]
-             --enable-wireframe  enable wire frame
-             --pipeline    pipe mode
+        --enable-wireframe enable wire frame
+        --pipeline         pipe mode
                            select from [basic, advance, extreme], default is [basic]
-             --disable-post disable cl post image processor
-             -h            help
+        --disable-post     disable cl post image processor
+        -h                 help
 
-    2.1 Local preview with primary mode  <BR>
+#### 2.1 Local preview with primary mode
 
         Cl feature tests:
           1) CL preview
