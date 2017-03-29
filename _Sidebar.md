@@ -14,6 +14,7 @@
     - [1. Install 3a/smart plugins](Tests#1-install-3asmart-plugins)
     - [2. Test-device-manager](Tests#2-test-device-manager)
         - [2.1 Local preview with primary mode](Tests#21-local-preview-with-primary-mode)
+        - [2.2 Local preview with overlay mode](Tests#22-local-preview-with-overlay-mode)
     - [3. Test-pipe-manager](Tests#3-test-pipe-manager)
     - [4. Test-cl-image](Tests#4-test-cl-image)
     - [5. xcamsrc plugin](Tests#5-xcamsrc-plugin)
