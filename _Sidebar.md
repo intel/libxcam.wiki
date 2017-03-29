@@ -1,7 +1,8 @@
-- [[Home]]<br>
-- [[Build]]<br>
-- [[How to submit patch]]<br>
-- [[Releases]]<br>
+- [Home](Home)
+- [[Home]]
+- [[Build]]
+- [[How to submit patch]]
+- [[Releases]]
     - [[libxcam 0.8.0 release|Releases#libxcam-080-release]]
     - [[libxcam 0.7.0 release|Releases#libxcam-070-release]]
     - [[libxcam 0.6.1 release|Releases#libxcam-061-release]]
