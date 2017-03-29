@@ -1,5 +1,5 @@
 #### 1. Install 3a/smart plugins if needed
-        cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
+    cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
         cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
 
         Libxcam will load the dynamic libraries automatically.
