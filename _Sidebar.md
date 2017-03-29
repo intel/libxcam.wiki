@@ -11,6 +11,5 @@
     - [[libxcam 0.2.1 release|Releases#libxcam-021-release]]
     - [[libxcam 0.2.0 release|Releases#libxcam-020-release]]
 - [[Tests]]
-    - [[1. Install 3a/smart plugins if needed|Tests#2-test-device-manager-parameters-interpret]]
-
+    - [[1. Install 3a/smart plugins if needed|Tests#1-install-3asmart-plugins-if-needed]]
     - [[2. Test-device-manager parameters interpret|Tests#2-test-device-manager-parameters-interpret]]
