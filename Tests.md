@@ -1,3 +1,5 @@
+1. Install 3a/smart plugins if needed
+
 1. **Install 3a/smart plugins if needed**  <BR>
 
         cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
