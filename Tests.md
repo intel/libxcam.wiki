@@ -1,14 +1,10 @@
-* 1. Install 3a/smart plugins if needed
-
-1. **Install 3a/smart plugins if needed**  <BR>
-
+#### 1. Install 3a/smart plugins if needed
         cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
         cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
 
         Libxcam will load the dynamic libraries automatically.
 
-
-2. **Test-device-manager parameters interpret**  <BR>
+#### 2. Test-device-manager parameters interpret
    Options:
 
         Usage: test-device-manager [-a analyzer] [-m mem_type] [-f pixel_fmt] ...
