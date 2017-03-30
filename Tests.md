@@ -45,7 +45,7 @@
       --disable-post     disable cl post image processor
       -h                 help
 
-###### 2.1 Local preview with primary mode
+##### 2.1 Local preview with primary mode
     Cl feature tests:
       1) CL preview
        # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme
@@ -84,7 +84,7 @@
       4) Wireframe preview (need face detection plugin)
        # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-wireframe
 
-###### 2.2 Local preview with overlay mode
+##### 2.2 Local preview with overlay mode
     Cl feature tests:
       1) CL preview
        # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -e overlay
@@ -123,7 +123,7 @@
       4) Wireframe preview (need face detection plugin)
        # test-device-manager -m dma -f NV12 -d video -p -a aiq --enable-wireframe -e overlay
 
-###### 2.3 Local preview with raw file
+##### 2.3 Local preview with raw file
     Cl feature tests:
       1) CL preview
        # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=extreme -r capture_buffer_ba10.raw
@@ -149,14 +149,14 @@
       8) 3D-Denoise preview
        # test-device-manager -m dma -c -f BA10 -d still -p -a dynamic --pipeline=advance --3d-denoise=yuv -r capture_buffer_ba10.raw
 
-###### 2.4 Raw file grabbing tests
+##### 2.4 Raw file grabbing tests
     1) BA10 format: 
      # test-device-manager -f BA10 -m mmap -d still -s -i 100 -n 10 --disable-post
 
     2) BA12 format: 
      # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
-###### 2.5 Capture a raw video stream
+##### 2.5 Capture a raw video stream
     # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
     # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
     # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
@@ -181,7 +181,7 @@
       -p                 enable local display, need root privilege
       -h                 help
 
-###### 3.1 Local preview test
+##### 3.1 Local preview tests
     1) Normal preview
       1080p:
        # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
@@ -222,7 +222,7 @@
                          select from [rgbatonv12, yuyvtorgba, nv12torgba]
       -h                 help
 
-###### 4.1 Image processing tests
+##### 4.1 Image processing tests
     1) Demo test
      # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
        e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
@@ -260,7 +260,7 @@
 
 ### 5. xcamsrc plugin
 
-###### 5.1 Preview tests
+##### 5.1 Preview tests
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -303,7 +303,7 @@
         4) Wireframe preview (need face detection plugin)
          # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-###### 5.2 Preview with raw-file tests
+##### 5.2 Preview with raw-file tests
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -336,7 +336,7 @@
         9) Fakesink
          # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
-###### 5.3 Record videos
+##### 5.3 Record videos
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! h264parse ! video/x-h264, stream-format=byte-stream ! tee name=rec ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false rec. ! queue ! h264parse ! video/x-h264, stream-format=avc ! qtmux faststart=false ! filesink location=video.mp4
 
@@ -382,14 +382,14 @@
 
 ### 6. xcamfilter plugin
 
-###### 6.1 Preview with videotestsrc plugin
+##### 6.1 Preview with videotestsrc plugin
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
     Command on camera device:
       # gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1920,height=1080 ! xcamfilter copy-mode=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-###### 6.2 Preview with filesrc plugin
+##### 6.2 Preview with filesrc plugin
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -421,7 +421,7 @@
       9) Stitch preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-###### 6.3 Record videos
+##### 6.3 Record videos
     Command on camera device:
       1) Normal preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
@@ -464,14 +464,14 @@
       --enable-geo, optional, enable geo map image frist. default: no
       --help,       usage
 
-###### 7.1 Quality test
+##### 7.1 Quality tests
     1) Blender
      # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
 
     2) Blender + geometry
      # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo
 
-###### 7.2 Performance test
+##### 7.2 Performance tests
     1) Blender
      # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --save false --loop 1000
 
@@ -493,7 +493,7 @@
       --enable-seam optional, enable seam finder in blending area, default: no
       --help        usage
 
-###### 8.1 Quality test
+##### 8.1 Quality tests
 
     1) local scale mode
      # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --save true
@@ -501,7 +501,7 @@
     2) global scale mode
      # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --save false
 
-###### 8.2 Performance test
+##### 8.2 Performance tests
 > This result is just for reference. For the actual results, please refer to [[10. Performance](Tests#10-performance)].
 
     1) local scale mode
