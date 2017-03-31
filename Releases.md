@@ -1,3 +1,13 @@
+#### Release list：
+- [libxcam 0.8.0 release](Releases#libxcam-080-release)
+- [libxcam 0.7.0 release](Releases#libxcam-070-release)
+- [libxcam 0.6.1 release](Releases#libxcam-061-release)
+- [libxcam 0.6.0 release](Releases#libxcam-060-release)
+- [libxcam 0.5.0 release](Releases#libxcam-050-release)
+- [libxcam 0.4.0 release](Releases#libxcam-040-release)
+- [libxcam 0.2.1 release](Releases#libxcam-021-release)
+- [libxcam 0.2.0 release](Releases#libxcam-020-release)
+
 Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
 
 ## libxcam 0.8.0 release
