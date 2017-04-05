@@ -1,4 +1,5 @@
 #### Release list：
+- [libxcam 0.9.0 release](Releases#libxcam-090-release)
 - [libxcam 0.8.0 release](Releases#libxcam-080-release)
 - [libxcam 0.7.0 release](Releases#libxcam-070-release)
 - [libxcam 0.6.1 release](Releases#libxcam-061-release)
@@ -8,7 +9,18 @@
 - [libxcam 0.2.1 release](Releases#libxcam-021-release)
 - [libxcam 0.2.0 release](Releases#libxcam-020-release)
 
-Libxcam is an eXtented CAMera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+Libxcam is an extented camera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+
+## libxcam 0.9.0 release
+2017/04/01: release libxcam version 0.9.0 (https://github.com/01org/libxcam/releases/tag/release_0.9.0)
+ * 360 video stitching improvement.
+   - remove sharp boundary in sphere mode by local/global area resize.
+   - tune algorithm parameters to preserve blinking.
+   - integrate 360 stitching pipeline into libxcam module.
+   - gst-xcam-filter supports 360 stitching case.
+ * export C APIs for each OpenCL feature.
+   - support stich/3d-nr/wavelet-nr/defog features by xcam handle.
+   - be designed for FFmpeg xcam video filter usage.
 
 ## libxcam 0.8.0 release
 2016/12/30: release libxcam version 0.8.0 (https://github.com/01org/libxcam/releases/tag/release_0.8.0)
