@@ -12,9 +12,9 @@ Features:
        Gamma correction, MACC, color space, demosaicing, noise reduction,
        edge enhancement.
     - Advanced features (OpenCL)
-       - Noise reduction: simple bilateral NR, temporal NR, wavelet NR
-       - WDR: gaussian-based tone-mapping, histogram adjustment tone-mapping
-       - Fog removal: support retinex and dark channel prior algorithm.
+       - Noise reduction: temporal NR; wavelet NR; simple bilateral (obsolete) NR.
+       - WDR: histogram adjustment tone-mapping; gaussian-based (obsolete) tone-mapping.
+       - Fog removal: dark channel prior based algorithm; retinex-based (obsolete).
        - Blender: multi-band blender and fisheye geometry map correction.
        - Digital video stabilization.
        - 360 degree video stitching.
@@ -22,19 +22,19 @@ Features:
   * Support 3rd party 3A tuning lib which can be loaded dynamically.
   * Image processing based on Open CL and ISP.
   * Support smart analysis framework
-  * Support as gstreamer plugin <xcamsrc> and <xcamfilter>
+  * Support as gstreamer plugin `xcamsrc` and `xcamfilter`
 
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
 
 #### Framework Overview
-![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20160930.png)
+![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20170407.png)
 
 
 #### LibXCam Dataflow Diagram
 ![xcam dataflow](https://github.com/01org/libxcam/blob/master/doc/xcam_dataflow_20160930.png)
 
 #### LibXCam OCL Image Processing Pipeline
-![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20160930.png)
+![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20170407.png)
 
 #### Report Bugs
   * Public issues, go to https://github.com/01org/libxcam/issues 
