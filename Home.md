@@ -24,7 +24,7 @@ Features:
   * Support smart analysis framework
   * Support as gstreamer plugin `xcamsrc` and `xcamfilter`
 
-#### GSoC sponsored Features (https://summerofcode.withgoogle.com)
+#### GSoC sponsored Features (Google Summer of Code, https://summerofcode.withgoogle.com)
   * Enable blind deblurring feature in libXCam [WIP, GSoC 2017]. (https://github.com/01org/libxcam/issues/433)
 
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
