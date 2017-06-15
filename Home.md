@@ -5,19 +5,19 @@ This library makes GPU/CPU/ISP working together to improve image quality. OpenCL
 
 Features:
   * Image processing features.
+    - Advanced features (OpenCL)
+       - Noise reduction: temporal NR; wavelet NR; simple bilateral (obsolete) NR.
+       - WDR: histogram adjustment tone-mapping; gaussian-based (obsolete) tone-mapping.
+       - Fog removal: dark channel prior based algorithm; retinex(obsolete)-based.
+       - Blender: multi-band blender and fisheye geometry map correction.
+       - Digital video stabilization.
+       - 360 degree video stitching.
     - 3A features
        Auto whitebalance, auto exposure, auto focus, black level correction,
        color correction, 3a-statistics calculation.
     - Basic features
        Gamma correction, MACC, color space, demosaicing, noise reduction,
        edge enhancement.
-    - Advanced features (OpenCL)
-       - Noise reduction: temporal NR; wavelet NR; simple bilateral (obsolete) NR.
-       - WDR: histogram adjustment tone-mapping; gaussian-based (obsolete) tone-mapping.
-       - Fog removal: dark channel prior based algorithm; retinex-based (obsolete).
-       - Blender: multi-band blender and fisheye geometry map correction.
-       - Digital video stabilization.
-       - 360 degree video stitching.
   * support buffer-sharing from capture, image processing to HW encoder.
   * Support 3rd party 3A tuning lib which can be loaded dynamically.
   * Image processing based on Open CL and ISP.
