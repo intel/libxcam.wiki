@@ -12,4 +12,3 @@
     - [7. Test-image-blend](Tests#7-test-image-blend)
     - [8. Test-image-stitching](Tests#8-test-image-stitching)
     - [9. USB camera](Tests#9-usb-camera)
-    - [10. Performance](Tests#10-performance)
