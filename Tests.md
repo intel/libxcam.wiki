@@ -481,34 +481,38 @@
 
 ### 8. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
-      --input       input image(NV12)
-      --output      output image(NV12)
-      --input-w     optional, input width, default: 1920
-      --input-h     optional, input height, default: 1080
-      --output-w    optional, output width, default: 1920
-      --output-h    optional, output width, default: 960
-      --loop        optional, how many loops need to run for performance test, default: 0
-      --save        optional, save file or not, select from [true/false], default: true
-      --scale-mode  optional, image scaling mode, select from [local/global], default: local
-      --enable-seam optional, enable seam finder in blending area, default: no
-      --help        usage
+      --input             input image(NV12)
+      --output            output image(NV12)
+      --input-w           optional, input width, default: 1920
+      --input-h           optional, input height, default: 1080
+      --output-w          optional, output width, default: 1920
+      --output-h          optional, output width, default: 960
+      --res-mode          optional, image resolution mode, select from [1080p/4k], default: 1080p
+      --scale-mode        optional, image scaling mode, select from [local/global], default: local
+      --enable-seam       optional, enable seam finder in blending area, default: no
+      --enable-fisheyemap optional, enable fisheye map, default: no
+      --enable-lsc        optional, enable lens shading correction, default: no
+      --fm-ocl            optional, enable ocl for feature match, select from [true/false], default: false
+      --save              optional, save file or not, select from [true/false], default: true
+      --framerate         optional, framerate of saved video, default: 30.0
+      --loop              optional, how many loops need to run for performance test, default: 1
+      --help              usage
 
 ##### 8.1 Quality tests
 
     1) local scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --save true
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --framerate 30.0 --save true
 
     2) global scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --save false
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --framerate 30.0 --save true
 
 ##### 8.2 Performance tests
 
     1) local scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --save false --loop 1000
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
 
     2) global scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --save false --loop 1000
-
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
 
 ### 9. USB camera
     720P:
