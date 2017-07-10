@@ -514,7 +514,25 @@
     2) global scale mode
      # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
 
-### 9. USB camera
+
+### 9. Test-image-stitching
+    Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
+      --input        input image(NV12)
+      --output       output image(NV12)
+      --input-w      optional, input width; default:1920
+      --input-h      optional, input height; default:1080
+      --gyro         input gyro pose data
+      --save         optional, save file or not, select from [true/false], default: true
+      --loop         optional, how many loops need to run for performance test, default: 1
+      --help         usage
+
+##### 9.1 Quality tests
+    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
+
+##### 9.2 Performance tests
+    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
+
+### 10. USB camera
     720P:
       # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
       or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
