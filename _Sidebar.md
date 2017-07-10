@@ -11,4 +11,5 @@
     - [6. xcamfilter plugin](Tests#6-xcamfilter-plugin)
     - [7. Test-image-blend](Tests#7-test-image-blend)
     - [8. Test-image-stitching](Tests#8-test-image-stitching)
-    - [9. USB camera](Tests#9-usb-camera)
+    - [9. Test-video-stabilization](Tests#9-test-video-stabilization)
+    - [10. USB camera](Tests#10-usb-camera)
