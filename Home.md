@@ -5,24 +5,33 @@ This library makes GPU/CPU/ISP working together to improve image quality. OpenCL
 
 Features:
   * Image processing features.
-    - Advanced features (OpenCL)
-       - Noise reduction: temporal NR; wavelet NR; simple bilateral (obsolete) NR.
-       - WDR: histogram adjustment tone-mapping; gaussian-based (obsolete) tone-mapping.
-       - Fog removal: dark channel prior based algorithm; retinex(obsolete)-based.
-       - Blender: multi-band blender and fisheye geometry map correction.
+    - Advanced features (OpenCL).
+       - 360 video stitching (Equirectangular mode).
        - Digital video stabilization.
-       - 360 degree video stitching.
-    - 3A features
-       Auto whitebalance, auto exposure, auto focus, black level correction,
-       color correction, 3a-statistics calculation.
-    - Basic features
-       Gamma correction, MACC, color space, demosaicing, noise reduction,
-       edge enhancement.
-  * support buffer-sharing from capture, image processing to HW encoder.
-  * Support 3rd party 3A tuning lib which can be loaded dynamically.
-  * Image processing based on Open CL and ISP.
-  * Support smart analysis framework
-  * Support as gstreamer plugin `xcamsrc` and `xcamfilter`
+           - OpenCV feature-matched based video stabilization. 
+           - gyroscope 3-DoF (orientation) based video stabilization.
+       - Multi-band Blender.
+       - Noise reduction.
+           - adaptive NR based on wavelet-haar with Bayersian shrinkage.
+           - 3D-NR with inter-block and intra-block reference.
+           - wavelet hat NR (obsolete).
+       - Wide dynamic range (WDR).
+           - histogram adjustment tone-mapping.
+           - gaussian-based tone-mapping (obsolete).
+       - Fog removal.
+           - dark channel prior based defog.
+           - retinex based. (obsolete)
+    - Basic features.
+       - Gamma correction, MACC, color space, demosaicing, simple bilateral noise reduction, edge enhancement and temporal noise reduction.
+    - 3A features.
+       - Auto whitebalance, auto exposure, auto focus, black level correction, color correction, 3a-statistics calculation.
+
+  * Support DMA buffer-sharing from capture, image processing to HW encoder.
+  * Support 3rd party 3A lib which can be loaded dynamically. (hybrid 3a plugin)
+  * Support smart analysis framework.
+  * Enable gstreamer plugin.
+     - `xcamsrc`; capture from usb/isp camera, process 3a/basic/advanced features.
+     - `xcamfilter`; improve image quality by advanced features and smart analysis.
 
 #### GSoC sponsored Features (Google Summer of Code, https://summerofcode.withgoogle.com)
   * Enable blind deblurring feature in libXCam [WIP, GSoC 2017]. (https://github.com/01org/libxcam/issues/433)
