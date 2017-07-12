@@ -1,4 +1,5 @@
 #### Release list：
+- [libxcam 1.0.0 release](Releases#libxcam-100-release)
 - [libxcam 0.9.0 release](Releases#libxcam-090-release)
 - [libxcam 0.8.0 release](Releases#libxcam-080-release)
 - [libxcam 0.7.0 release](Releases#libxcam-070-release)
@@ -10,6 +11,23 @@
 - [libxcam 0.2.0 release](Releases#libxcam-020-release)
 
 Libxcam is an extented camera features Framework. It connects 3A image processing between different SOC components (GPU, IPU and CPU).
+
+## libxcam 1.0.0 release
+2017/07/10: release libxcam version 1.0.0 (https://github.com/01org/libxcam/releases/tag/release_1.0.0)
+ * 360 video stitching performance and quality improvement.
+   - enable geometry map to improve performance.
+   - quality tuned on different resolutions (1080P and 4K).
+   - support CPU and OpenCL path in feature match.
+   - enable lens shading correction based on fisheye image.
+ * gyroscope-based video stabilization enabling.
+   - enable gyroscope 3-DoF (orientation) assist video stabilization.
+   - orientation (gyro) data should be measured by quaternion as the pose
+     of target frame reference to base frame
+ * CL framework refine.
+   - enable CL argument template instead of member variables in kernel.
+   - CL kernel support async mode.
+   - image handler take over input/output buffer management from image kernel.
+ * prepare libxcam debian package and fix most warnings.
 
 ## libxcam 0.9.0 release
 2017/04/01: release libxcam version 0.9.0 (https://github.com/01org/libxcam/releases/tag/release_0.9.0)
