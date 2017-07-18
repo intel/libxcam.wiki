@@ -5,6 +5,9 @@
   * install ocl-icd-dev, ocl-icd-opencl-dev
   * If --enable-libcl, need compile ocl driver <https://www.freedesktop.org/wiki/Software/Beignet/>
   * If --enable-opencv, need compile opencv <http://opencv.org> (or: <https://github.com/opencv/opencv/wiki>)
+     - commit dependencies.
+         - apply commit https://github.com/opencv/opencv/commit/65be9e1978eecd51c86725ec185148069fb1d053
+         - apply commit https://github.com/opencv/opencv/commit/1fc60e6d64dc8ffec72891d9ca73c8fe6bba1b8e 
   * If --enable-gst, need install libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev
   * If --enable-aiq, need get ia_imaging lib which we don't support.
 
@@ -15,12 +18,12 @@
         --enable-debug          enable debug, [default=no]
         --enable-profiling      enable profiling, [default=no]
         --enable-drm            enable drm buffer, [default=yes]
-        --enable-aiq            enable Aiq 3A algorithm build, [default=no]
+        --enable-aiq            enable Aiq 3A algorithm build, [default=no] #obsolete
         --enable-gst            enable gstreamer plugin build, [default=no]
         --enable-libcl          enable libcl image processor, [default=yes]
         --enable-opencv         enable opencv library, [default=no]
         --enable-docs           build Doxygen documentation [default=no]
-        --enable-3alib          enable 3A lib build, [default=no]
+        --enable-3alib          enable 3A lib build, [default=no] #obsolete
         --enable-smartlib       enable smart analysis lib build, [default=no]
 
    *Example:*
