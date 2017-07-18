@@ -509,7 +509,7 @@
 ##### 8.2 Performance tests
 
     1) local scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
 
     2) global scale mode
      # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
