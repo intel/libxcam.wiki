@@ -7,6 +7,7 @@ Features:
   * Image processing features.
     - Advanced features (OpenCL).
        - 360 video stitching (Equirectangular mode).
+       - Surround view(360) stitching (WIP).
        - Digital video stabilization.
            - OpenCV feature-matched based video stabilization. 
            - gyroscope 3-DoF (orientation) based video stabilization.
@@ -32,6 +33,8 @@ Features:
   * Enable gstreamer plugin.
      - `xcamsrc`; capture from usb/isp camera, process 3a/basic/advanced features.
      - `xcamfilter`; improve image quality by advanced features and smart analysis.
+  * Enable ffmpeg-xcam modules (WIP)
+  * support webRTC VR stitching (WIP)
 
 #### GSoC (Google Summer of Code) sponsored Features 
   * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/projects/#4869023098470400) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
