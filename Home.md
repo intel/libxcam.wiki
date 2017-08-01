@@ -33,8 +33,8 @@ Features:
      - `xcamsrc`; capture from usb/isp camera, process 3a/basic/advanced features.
      - `xcamfilter`; improve image quality by advanced features and smart analysis.
 
-#### GSoC sponsored Features (Google Summer of Code, https://summerofcode.withgoogle.com)
-  * Enable blind deblurring feature in libXCam [WIP, GSoC 2017]. (https://github.com/01org/libxcam/issues/433)
+#### GSoC (Google Summer of Code) sponsored Features 
+  * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/projects/#4869023098470400) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
 
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
 
