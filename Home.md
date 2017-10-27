@@ -39,7 +39,12 @@ Features:
 #### GSoC (Google Summer of Code) sponsored Features 
   * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/projects/#4869023098470400) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
 
+#### Mailing List
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam 
+
+#### Report Bugs
+  * Public issues, go to https://github.com/01org/libxcam/issues 
+  * Security issues, please mail to feng.yuan@intel.com directly
 
 #### Framework Overview
 ![xcam framework](https://github.com/01org/libxcam/blob/master/doc/xcam_framework_20170407.png)
@@ -50,7 +55,3 @@ To register libxcam public maillist, please go to: https://lists.01.org/mailman/
 
 #### LibXCam OCL Image Processing Pipeline
 ![xcam ocl pipeline](https://github.com/01org/libxcam/blob/master/doc/xcam_cl_pipeline_20170407.png)
-
-#### Report Bugs
-  * Public issues, go to https://github.com/01org/libxcam/issues 
-  * Security issues, please mail to feng.yuan@intel.com directly
