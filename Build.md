@@ -2,7 +2,7 @@
   * install gcc/g++, automake, autoconf, libtool, gawk, pkg-config
   * Linux kernel > 3.10
   * install libdrm-dev
-  * install ocl-icd-dev, ocl-icd-opencl-dev
+  * install ocl-icd-dev, ocl-icd-opencl-dev, opencl-header(>=2.0)
   * If --enable-libcl, need compile ocl driver <https://www.freedesktop.org/wiki/Software/Beignet/>
   * If --enable-opencv, need compile opencv <http://opencv.org> (or: <https://github.com/opencv/opencv/wiki>)
      - bug-fix dependencies.
