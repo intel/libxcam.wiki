@@ -1,7 +1,6 @@
 * **`Prerequisite`**
   * install gcc/g++, automake, autoconf, libtool, gawk, pkg-config
   * Linux kernel > 3.10
-  * install libdrm-dev
   * install ocl-icd-dev, ocl-icd-opencl-dev, opencl-header(>=2.0)
   * If --enable-libcl, need compile ocl driver <https://www.freedesktop.org/wiki/Software/Beignet/>
   * If --enable-opencv, need compile opencv <http://opencv.org> (or: <https://github.com/opencv/opencv/wiki>)
@@ -22,14 +21,15 @@
         --enable-gst            enable gstreamer plugin build, [default=no]
         --enable-libcl          enable libcl image processor, [default=yes]
         --enable-opencv         enable opencv library, [default=no]
+        --enable-capi           enable libxcam-capi library, [default=yes]
         --enable-docs           build Doxygen documentation [default=no]
         --enable-3alib          enable 3A lib build, [default=no] #obsolete
         --enable-smartlib       enable smart analysis lib build, [default=no]
 
    *Example:*
 
-        $ ./autogen.sh --prefix=/usr --enable-gst --enable-drm \
-           --enable-libcl --enable-opencv --enable-profiling --enable-smartlib
+        $ ./autogen.sh --prefix=/usr --enable-gst --enable-libcl --enable-opencv \
+          --enable-smartlib --enable-profiling
 
 * **`$ make`**
 
