@@ -503,10 +503,10 @@
 ##### 8.1 Quality tests
 
     1) Panorama mode (2-camera)
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true --loop 1
 
     2) Surround view mode (4-camera)
-     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true
+     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true --loop 1
 
 ##### 8.2 Performance tests
 
@@ -517,7 +517,37 @@
      # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
 
 
-### 9. Test-video-stabilization
+### 9. Test-image-stitching
+    Usage: test-soft-image --type TYPE --input0 file0 --input1 file1 --input2 file2 --input3 file3 ...
+      --type              processing type, selected from: blend, remap, stitch, ...
+      --                  [stitch]: read calibration files from exported path $FISHEYE_CONFIG_PATH
+      --input0            input image(NV12)
+      --input1            input image(NV12)
+      --input2            input image(NV12)
+      --input3            input image(NV12)
+      --output            output image(NV12)
+      --in-w              optional, input width, default: 1920
+      --in-h              optional, input height, default: 1080
+      --out-w             optional, output width, default: 1920
+      --out-h             optional, output height, default: 960
+      --topview-w         optional, output width, default: 1280
+      --topview-h         optional, output height, default: 720
+      --save              optional, save file or not, select from [true/false], default: true
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+##### 9.1 Quality tests
+
+    1) Surround view mode (4-camera)
+     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save true --loop 1
+
+##### 9.2 Performance tests
+
+    1) Surround view mode (4-camera)
+     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save false --loop 1000
+
+
+### 10. Test-video-stabilization
     Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
       --input        input image(NV12)
       --output       output image(NV12)
@@ -528,14 +558,14 @@
       --loop         optional, how many loops need to run for performance test, default: 1
       --help         usage
 
-##### 9.1 Quality tests
+##### 10.1 Quality tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
 
-##### 9.2 Performance tests
+##### 10.2 Performance tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
 
 
-### 10. USB camera
+### 11. USB camera
     720P:
       # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
       or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
