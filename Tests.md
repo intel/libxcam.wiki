@@ -59,7 +59,7 @@ For Surround view mode, the calibration files(intrinsic paramters and extrinsic 
 
 Firstly, the path of calibration files(intrinsic paramters and extrinsic parameters) should be exported like this:
 
-    export FISHEYE_CONFIG_PATH=./calib_params
+**    export FISHEYE_CONFIG_PATH=./calib_params**
 
 ##### 2.1 Quality tests
 
