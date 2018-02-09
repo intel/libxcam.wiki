@@ -1,3 +1,118 @@
+### 1. Test-image-stitching
+    Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
+      --input             input image(NV12)
+      --output            output image(NV12)
+      --input-w           optional, input width, default: 1920
+      --input-h           optional, input height, default: 1080
+      --output-w          optional, output width, default: 1920
+      --output-h          optional, output width, default: 960
+      --res-mode          optional, image resolution mode, select from [1080p/1080p4/4k], default: 1080p
+      --surround-mode     optional, stitching surround mode, select from [sphere, bowl], default: sphere
+      --scale-mode        optional, image scaling mode, select from [local/global], default: local
+      --enable-seam       optional, enable seam finder in blending area, default: no
+      --enable-fisheyemap optional, enable fisheye map, default: no
+      --enable-lsc        optional, enable lens shading correction, default: no
+      --fm-ocl            optional, enable ocl for feature match, select from [true/false], default: false
+      --fisheye-num       optional, the number of fisheye lens, default: 2
+      --all-in-one        optional, all fisheye in one image, select from [true/false], default: true
+      --save              optional, save file or not, select from [true/false], default: true
+      --framerate         optional, framerate of saved video, default: 30.0
+      --help              usage
+
+##### 1.1 Quality tests
+
+    1) Panorama mode (2-camera)
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true --loop 1
+
+    2) Surround view mode (4-camera)
+     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true --loop 1
+
+##### 1.2 Performance tests
+
+    1) Panorama mode (2-camera)
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save false --loop 1000
+
+    2) Surround view mode (4-camera)
+     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
+
+
+### 2. Test-soft-image
+    Usage: test-soft-image --type TYPE --input0 file0 --input1 file1 --input2 file2 --input3 file3 ...
+      --type              processing type, selected from: blend, remap, stitch, ...
+      --                  [stitch]: read calibration files from exported path $FISHEYE_CONFIG_PATH
+      --input0            input image(NV12)
+      --input1            input image(NV12)
+      --input2            input image(NV12)
+      --input3            input image(NV12)
+      --output            output image(NV12)
+      --in-w              optional, input width, default: 1920
+      --in-h              optional, input height, default: 1080
+      --out-w             optional, output width, default: 1920
+      --out-h             optional, output height, default: 960
+      --topview-w         optional, output width, default: 1280
+      --topview-h         optional, output height, default: 720
+      --save              optional, save file or not, select from [true/false], default: true
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+##### 2.1 Quality tests
+
+    1) Surround view mode (4-camera)
+     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save true --loop 1
+
+##### 2.2 Performance tests
+
+    1) Surround view mode (4-camera)
+     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save false --loop 1000
+
+
+### 3. Test-image-blend
+    Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
+      --input0,     first image(NV12)
+      --input1,     second image(NV12)
+      --output,     output image(NV12) PREFIX
+      --input-w0,   optional, input width; default:1280
+      --input-w1,   optional, input width; default:1280
+      --input-h,    optional, input height; default:960
+      --output-w,   optional, output width; default:1920, output height is same as input height.
+      --loop,       optional, how many loops need to run for performance test, default 0; 
+      --save,       optional, save file or not, default true; select from [true/false]
+      --enable-geo, optional, enable geo map image frist. default: no
+      --help,       usage
+
+##### 3.1 Quality tests
+    1) Blender
+     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
+
+    2) Blender + geometry
+     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo
+
+##### 3.2 Performance tests
+    1) Blender
+     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --save false --loop 1000
+
+    2) Blender + geometry
+     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo --save false --loop 1000
+
+
+### 4. Test-video-stabilization
+    Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
+      --input        input image(NV12)
+      --output       output image(NV12)
+      --input-w      optional, input width; default:1920
+      --input-h      optional, input height; default:1080
+      --gyro         input gyro pose data
+      --save         optional, save file or not, select from [true/false], default: true
+      --loop         optional, how many loops need to run for performance test, default: 1
+      --help         usage
+
+##### 4.1 Quality tests
+    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
+
+##### 4.2 Performance tests
+    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
+
+
 ### 1. Install 3a/smart plugins
 > Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
 
@@ -449,120 +564,6 @@
 
       9) Stitch preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
-
-### 7. Test-image-blend
-    Usage: test-image-blend --input0 file --input1 file --output file [--input-w0 width] [--input-w1 width] [--input-h height] [--output-w width] 
-      --input0,     first image(NV12)
-      --input1,     second image(NV12)
-      --output,     output image(NV12) PREFIX
-      --input-w0,   optional, input width; default:1280
-      --input-w1,   optional, input width; default:1280
-      --input-h,    optional, input height; default:960
-      --output-w,   optional, output width; default:1920, output height is same as input height.
-      --loop,       optional, how many loops need to run for performance test, default 0; 
-      --save,       optional, save file or not, default true; select from [true/false]
-      --enable-geo, optional, enable geo map image frist. default: no
-      --help,       usage
-
-##### 7.1 Quality tests
-    1) Blender
-     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800
-
-    2) Blender + geometry
-     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo
-
-##### 7.2 Performance tests
-    1) Blender
-     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --save false --loop 1000
-
-    2) Blender + geometry
-     # test-image-blend --input0 left.nv12 --input1 right.nv12 --output blend.nv12 --input-w0 1920 --input-w1 1920 --input-h 1080 --output-w 2800 --enable-geo --save false --loop 1000
-
-
-### 8. Test-image-stitching
-    Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
-      --input             input image(NV12)
-      --output            output image(NV12)
-      --input-w           optional, input width, default: 1920
-      --input-h           optional, input height, default: 1080
-      --output-w          optional, output width, default: 1920
-      --output-h          optional, output width, default: 960
-      --res-mode          optional, image resolution mode, select from [1080p/1080p4/4k], default: 1080p
-      --surround-mode     optional, stitching surround mode, select from [sphere, bowl], default: sphere
-      --scale-mode        optional, image scaling mode, select from [local/global], default: local
-      --enable-seam       optional, enable seam finder in blending area, default: no
-      --enable-fisheyemap optional, enable fisheye map, default: no
-      --enable-lsc        optional, enable lens shading correction, default: no
-      --fm-ocl            optional, enable ocl for feature match, select from [true/false], default: false
-      --fisheye-num       optional, the number of fisheye lens, default: 2
-      --all-in-one        optional, all fisheye in one image, select from [true/false], default: true
-      --save              optional, save file or not, select from [true/false], default: true
-      --framerate         optional, framerate of saved video, default: 30.0
-      --help              usage
-
-##### 8.1 Quality tests
-
-    1) Panorama mode (2-camera)
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true --loop 1
-
-    2) Surround view mode (4-camera)
-     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true --loop 1
-
-##### 8.2 Performance tests
-
-    1) Panorama mode (2-camera)
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save false --loop 1000
-
-    2) Surround view mode (4-camera)
-     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
-
-
-### 9. Test-soft-image
-    Usage: test-soft-image --type TYPE --input0 file0 --input1 file1 --input2 file2 --input3 file3 ...
-      --type              processing type, selected from: blend, remap, stitch, ...
-      --                  [stitch]: read calibration files from exported path $FISHEYE_CONFIG_PATH
-      --input0            input image(NV12)
-      --input1            input image(NV12)
-      --input2            input image(NV12)
-      --input3            input image(NV12)
-      --output            output image(NV12)
-      --in-w              optional, input width, default: 1920
-      --in-h              optional, input height, default: 1080
-      --out-w             optional, output width, default: 1920
-      --out-h             optional, output height, default: 960
-      --topview-w         optional, output width, default: 1280
-      --topview-h         optional, output height, default: 720
-      --save              optional, save file or not, select from [true/false], default: true
-      --loop              optional, how many loops need to run, default: 1
-      --help              usage
-
-##### 9.1 Quality tests
-
-    1) Surround view mode (4-camera)
-     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save true --loop 1
-
-##### 9.2 Performance tests
-
-    1) Surround view mode (4-camera)
-     # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save false --loop 1000
-
-
-### 10. Test-video-stabilization
-    Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
-      --input        input image(NV12)
-      --output       output image(NV12)
-      --input-w      optional, input width; default:1920
-      --input-h      optional, input height; default:1080
-      --gyro         input gyro pose data
-      --save         optional, save file or not, select from [true/false], default: true
-      --loop         optional, how many loops need to run for performance test, default: 1
-      --help         usage
-
-##### 10.1 Quality tests
-    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
-
-##### 10.2 Performance tests
-    $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
 
 
 ### 11. USB camera
