@@ -57,8 +57,9 @@ For Surround view mode, the calibration files(intrinsic paramters and extrinsic 
       --loop              optional, how many loops need to run, default: 1
       --help              usage
 
+Firstly, the path of calibration files should be exported like this: export FISHEYE_CONFIG_PATH=./calib_params
+
 ##### 2.1 Quality tests
-Export the path of calibration files like this: export FISHEYE_CONFIG_PATH=./calib_params
 
     1) Surround view mode (4-camera)
      # test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save true --loop 1
