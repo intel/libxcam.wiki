@@ -502,19 +502,19 @@
 
 ##### 8.1 Quality tests
 
-    1) local scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --framerate 30.0 --save true
+    1) Panorama mode (2-camera)
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true
 
-    2) global scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --framerate 30.0 --save true
+    2) Surround view mode (4-camera)
+     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true
 
 ##### 8.2 Performance tests
 
-    1) local scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode local --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
+    1) Panorama mode (2-camera)
+     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save false --loop 1000
 
-    2) global scale mode
-     # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --scale-mode global --enable-fisheyemap --enable-lsc --res-mode 1080p --fm-ocl true --save false --loop 1000
+    2) Surround view mode (4-camera)
+     # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
 
 
 ### 9. Test-video-stabilization
