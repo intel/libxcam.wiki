@@ -20,7 +20,7 @@
       --help              usage
 
 ##### 1.1 Quality tests
-     The calibration files(intrinsic paramters and extrinsic parameters) should be stored in a "calib_params" subdirectory of your current directory.
+     The calibration files(intrinsic paramters and extrinsic parameters) should be stored in a "calib_params" subdirectory of your current directory.<BR>
 
     1) Panorama mode (2-camera)
      # test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true --loop 1
