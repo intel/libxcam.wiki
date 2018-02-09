@@ -517,7 +517,7 @@
      # test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
 
 
-### 9. Test-image-stitching
+### 9. Test-soft-image
     Usage: test-soft-image --type TYPE --input0 file0 --input1 file1 --input2 file2 --input3 file3 ...
       --type              processing type, selected from: blend, remap, stitch, ...
       --                  [stitch]: read calibration files from exported path $FISHEYE_CONFIG_PATH
