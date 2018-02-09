@@ -58,7 +58,7 @@ For Surround view mode, the calibration files(intrinsic paramters and extrinsic 
       --help              usage
 
 For Surround view mode, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in a "calib_params" subdirectory of your current directory, and then export the path:
-**export FISHEYE_CONFIG_PATH=./calib_params**
+        export FISHEYE_CONFIG_PATH=./calib_params
 
 ##### 2.1 Quality tests
 
