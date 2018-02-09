@@ -113,23 +113,112 @@
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
 
 
-### 5. Install 3a/smart plugins
-> Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
+### 5. Test-cl-image
+    Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
+      -t type            specify image handler type
+                         select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise, fisheye]
+      -f input_format    specify a input format
+      -W image width     specify input image width
+      -H image height    specify input image height
+      -g output_format   specify a output format
+                         select from [NV12, BA10, RGBA]
+      -i input           specify input file path
+      -o output          specify output file path
+      -c csc_type        specify csc type, default:rgba2nv12
+                         select from [rgbatonv12, yuyvtorgba, nv12torgba]
+      -h                 help
 
-    $ cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
-    $ cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
+##### 5.1 Image processing tests
+    1) Demo test
+     # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
+       e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
+
+    2) Color conversion test
+      a. RGBA to NV12
+       # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatonv12
+         e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
+
+      b. NV12 to RGBA
+       # test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
+         e.g.: # test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
+
+    3) Retinex test
+     # test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile>
+       e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
+
+    4) Dcp test
+     # test-cl-image -t dcp -f NV12 -i <inputfile> -o <outputfile>
+       e.g.: # test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
+
+    5) Wavelet test
+      a. Haar-wavelet
+       # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile>
+         e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
+
+    6) 3D-Denoise test
+     # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
+       e.g.: # test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
+
+    7) fisheye test
+     # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
+       e.g.: # test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
-### 6. xcamfilter plugin
+### 6. Test-pipe-manager
+    Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
+      --format           specify output pixel format, default is NV12
+      --width            specify input image width, default is 1920
+      --height           specify input image height, default is 1080
+      --fake-input       specify the path of image as fake source
+      --defog-mode       specify defog mode
+                         select from [disabled, retinex, dcp], default is [disabled]
+      --wavelet-mode     specify wavelet denoise mode, default is disable
+                         select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
+      --3d-denoise       specify 3D Denoise mode
+                         select from [disabled, yuv, uv], default is [disabled]
+      --enable-wireframe enable wire frame
+      --enable-warp      enable image warp
+      --display-mode     display mode
+                         select from [primary, overlay], default is [primary]
+      -p                 enable local display, need root privilege
+      -h                 help
 
-##### 6.1 Preview with videotestsrc plugin
+##### 6.1 Local preview tests
+    1) Normal preview
+      1080p:
+       # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
+      720p:
+       # test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
+
+    2) Haar-Wavelet preview
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
+
+    3) Haar-BayesShrink preview
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
+
+    4) Retinex preview
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
+
+    5) Dcp preview
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=dcp -p
+
+    6) Wireframe preview (need face detection plugin)
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
+
+    7) 3D-Denoise preview
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
+
+
+### 7. xcamfilter plugin
+
+##### 7.1 Preview with videotestsrc plugin
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
     Command on camera device:
       # gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1920,height=1080 ! xcamfilter copy-mode=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 6.2 Preview with filesrc plugin
+##### 7.2 Preview with filesrc plugin
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -161,7 +250,7 @@
       9) Stitch preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 6.3 Record videos
+##### 7.3 Record videos
     Command on camera device:
       1) Normal preview
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
@@ -191,9 +280,16 @@
        # gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
 
-### 7. xcamsrc plugin
+### 8. Install 3a/smart plugins
+> Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
 
-##### 7.1 Preview tests
+    $ cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
+    $ cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
+
+
+### 9. xcamsrc plugin
+
+##### 9.1 Preview tests
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -236,7 +332,7 @@
         4) Wireframe preview (need face detection plugin)
          # gst-launch-1.0 xcamsrc sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 7.2 Preview with raw-file tests
+##### 9.2 Preview with raw-file tests
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -269,7 +365,7 @@
         9) Fakesink
          # gst-launch-1.0 xcamsrc io-mode=4 imageprocessor=1 analyzer=2 fake-input="capture_buffer.raw" pipe-profile=2 ! video/x-raw, format=NV12, width=1920, height=1080, framerate=100/1 ! queue ! vaapiencode_h264 rate-control=cbr ! fakesink
 
-##### 7.3 Record videos
+##### 9.3 Record videos
     Command on linux PC:
       # gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! h264parse ! video/x-h264, stream-format=byte-stream ! tee name=rec ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false rec. ! queue ! h264parse ! video/x-h264, stream-format=avc ! qtmux faststart=false ! filesink location=video.mp4
 
@@ -311,102 +407,6 @@
 
         4) Wireframe preview (need face detection plugin)
          # gst-launch-1.0 xcamsrc io-mode=4 sensor-id=3 io-mode=4 analyzer=1 enable-wireframe=true ! video/x-raw, format=NV12, width=1920, height=1080, framerate=25/1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
-
-
-### 8. Test-cl-image
-    Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
-      -t type            specify image handler type
-                         select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise, fisheye]
-      -f input_format    specify a input format
-      -W image width     specify input image width
-      -H image height    specify input image height
-      -g output_format   specify a output format
-                         select from [NV12, BA10, RGBA]
-      -i input           specify input file path
-      -o output          specify output file path
-      -c csc_type        specify csc type, default:rgba2nv12
-                         select from [rgbatonv12, yuyvtorgba, nv12torgba]
-      -h                 help
-
-##### 8.1 Image processing tests
-    1) Demo test
-     # test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
-
-    2) Color conversion test
-      a. RGBA to NV12
-       # test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatonv12
-         e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
-
-      b. NV12 to RGBA
-       # test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
-         e.g.: # test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
-
-    3) Retinex test
-     # test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
-
-    4) Dcp test
-     # test-cl-image -t dcp -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
-
-    5) Wavelet test
-      a. Haar-wavelet
-       # test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile>
-         e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
-
-    6) 3D-Denoise test
-     # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
-
-    7) fisheye test
-     # test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
-
-
-### 9. Test-pipe-manager
-    Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
-      --format           specify output pixel format, default is NV12
-      --width            specify input image width, default is 1920
-      --height           specify input image height, default is 1080
-      --fake-input       specify the path of image as fake source
-      --defog-mode       specify defog mode
-                         select from [disabled, retinex, dcp], default is [disabled]
-      --wavelet-mode     specify wavelet denoise mode, default is disable
-                         select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
-      --3d-denoise       specify 3D Denoise mode
-                         select from [disabled, yuv, uv], default is [disabled]
-      --enable-wireframe enable wire frame
-      --enable-warp      enable image warp
-      --display-mode     display mode
-                         select from [primary, overlay], default is [primary]
-      -p                 enable local display, need root privilege
-      -h                 help
-
-##### 9.1 Local preview tests
-    1) Normal preview
-      1080p:
-       # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
-      720p:
-       # test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
-
-    2) Haar-Wavelet preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
-
-    3) Haar-BayesShrink preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
-
-    4) Retinex preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
-
-    5) Dcp preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=dcp -p
-
-    6) Wireframe preview (need face detection plugin)
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
-
-    7) 3D-Denoise preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
 
 
 ### 10. Test-device-manager
