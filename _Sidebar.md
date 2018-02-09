@@ -13,4 +13,4 @@
     - [8. Test-cl-image](Tests#8-test-cl-image)
     - [9. Test-pipe-manager](Tests#9-test-pipe-manager)
     - [10. Test-device-manager](Tests#10-test-device-manager)
-    - [11. USB camera](Tests#10-usb-camera)
+    - [11. USB camera](Tests#11-usb-camera)
