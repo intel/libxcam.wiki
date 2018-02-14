@@ -1,28 +1,35 @@
 #### Introduction
 
-libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots features supported in image pre-processing, image post-processing and smart analysis.
+libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots features supported in image reprocessing and smart analysis.
 This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
+
+libXCam code is accepted by Google and merged into AOSP (Android Open Source Project) https://android.googlesource.com/platform/external/libxcam/ . Android EVS (Exterior View System) automotive features of surround view integration with libXCam stitching is WIP.
 
 Features:
   * Image processing features.
-    - Advanced features (OpenCL).
-       - 360 video stitching (Equirectangular mode).
-       - Surround view(360) stitching (WIP).
+    - Advanced features.
+       - Automotive surround view(360) stitching (both OpenCL version and CPU version).
+           - support bowl view mode 3D-stitching by 4 video input.
+           - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
+           - quality improved (OCL version done, CPU version WIP).
+           - CPU version upstreamed into AOSP for automotive surround view.
+       - 360 video stitching (Equirectangular mode via OpenCL).
+           - support 2-fisheye (>180 degree) video stream stitching.
+           - performance and quality improved.
        - Digital video stabilization.
-           - OpenCV feature-matched based video stabilization. 
+           - OpenCV feature-match homograph based video stabilization. 
            - gyroscope 3-DoF (orientation) based video stabilization.
-       - Multi-band Blender.
-       - Noise reduction.
-           - adaptive NR based on wavelet-haar with Bayersian shrinkage.
+       - Multi-band Blender (OpenCL).
+       - Noise reduction (OpenCL).
+           - adaptive NR based on wavelet with Bayersian shrinkage.
            - 3D-NR with inter-block and intra-block reference.
-           - wavelet hat NR (obsolete).
-       - Wide dynamic range (WDR).
-           - histogram adjustment tone-mapping.
+       - Wide dynamic range (WDR) (OpenCL).
+           - histogram adjustment local tone-mapping.
            - gaussian-based tone-mapping (obsolete).
-       - Fog removal.
+       - Fog removal (OpenCL).
            - dark channel prior based defog.
            - retinex based. (obsolete)
-    - Basic features.
+    - Basic features (OpenCL, AtomISP).
        - Gamma correction, MACC, color space, demosaicing, simple bilateral noise reduction, edge enhancement and temporal noise reduction.
     - 3A features.
        - Auto whitebalance, auto exposure, auto focus, black level correction, color correction, 3a-statistics calculation.
@@ -33,8 +40,7 @@ Features:
   * Enable gstreamer plugin.
      - `xcamsrc`; capture from usb/isp camera, process 3a/basic/advanced features.
      - `xcamfilter`; improve image quality by advanced features and smart analysis.
-  * Enable ffmpeg-xcam modules (WIP)
-  * support webRTC VR stitching (WIP)
+  * Enable ffmpeg-xcam modules and webRTC VR stitching (WIP)
 
 #### GSoC (Google Summer of Code) sponsored Features 
   * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/projects/#4869023098470400) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
