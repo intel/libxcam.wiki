@@ -16,7 +16,10 @@
       --fisheye-num       optional, the number of fisheye lens, default: 2
       --all-in-one        optional, all fisheye in one image, select from [true/false], default: true
       --save              optional, save file or not, select from [true/false], default: true
+      --save-top-view     optional, save top view videos. default: no
+      --save-free-view    optional, save rectified(free) view videos. default: no
       --framerate         optional, framerate of saved video, default: 30.0
+      --loop              optional, how many loops need to run for performance test, default: 1
       --help              usage
 
 For surround view mode, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in a "**calib_params**" subdirectory of your current directory.
