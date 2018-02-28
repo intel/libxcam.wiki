@@ -62,7 +62,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       --loop              optional, how many loops need to run, default: 1
       --help              usage
 
-For surround view mode, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
+The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
 
