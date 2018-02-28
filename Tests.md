@@ -197,27 +197,27 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
 ##### 6.1 Local preview tests
     1) Normal preview
       1080p:
-       $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
+       # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
       720p:
-       $ test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
+       # test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
 
     2) Haar-Wavelet preview
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
 
     3) Haar-BayesShrink preview
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
 
     4) Retinex preview
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
 
     5) Dcp preview
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=dcp -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=dcp -p
 
     6) Wireframe preview (need face detection plugin)
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
 
     7) 3D-Denoise preview
-     $ test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
+     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
 
 
 ### 7. xcamfilter plugin
