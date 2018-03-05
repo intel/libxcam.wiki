@@ -1,6 +1,6 @@
 #### Introduction
 
-libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots features supported in image reprocessing and smart analysis.
+libXCam is a project for extended camera features and focus on image/video quality improvement. There are lots of features supported in image reprocessing and smart analysis.
 This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
 libXCam code is accepted by Google and merged into AOSP (Android Open Source Project) https://android.googlesource.com/platform/external/libxcam/ . Android EVS (Exterior View System) automotive features of surround view integration with libXCam stitching is WIP.
