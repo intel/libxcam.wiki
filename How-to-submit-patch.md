@@ -1,12 +1,12 @@
 
 1. Watch libxcam project <BR>
-  go to <https://github.com/01org/libxcam>, and hit 'watch'. <BR>
+  go to <https://github.com/intel/libxcam>, and hit 'watch'. <BR>
   Then you can receive any others commit/comments
 1. Fork libxcam to your own account, hit 'fork' <BR>
 1. Get libxcam code to local. <BR>
       `git clone git@github.com:user/libxcam.git`
 1. Add 'upstream' for rebase <BR>
-      `git remote add upstream https://github.com/01org/libxcam.git` <BR>
+      `git remote add upstream https://github.com/intel/libxcam.git` <BR>
       `git fetch upstream` <BR>
 1. Edit patch.
 1. Format patch before commit. <BR>
