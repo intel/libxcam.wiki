@@ -43,7 +43,7 @@ Features:
   * Enable ffmpeg-xcam modules and webRTC VR stitching (WIP)
 
 #### GSoC (Google Summer of Code) sponsored Features 
-  * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/projects/#4869023098470400) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
+  * Enable blind deblurring feature in libXCam (https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/) (https://github.com/01org/libxcam/issues/433) [WIP, GSoC 2017]. 
 
 #### Mailing List
 To register libxcam public maillist, please go to: https://lists.01.org/mailman/listinfo/libxcam<BR>
