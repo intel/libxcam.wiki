@@ -51,7 +51,7 @@ To post a message to all the list members, please send email to libxcam@lists.01
 
 #### Report Bugs
   * Public issues, go to https://github.com/intel/libxcam/issues 
-  * Security issues, please mail to feng.yuan@intel.com directly
+  * Security issues, please mail to secure-opensource@intel.com directly
 
 #### Framework Overview
 ![xcam framework](https://github.com/intel/libxcam/blob/master/doc/xcam_framework_20180302.png)
