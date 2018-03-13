@@ -142,37 +142,37 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
 ##### 5.1 Image processing tests
     1) Demo test
      $ test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
+       e.g.: $ test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
 
     2) Color conversion test
       a. RGBA to NV12
        $ test-cl-image -t csc -f RGBA -i <inputfile> -o <outputfile> -c rgbatonv12
-         e.g.: # test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
+         e.g.: $ test-cl-image -t csc -f RGBA -i macc.rgba -o csc.nv12 -c rgbatonv12
 
       b. NV12 to RGBA
        $ test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
-         e.g.: # test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
+         e.g.: $ test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
 
     3) Retinex test
      $ test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
+       e.g.: $ test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
 
     4) Dcp test
      $ test-cl-image -t dcp -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
+       e.g.: $ test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
 
     5) Wavelet test
       a. Haar-wavelet
        $ test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile>
-         e.g.: # test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
+         e.g.: $ test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
     6) 3D-Denoise test
      $ test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
+       e.g.: $ test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
 
     7) fisheye test
      $ test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: # test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
+       e.g.: $ test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
 ### 6. Test-pipe-manager
@@ -294,8 +294,8 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
 ### 8. Install 3a/smart plugins
 > Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
 
-    $ cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
-    $ cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
+    # cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
+    # cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
 
 
 ### 9. xcamsrc plugin
