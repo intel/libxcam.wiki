@@ -95,38 +95,102 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
      $ test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
 
 
-### 2. Test-soft-image
-    Usage: test-soft-image --type TYPE --input0 file0 --input1 file1 --input2 file2 --input3 file3 ...
-      --type              processing type, selected from: blend, remap, stitch, ...
-      --                  [stitch]: read calibration files from exported path $FISHEYE_CONFIG_PATH
+### 2. test-gles-handler
+    Usage: test-gles-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
+      --type              processing type, selected from: copy, remap, blend
       --input0            input image(NV12)
       --input1            input image(NV12)
-      --input2            input image(NV12)
-      --input3            input image(NV12)
-      --output            output image(NV12)
-      --in-w              optional, input width, default: 1920
-      --in-h              optional, input height, default: 1080
-      --out-w             optional, output width, default: 1920
-      --out-h             optional, output height, default: 960
-      --topview-w         optional, output width, default: 1280
-      --topview-h         optional, output height, default: 720
+      --output            output image(NV12/MP4)
+      --in-w              optional, input width, default: 1280
+      --in-h              optional, input height, default: 800
+      --out-w             optional, output width, default: 1280
+      --out-h             optional, output height, default: 800
       --save              optional, save file or not, select from [true/false], default: true
       --loop              optional, how many loops need to run, default: 1
       --help              usage
 
-The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
-
-        export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
-
 ##### 2.1 Quality tests
 
-    1) Surround view mode (4-camera)
-     $ test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save true --loop 1
+    1) Copy test
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    2) Remap test
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    3) Blend test
+     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
 ##### 2.2 Performance tests
 
-    1) Surround view mode (4-camera)
-     $ test-soft-image --type stitch --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --save false --loop 1000
+    1) Copy test
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    2) Remap test
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    3) Blend test
+     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+
+### 2. test-vk-handler
+    Usage: test-vk-handler --type TYPE --input0 input.nv12 --output output.nv12 ...
+      --type              processing type, selected from: copy, remap
+      --input0            input image(NV12)
+      --output            output image(NV12/MP4)
+      --in-w              optional, input width, default: 1280
+      --in-h              optional, input height, default: 800
+      --out-w             optional, output width, default: 1280
+      --out-h             optional, output height, default: 800
+      --save              optional, save file or not, select from [true/false], default: true
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+##### 2.1 Quality tests
+
+    1) Copy test
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    2) Remap test
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+##### 2.2 Performance tests
+
+    1) Copy test
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    2) Remap test
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+
+### 2. Test-soft-image
+    Usage: test-soft-image --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
+      --type              processing type, selected from: blend, remap
+      --input0            input image(NV12)
+      --input1            input image(NV12)
+      --output            output image(NV12/MP4)
+      --in-w              optional, input width, default: 1280
+      --in-h              optional, input height, default: 800
+      --out-w             optional, output width, default: 1280
+      --out-h             optional, output height, default: 800
+      --save              optional, save file or not, select from [true/false], default: true
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+##### 2.1 Quality tests
+
+    1) Remap test
+     $ test-soft-image --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    2) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+##### 2.2 Performance tests
+
+    1) Remap test
+     $ test-soft-image --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    2) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
 ### 3. Test-image-blend
