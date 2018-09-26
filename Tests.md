@@ -1,4 +1,4 @@
-### 1. test-surround-view
+### 1. Test-surround-view
     Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
       --module            processing module, selected from: soft, gles
       --                  read calibration files from exported path $FISHEYE_CONFIG_PATH
@@ -95,7 +95,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
      $ test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save false --loop 1000
 
 
-### 3. test-gles-handler
+### 3. Test-gles-handler
     Usage: test-gles-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
       --type              processing type, selected from: copy, remap, blend
       --input0            input image(NV12)
@@ -132,7 +132,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
      $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
-### 4. test-vk-handler
+### 4. Test-vk-handler
     Usage: test-vk-handler --type TYPE --input0 input.nv12 --output output.nv12 ...
       --type              processing type, selected from: copy, remap
       --input0            input image(NV12)
