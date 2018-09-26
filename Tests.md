@@ -687,7 +687,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
     2) BA12 format: 
      # test-device-manager -f BA12 -m mmap -d still -s -i 100 -n 10 --disable-post
 
-##### 10.5 Capture a raw video stream
+##### 13.5 Capture a raw video stream
     # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
     # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
     # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
