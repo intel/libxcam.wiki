@@ -7,7 +7,7 @@
      - bug-fix dependencies.
          - apply commit https://github.com/opencv/opencv/commit/65be9e1978eecd51c86725ec185148069fb1d053
          - apply commit https://github.com/opencv/opencv/commit/1fc60e6d64dc8ffec72891d9ca73c8fe6bba1b8e
-  * If --enable-opencv, need compile Mesa <https://www.mesa3d.org/>
+  * If --enable-gles or --enable-vulkan, need compile Mesa <https://www.mesa3d.org/>
   * If --enable-gst, need install libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev
   * If --enable-aiq, need get ia_imaging lib which we don't support.
 
