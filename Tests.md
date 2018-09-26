@@ -1,4 +1,56 @@
-### 1. Test-image-stitching
+### 1. test-surround-view
+    Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
+      --module            processing module, selected from: soft, gles
+      --                  read calibration files from exported path $FISHEYE_CONFIG_PATH
+      --input0            input image(NV12)
+      --input1            input image(NV12)
+      --input2            input image(NV12)
+      --input3            input image(NV12)
+      --output            output image(NV12/MP4)
+      --in-w              optional, input width, default: 1280
+      --in-h              optional, input height, default: 800
+      --out-w             optional, output width, default: 1920
+      --out-h             optional, output height, default: 640
+      --topview-w         optional, output width, default: 1280
+      --topview-h         optional, output height, default: 720
+      --scale-mode        optional, scaling mode for geometric mapping,
+      --                  select from [singleconst/dualconst/dualcurve], default: singleconst
+      --frame-mode        optional, times of buffer reading, select from [single/multi], default: multi
+      --save              optional, save file or not, select from [true/false], default: true
+      --save-topview      optional, save top view video, select from [true/false], default: false
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
+
+        export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
+
+##### 1.1 Quality tests
+
+    1) GLES module
+      a. NV12 output
+       $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+
+    2) CPU module
+      a. NV12 output
+       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+
+##### 1.2 Performance tests
+
+    1) GLES module
+     $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save false --save-topview false --loop 1000
+
+    2) CPU module
+     $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save false --save-topview false --loop 1000
+
+
+### 2. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
       --input             input image(NV12)
       --output            output image(NV12)
@@ -26,7 +78,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
 
-##### 1.1 Quality tests
+##### 2.1 Quality tests
 
     1) Panorama mode (2-camera)
      $ test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save true --loop 1
@@ -34,7 +86,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
     2) Surround view mode (4-camera)
      $ test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12  --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --scale-mode local --enable-fisheyemap --res-mode 1080p4 --surround-mode bowl --fm-ocl false --framerate 30.0 --fisheye-num 4 --all-in-one false --save true --loop 1
 
-##### 1.2 Performance tests
+##### 2.2 Performance tests
 
     1) Panorama mode (2-camera)
      $ test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960  --surround-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p --fm-ocl false --framerate 30.0 --save false --loop 1000
