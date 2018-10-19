@@ -8,10 +8,10 @@ libXCam code is accepted by Google and merged into AOSP (Android Open Source Pro
 Features:
   * Image processing features.
     - Advanced features.
-       - Automotive surround view(360) stitching (both OpenCL version and CPU version).
+       - Automotive surround view(360) stitching (OpenCL/CPU/GLES).
            - support bowl view mode 3D-stitching by 4 video input.
            - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
-           - quality improved (OCL version done, CPU version WIP).
+           - quality and performance improved (OpenCL/CPU/GLES).
            - CPU version upstreamed into AOSP for automotive surround view.
        - 360 video stitching (Equirectangular mode via OpenCL).
            - support 2-fisheye (>180 degree) video stream stitching.
@@ -19,7 +19,7 @@ Features:
        - Digital video stabilization.
            - OpenCV feature-match homograph based video stabilization. 
            - gyroscope 3-DoF (orientation) based video stabilization.
-       - Multi-band Blender (OpenCL).
+       - Multi-band Blender (OpenCL/CPU/GLES).
        - Noise reduction (OpenCL).
            - adaptive NR based on wavelet with Bayersian shrinkage.
            - 3D-NR with inter-block and intra-block reference.
@@ -54,7 +54,7 @@ To post a message to all the list members, please send email to libxcam@lists.01
   * Security issues, please mail to secure-opensource@intel.com directly
 
 #### Framework Overview
-![xcam framework](https://github.com/intel/libxcam/blob/master/doc/xcam_framework_20180302.png)
+![xcam framework](https://github.com/intel/libxcam/blob/master/doc/xcam_framework_20181017.png)
 
 #### LibXCam OCL Image Processing Pipeline
 ![xcam ocl pipeline](https://github.com/intel/libxcam/blob/master/doc/xcam_cl_pipeline_20170407.png)
