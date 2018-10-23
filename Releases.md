@@ -15,7 +15,7 @@
 libXCam is a project for extended camera features and focus on image quality improvement and video analysis. There are lots features supported in image pre-processing, image post-processing and smart analysis. This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
 ## libxcam 1.2.0 release
-2018/10/16: release libxcam version 1.2.0 (https://github.com/intel/libxcam/releases/tag/release_1.2.0)
+2018/10/16: release libxcam [version 1.2.0](https://github.com/intel/libxcam/releases/tag/release_1.2.0)
  * GLES compute framework enabling.
    - enabled GL image processing framework.
    - enable features of multi-band blender, geometry remap and data-copy.
@@ -31,7 +31,7 @@ libXCam is a project for extended camera features and focus on image quality imp
  * change test-soft-image to test-surround-view
 
 ## libxcam 1.1.0 release
-2018/03/01: release libxcam version 1.1.0 (https://github.com/intel/libxcam/releases/tag/release_1.1.0)
+2018/03/01: release libxcam [version 1.1.0](https://github.com/intel/libxcam/releases/tag/release_1.1.0)
  * CPU stitching enabled for automotive surround view in Linux/Android.
    - enable CPU multi-thread image processing framework.
    - enable multi-band blender, geometry remap, data-copy, OpenCV feature match.
@@ -56,7 +56,7 @@ libXCam is a project for extended camera features and focus on image quality imp
  * add sample recipe for yocto build (libxcam/doc/yocto).
 
 ## libxcam 1.0.0 release
-2017/07/10: release libxcam version 1.0.0 (https://github.com/intel/libxcam/releases/tag/release_1.0.0)
+2017/07/10: release libxcam [version 1.0.0](https://github.com/intel/libxcam/releases/tag/release_1.0.0)
  * 360 video stitching performance and quality improvement.
    - enable geometry map to improve performance.
    - quality tuned on different resolutions (1080P and 4K).
@@ -73,7 +73,7 @@ libXCam is a project for extended camera features and focus on image quality imp
  * prepare libxcam debian package and fix most warnings.
 
 ## libxcam 0.9.0 release
-2017/04/01: release libxcam version 0.9.0 (https://github.com/intel/libxcam/releases/tag/release_0.9.0)
+2017/04/01: release libxcam [version 0.9.0](https://github.com/intel/libxcam/releases/tag/release_0.9.0)
  * 360 video stitching improvement.
    - remove sharp boundary in sphere mode by local/global area resize.
    - tune algorithm parameters to preserve blinking.
@@ -84,7 +84,7 @@ libXCam is a project for extended camera features and focus on image quality imp
    - be designed for FFmpeg xcam video filter usage.
 
 ## libxcam 0.8.0 release
-2016/12/30: release libxcam version 0.8.0 (https://github.com/intel/libxcam/releases/tag/release_0.8.0)
+2016/12/30: release libxcam [version 0.8.0](https://github.com/intel/libxcam/releases/tag/release_0.8.0)
  * Digital Video Stabilization (DVS)
    - enable DVS smart analysis plugin.
    - algorithms used in DVS (feature detect, optical flow, motion model estimation) are based on OpenCV.
@@ -96,7 +96,7 @@ libXCam is a project for extended camera features and focus on image quality imp
  * gstreamer plugin xcamfilter can co-work with xcamsrc
 
 ## libxcam 0.7.0 release
-2016/09/30: release libxcam version 0.7.0 (https://github.com/intel/libxcam/releases/tag/release_0.7.0)
+2016/09/30: release libxcam [version 0.7.0](https://github.com/intel/libxcam/releases/tag/release_0.7.0)
  * 3D-NR quality and performance improvement.
    - use image exposure parameters to adjust global denoise strength.
    - calculate image local variation to adjust local denoise strength.
@@ -119,7 +119,7 @@ libXCam is a project for extended camera features and focus on image quality imp
    - xcamfilter can co-work with different camera source.
 
 ## libxcam 0.6.1 release
-2016/07/29: release libxcam version 0.6.1 (https://github.com/intel/libxcam/releases/tag/release_0.6.1)
+2016/07/29: release libxcam [version 0.6.1](https://github.com/intel/libxcam/releases/tag/release_0.6.1)
 * enable 3D noise reduction, performance stay tuned.
    - suppress image noise in both temporal and spatial domain.
    - the algorithm applies denoise filter based on pixel-block differences
@@ -136,7 +136,7 @@ libXCam is a project for extended camera features and focus on image quality imp
      co-work with isp processor(as pre-image processor).
 
 ## libxcam 0.6.0 release
-2016/06/30: release libxcam version 0.6.0 (https://github.com/intel/libxcam/releases/tag/release_0.6.0)
+2016/06/30: release libxcam [version 0.6.0](https://github.com/intel/libxcam/releases/tag/release_0.6.0)
 * enable block-split version of histogram based WDR tone-mapping algorithm.
    - divide image into several blocks and apply bidirectional log based
      function on luminance to improve the contrast inside each block.
@@ -168,7 +168,7 @@ libXCam is a project for extended camera features and focus on image quality imp
    - support NV12 stream as fake input instead of camera sensor.
 
 ## libxcam 0.5.0 release
-2016/03/28: release libxcam version 0.5.0 (https://github.com/intel/libxcam/releases/tag/release_0.5.0)
+2016/03/28: release libxcam [version 0.5.0](https://github.com/intel/libxcam/releases/tag/release_0.5.0)
 * enable new WDR tone mapping based on histogram adjustment.
     - apply bidirectional log based function on luminance to improve
       image contrast.
@@ -195,7 +195,7 @@ libXCam is a project for extended camera features and focus on image quality imp
    process.
 
 ## libxcam 0.4.0 release
-2015/12/30: release libxcam version 0.4.0 (https://github.com/intel/libxcam/releases/tag/release_0.4.0)
+2015/12/30: release libxcam [version 0.4.0](https://github.com/intel/libxcam/releases/tag/release_0.4.0)
 * improve performance on OCL pipeline.
     - design new formats and pipeline to save memory IO.
     - improve bayer noise reduction with bilateral filter.
