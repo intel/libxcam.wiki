@@ -3,7 +3,7 @@
   * Linux kernel > 3.10
   * install ocl-icd-dev, ocl-icd-opencl-dev, opencl-header(>=2.0)
   * If --enable-libcl, need compile [OpenCL](https://www.freedesktop.org/wiki/Software/Beignet) driver
-  * If --enable-gles or --enable-vulkan, need compile [Mesa](https://www.mesa3d.org)
+  * If --enable-gles, --enable-vulkan, or --enable-render, need compile [Mesa](https://www.mesa3d.org)
   * If --enable-opencv, need compile [OpenCV](http://opencv.org) (or: [OpenCV Wiki](https://github.com/opencv/opencv/wiki))
      - bug-fix dependencies.
          - apply commit [opencv 65be9e1](https://github.com/opencv/opencv/commit/65be9e1978eecd51c86725ec185148069fb1d053)
