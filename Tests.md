@@ -214,7 +214,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 ### 8. Test-cl-image
     Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
       -t type            specify image handler type
-                         select from [demo, csc, retinex, dcp, gauss, wavelet-haar, 3d-denoise, fisheye]
+                         select from [demo, csc, dcp, wavelet-haar, 3d-denoise, fisheye]
       -f input_format    specify a input format
       -W image width     specify input image width
       -H image height    specify input image height
@@ -240,71 +240,22 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
        $ test-cl-image -t csc -f NV12 -i <inputfile> -o <outputfile> -c nv12torgba
          e.g.: $ test-cl-image -t csc -f NV12 -i macc.nv12 -o macc.rgba -c nv12torgba
 
-    3) Retinex test
-     $ test-cl-image -t retinex -f NV12 -i <inputfile> -o <outputfile>
-       e.g.: $ test-cl-image -t retinex -f NV12 -i input.nv12 -o output.nv12
-
-    4) Dcp test
+    3) Dcp test
      $ test-cl-image -t dcp -f NV12 -i <inputfile> -o <outputfile>
        e.g.: $ test-cl-image -t dcp -f NV12 -i input.nv12 -o output.nv12
 
-    5) Wavelet test
+    4) Wavelet test
       a. Haar-wavelet
        $ test-cl-image -t wavelet-haar -f NV12 -i <inputfile> -o <outputfile>
          e.g.: $ test-cl-image -t wavelet-haar -f NV12 -i input.nv12 -o output.nv12
 
-    6) 3D-Denoise test
+    5) 3D-Denoise test
      $ test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
        e.g.: $ test-cl-image -t 3d-denoise -f NV12 -i input.nv12 -o output.nv12
 
-    7) fisheye test
+    6) fisheye test
      $ test-cl-image -t 3d-denoise -f NV12 -i <inputfile> -o <outputfile>
        e.g.: $ test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
-
-
-### 9. Test-pipe-manager
-    Usage: test-pipe-manager [--format=NV12] [--width=1920] ...
-      --format           specify output pixel format, default is NV12
-      --width            specify input image width, default is 1920
-      --height           specify input image height, default is 1080
-      --fake-input       specify the path of image as fake source
-      --defog-mode       specify defog mode
-                         select from [disabled, retinex, dcp], default is [disabled]
-      --wavelet-mode     specify wavelet denoise mode, default is disable
-                         select from [0:disable, 1:Hat Y, 2:Hat UV, 3:Haar Y, 4:Haar UV, 5:Haar YUV, 6:Haar Bayes Shrink]
-      --3d-denoise       specify 3D Denoise mode
-                         select from [disabled, yuv, uv], default is [disabled]
-      --enable-wireframe enable wire frame
-      --enable-warp      enable image warp
-      --display-mode     display mode
-                         select from [primary, overlay], default is [primary]
-      -p                 enable local display, need root privilege
-      -h                 help
-
-##### 9.1 Local preview tests
-    1) Normal preview
-      1080p:
-       # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 -p
-      720p:
-       # test-pipe-manager --format=NV12 --width=1280 --height=960 --fake-input=input.nv12 --display-mode=overlay -p
-
-    2) Haar-Wavelet preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=5 -p
-
-    3) Haar-BayesShrink preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --wavelet-mode=6 -p
-
-    4) Retinex preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=retinex -p
-
-    5) Dcp preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --defog-mode=dcp -p
-
-    6) Wireframe preview (need face detection plugin)
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --enable-wireframe -p
-
-    7) 3D-Denoise preview
-     # test-pipe-manager --format=NV12 --width=1920 --height=1080 --fake-input=input.nv12 --3d-denoise=yuv -p
 
 
 ### 10. xcamfilter plugin
@@ -330,22 +281,19 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       3) Haar-BayesShrink preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 wavelet-mode=6 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-      4) Retinex preview
-       $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=retinex ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
-
-      5) Dcp preview
+      4) Dcp preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=dcp ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-      6) Wireframe preview (need face detection plugin)
+      5) Wireframe preview (need face detection plugin)
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-      7) 3D-Denoise preview
+      6) 3D-Denoise preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-      8) DVS preview
+      7) DVS preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-      9) Stitch preview
+      8) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
 ##### 10.3 Record videos
@@ -359,20 +307,17 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       3) Haar-BayesShrink preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 wavelet-mode=6 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-      4) Retinex preview
-       $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=retinex ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
-
-      5) Dcp preview
+      4) Dcp preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 defog-mode=dcp ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-      6) Wireframe preview (need face detection plugin)
+      5) Wireframe preview (need face detection plugin)
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-      7) 3D-Denoise preview
+      6) 3D-Denoise preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 denoise-3d=yuv ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-      8) DVS preview
+      7) DVS preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 buffercount=32 enable-warp=1 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
 
-      9) Stitch preview
+      8) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
