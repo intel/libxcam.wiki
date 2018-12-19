@@ -24,7 +24,8 @@
         --enable-gles           enable gles, [default=no]
         --enable-vulkan         enable vulkan, [default=no]
         --enable-opencv         enable opencv library, [default=no]
-        --enable-capi           enable libxcam-capi library, [default=yes]
+        --enable-capi           enable libxcam-capi library, [default=no]
+        --enable-render         enable texture render with OpenSceneGraph library, [default=no]
         --enable-docs           build Doxygen documentation [default=no]
         --enable-3alib          enable 3A lib build, [default=no]
         --enable-smartlib       enable smart analysis lib build, [default=no]
@@ -32,7 +33,7 @@
    *Example:*
 
         $ ./autogen.sh --prefix=/usr --enable-gst --enable-libcl --enable-opencv \
-           --enable-gles --enable-vulkan --enable-smartlib --enable-profiling
+           --enable-gles --enable-vulkan --enable-render --enable-smartlib --enable-profiling
 
 * **`$ make`**
 
