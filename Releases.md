@@ -15,6 +15,15 @@
 
 libXCam is a project for extended camera features and focus on image quality improvement and video analysis. There are lots features supported in image pre-processing, image post-processing and smart analysis. This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
+## libxcam 1.2.1 release
+2018/12/19: release libxcam [version 1.2.1](https://github.com/intel/libxcam/releases/tag/release_1.2.1)
+ * Vulkan surround-view stitching enabling.
+   - enable features of multi-band blender and geometry remap.
+   - enable Vulkan image stitching. (feature-match may support later)
+ * Surrond-view texture rendering.
+   - enable 3D surround view scene rendering and manipulation.
+* require OpenSceneGraph minimal version 3.3.2
+
 ## libxcam 1.2.0 release
 2018/10/16: release libxcam [version 1.2.0](https://github.com/intel/libxcam/releases/tag/release_1.2.0)
  * GLES compute framework enabling.
