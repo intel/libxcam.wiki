@@ -1,6 +1,6 @@
 ### 1. Test-surround-view
     Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
-      --module            processing module, selected from: soft, gles
+      --module            processing module, selected from: soft, gles, vulkan
       --                  read calibration files from exported path $FISHEYE_CONFIG_PATH
       --input0            input image(NV12)
       --input1            input image(NV12)
@@ -14,7 +14,7 @@
       --topview-w         optional, output width, default: 1280
       --topview-h         optional, output height, default: 720
       --scale-mode        optional, scaling mode for geometric mapping,
-      --                  select from [singleconst/dualconst/dualcurve], default: singleconst
+                          select from [singleconst/dualconst/dualcurve], default: singleconst
       --frame-mode        optional, times of buffer reading, select from [single/multi], default: multi
       --save              optional, save file or not, select from [true/false], default: true
       --save-topview      optional, save top view video, select from [true/false], default: false
@@ -34,26 +34,36 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
       b. MP4 output
        $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
 
-    2) CPU module
+    2) Vulkan module
       a. NV12 output
-       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+       $ test-surround-view --module vulkan --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode singleconst --frame-mode multi --save true --save-topview true --loop 1
 
       b. MP4 output
-       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save true --save-topview true --loop 1
+       $ test-surround-view --module vulkan --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode singleconst --frame-mode multi --save true --save-topview true --loop 1
+
+    3) CPU module
+      a. NV12 output
+       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualcurve --frame-mode multi --save true --save-topview true --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualcurve --frame-mode multi --save true --save-topview true --loop 1
 
 ##### 1.2 Performance tests
 
     1) GLES module
      $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save false --save-topview false --loop 1000
 
-    2) CPU module
-     $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --frame-mode multi --save false --save-topview false --loop 1000
+    2) Vulkan module
+     $ test-surround-view --module vulkan --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode singleconst --frame-mode multi --save false --save-topview false --loop 1000
+
+    3) CPU module
+     $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualcurve --frame-mode multi --save false --save-topview false --loop 1000
 
 
 ### 2. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
       --input             input image(NV12)
-      --output            output image(NV12)
+      --output            output image(MP4)
       --input-w           optional, input width, default: 1920
       --input-h           optional, input height, default: 1080
       --output-w          optional, output width, default: 1920
@@ -112,30 +122,31 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 ##### 3.1 Quality tests
 
     1) Copy test
-     $ test-gles-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     2) Remap test
-     $ test-gles-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     3) Blend test
-     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
 ##### 3.2 Performance tests
 
     1) Copy test
-     $ test-gles-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     2) Remap test
-     $ test-gles-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     3) Blend test
      $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
 ### 4. Test-vk-handler
-    Usage: test-vk-handler --type TYPE --input0 input.nv12 --output output.nv12 ...
-      --type              processing type, selected from: copy, remap
+    Usage: test-vk-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
+      --type              processing type, selected from: copy, remap, blend
       --input0            input image(NV12)
+      --input1            input image(NV12)
       --output            output image(NV12/MP4)
       --in-w              optional, input width, default: 1280
       --in-h              optional, input height, default: 800
@@ -148,19 +159,24 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 ##### 4.1 Quality tests
 
     1) Copy test
-     $ test-vk-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     2) Remap test
-     $ test-vk-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    2) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1
 
 ##### 4.2 Performance tests
 
     1) Copy test
-     $ test-vk-handler --type copy --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     2) Remap test
-     $ test-vk-handler --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
+    2) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 ### 5. Test-soft-image
     Usage: test-soft-image --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
@@ -179,18 +195,18 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 ##### 5.1 Quality tests
 
     1) Remap test
-     $ test-soft-image --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-soft-image --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     2) Blend test
-     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
 ##### 5.2 Performance tests
 
     1) Remap test
-     $ test-soft-image --type remap --input0 input0.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-soft-image --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     2) Blend test
-     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
 ### 7. Test-video-stabilization
