@@ -691,13 +691,3 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
     # test-device-manager -m mmap -s -n 30 -f NV12 -d video --disable-post
     # test-device-manager -m mmap -s -n 30 -f BA10 -d still --disable-post
     # test-device-manager -m dma -c -s -n 30 -f BA10 -d still --disable-post
-
-
-### 14. USB camera
-    720P:
-      # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
-      or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
-
-    1080P:
-      # test-device-manager -m dma -f YUYV -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
-      or: # test-device-manager -m dma -f NV12 -W 1280 -H 960 -d video -e overlay -p --disable-post --usb /dev/videoX
