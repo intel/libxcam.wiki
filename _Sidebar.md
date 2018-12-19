@@ -10,5 +10,4 @@
     - [5. Test-soft-image](Tests#5-test-soft-image)
     - [7. Test-video-stabilization](Tests#7-test-video-stabilization)
     - [8. Test-cl-image](Tests#8-test-cl-image)
-    - [9. Test-pipe-manager](Tests#9-test-pipe-manager)
     - [10. xcamfilter plugin](Tests#10-xcamfilter-plugin)
