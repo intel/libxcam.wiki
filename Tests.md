@@ -405,10 +405,3 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 
       9) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
-
-
-### 11. Install 3a/smart plugins
-> Install 3a/smart plugins if needed, libxcam will load the dynamic libraries automatically.
-
-    # cp libxcam_3a_xxx.so /usr/lib/xcam/plugins/3a/
-    # cp libxcam_smart_xxx.so /usr/lib/xcam/plugins/smart/
