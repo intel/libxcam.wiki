@@ -34,7 +34,8 @@
    *Example:*
 
         $ ./autogen.sh --prefix=/usr --enable-gst --enable-libcl --enable-opencv \
-           --enable-gles --enable-vulkan --enable-render --enable-smartlib --enable-profiling
+           --enable-gles --enable-vulkan --enable-render --enable-smartlib \
+           --enable-profiling
 
 * **`$ make`**
 
