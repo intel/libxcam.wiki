@@ -164,7 +164,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
     2) Remap test
      $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
-    2) Blend test
+    3) Blend test
      $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1
 
 ##### 4.2 Performance tests
@@ -175,8 +175,9 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
     2) Remap test
      $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
-    2) Blend test
+    3) Blend test
      $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
 
 ### 5. Test-soft-image
     Usage: test-soft-image --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
@@ -209,7 +210,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
      $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
-### 7. Test-video-stabilization
+### 6. Test-video-stabilization
     Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
       --input        input image(NV12)
       --output       output image(NV12)
@@ -220,14 +221,14 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       --loop         optional, how many loops need to run for performance test, default: 1
       --help         usage
 
-##### 7.1 Quality tests
+##### 6.1 Quality tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
 
-##### 7.2 Performance tests
+##### 6.2 Performance tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
 
 
-### 8. Test-cl-image
+### 7. Test-cl-image
     Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
       -t type            specify image handler type
                          select from [demo, csc, dcp, wavelet-haar, 3d-denoise, fisheye]
@@ -242,7 +243,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
                          select from [rgbatonv12, yuyvtorgba, nv12torgba]
       -h                 help
 
-##### 8.1 Image processing tests
+##### 7.1 Image processing tests
     1) Demo test
      $ test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
        e.g.: $ test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
@@ -274,16 +275,16 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
        e.g.: $ test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
-### 10. xcamfilter plugin
+### 8. xcamfilter plugin
 
-##### 10.1 Preview with videotestsrc plugin
+##### 8.1 Preview with videotestsrc plugin
     Command on linux PC:
       $ gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
     Command on camera device:
       $ gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1920,height=1080 ! xcamfilter copy-mode=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 10.2 Preview with filesrc plugin
+##### 8.2 Preview with filesrc plugin
     Command on linux PC:
       $ gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -312,7 +313,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       8) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 10.3 Record videos
+##### 8.3 Record videos
     Command on camera device:
       1) Normal preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
