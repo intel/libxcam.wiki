@@ -11,6 +11,7 @@ Features:
        - Automotive surround view(360) stitching (OpenCL/CPU/GLES/Vulkan).
            - support bowl view mode 3D-stitching by 4 video input.
            - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
+           - enable 3D surround view scene rendering and manipulation (CPU/GLES/Vulkan).
            - quality and performance improved (OpenCL/CPU/GLES).
            - CPU version upstreamed into AOSP for automotive surround view.
        - 360 video stitching (Equirectangular mode via OpenCL).
