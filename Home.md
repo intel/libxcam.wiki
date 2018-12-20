@@ -8,7 +8,7 @@ libXCam code is accepted by Google and merged into AOSP (Android Open Source Pro
 Features:
   * Image processing features.
     - Advanced features.
-       - Automotive surround view(360) stitching (OpenCL/CPU/GLES).
+       - Automotive surround view(360) stitching (OpenCL/CPU/GLES/Vulkan).
            - support bowl view mode 3D-stitching by 4 video input.
            - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
            - quality and performance improved (OpenCL/CPU/GLES).
@@ -19,7 +19,7 @@ Features:
        - Digital video stabilization.
            - OpenCV feature-match homograph based video stabilization. 
            - gyroscope 3-DoF (orientation) based video stabilization.
-       - Multi-band Blender (OpenCL/CPU/GLES).
+       - Multi-band Blender (OpenCL/CPU/GLES/Vulkan).
        - Noise reduction (OpenCL).
            - adaptive NR based on wavelet with Bayersian shrinkage.
            - 3D-NR with inter-block and intra-block reference.
