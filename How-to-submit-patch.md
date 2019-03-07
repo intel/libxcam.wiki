@@ -1,6 +1,6 @@
 
 1. Watch libxcam project <BR>
-  go to <https://github.com/intel/libxcam>, and hit 'watch'. <BR>
+  go to [libxcam](https://github.com/intel/libxcam), and hit 'watch'. <BR>
   Then you can receive any others commit/comments
 1. Fork libxcam to your own account, hit 'fork' <BR>
 1. Get libxcam code to local. <BR>
