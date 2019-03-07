@@ -3,7 +3,7 @@
 [libXCam](https://github.com/intel/libxcam) is a project for extended camera features and focus on image/video quality improvement. There are lots of features supported in image reprocessing and smart analysis.
 This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
-libXCam code is accepted by Google and merged into AOSP (Android Open Source Project) https://android.googlesource.com/platform/external/libxcam/ . Android EVS (Exterior View System) automotive features of surround view integration with libXCam stitching is WIP.
+libXCam code is accepted by Google and merged into [AOSP](https://android.googlesource.com/platform/external/libxcam/) (Android Open Source Project). Android EVS (Exterior View System) automotive features of surround view integration with libXCam stitching is WIP.
 
 Features:
   * Image processing features.
@@ -44,7 +44,7 @@ Features:
   * Enable ffmpeg-xcam modules and webRTC VR stitching (WIP)
 
 #### GSoC (Google Summer of Code) sponsored students work
-  * Enable blind deblurring feature in libXCam [GSoC 2017] (https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/) (https://github.com/01org/libxcam/issues/433). 
+  * Enable [blind deblurring](https://github.com/01org/libxcam/issues/433) feature in libXCam [[GSoC 2017](https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/)]. 
 
 #### Mailing List
 To register libxcam public maillist, please go to [registration](https://lists.01.org/mailman/listinfo/libxcam) page<BR>
