@@ -47,7 +47,7 @@ Features:
   * Enable blind deblurring feature in libXCam [GSoC 2017] (https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/) (https://github.com/01org/libxcam/issues/433). 
 
 #### Mailing List
-To register libxcam public maillist, please go to [listinfo](https://lists.01.org/mailman/listinfo/libxcam) page<BR>
+To register libxcam public maillist, please go to [registration](https://lists.01.org/mailman/listinfo/libxcam) page<BR>
 To post a message to all the list members, please send email to libxcam@lists.01.org.
 
 #### Report Bugs
