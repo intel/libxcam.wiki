@@ -338,3 +338,11 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 
       8) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
+
+### 9. Test-dnn-inference
+    Usage: test-dnn-inference [--input filename] [--model-name xx.xml] [--target-dev cpu] [--save 1]
+      --target-dev        target device, default: CPU
+      --model-file        model file name
+      --input             input image
+      --save              save output image
+      --help              usage 
