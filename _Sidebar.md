@@ -11,3 +11,4 @@
     - [6. Test-video-stabilization](Tests#6-test-video-stabilization)
     - [7. Test-cl-image](Tests#7-test-cl-image)
     - [8. xcamfilter plugin](Tests#8-xcamfilter-plugin)
+    - [9. Test-dnn-inference](Tests#9-test-dnn-inference)
