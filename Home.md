@@ -55,7 +55,7 @@ Features:
   * Security issues, please mail to secure-opensource@intel.com directly
 
 #### Framework Overview
-![xcam framework](https://github.com/intel/libxcam/blob/master/doc/xcam_framework_20181017.png)
+![xcam framework](https://github.com/intel/libxcam/blob/master/doc/xcam_framework_20190329.png)
 
 #### LibXCam OCL Image Processing Pipeline
 ![xcam ocl pipeline](https://github.com/intel/libxcam/blob/master/doc/xcam_cl_pipeline_20170407.png)
