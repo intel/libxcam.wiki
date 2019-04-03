@@ -15,6 +15,14 @@
 
 libXCam is a project for extended camera features and focus on image quality improvement and video analysis. There are lots features supported in image pre-processing, image post-processing and smart analysis. This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
 
+## libxcam 1.2.2 release
+2019/04/02: release libxcam [version 1.2.2](https://github.com/intel/libxcam/releases/tag/release_1.2.2)
+ * DNN inference framwork enabling.
+   - enable pedestrian and vehicle detection based on OpenVino
+ * OpenCV feature match enabled for image stitching pipeline (GLES/Vulkan/CPU)
+   - support three versions of feature match: default, cluster, capi
+ * Abstract OpenCV source in ocv module, and build into a separate static library
+
 ## libxcam 1.2.1 release
 2018/12/19: release libxcam [version 1.2.1](https://github.com/intel/libxcam/releases/tag/release_1.2.1)
  * Vulkan surround-view stitching enabling.
