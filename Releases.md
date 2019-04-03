@@ -1,4 +1,5 @@
 #### Release list：
+- [libxcam 1.2.2 release](Releases#libxcam-122-release)
 - [libxcam 1.2.1 release](Releases#libxcam-121-release)
 - [libxcam 1.2.0 release](Releases#libxcam-120-release)
 - [libxcam 1.1.0 release](Releases#libxcam-110-release)
