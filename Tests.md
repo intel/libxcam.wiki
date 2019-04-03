@@ -1,7 +1,7 @@
 ### 1. Test-surround-view
     Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
       --module            processing module, selected from: soft, gles, vulkan
-      --                  read calibration files from exported path $FISHEYE_CONFIG_PATH
+                          read calibration files from exported path $FISHEYE_CONFIG_PATH
       --input0            input image(NV12)
       --input1            input image(NV12)
       --input2            input image(NV12)
