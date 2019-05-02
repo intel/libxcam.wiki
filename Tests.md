@@ -65,23 +65,22 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
 ### 2. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
       --input             input image(NV12)
-      --output            output image(MP4)
+      --output            output image(NV12)
       --input-w           optional, input width, default: 1920
       --input-h           optional, input height, default: 1080
       --output-w          optional, output width, default: 1920
       --output-h          optional, output width, default: 960
-      --res-mode          optional, image resolution mode, select from [1080p/1080p4/4k], default: 1080p
+      --res-mode          optional, image resolution mode, select from [1080p/1080p4/4k/8k6], default: 1080p
       --surround-mode     optional, stitching surround mode, select from [sphere, bowl], default: sphere
       --scale-mode        optional, image scaling mode, select from [local/global], default: local
       --enable-seam       optional, enable seam finder in blending area, default: no
       --enable-fisheyemap optional, enable fisheye map, default: no
       --enable-lsc        optional, enable lens shading correction, default: no
-      --fm-ocl            optional, enable ocl for feature match, select from [true/false], default: false
+      --fm                optional, enable or disable feature match, default: true
       --fisheye-num       optional, the number of fisheye lens, default: 2
-      --all-in-one        optional, all fisheye in one image, select from [true/false], default: true
       --save              optional, save file or not, select from [true/false], default: true
-      --save-top-view     optional, save top view videos. default: no
-      --save-free-view    optional, save rectified(free) view videos. default: no
+      --save-topview      optional, save top view videos, select from [true/false], default: false
+      --save-freeview     optional, save free(rectified) view videos, select from [true/false], default: false
       --framerate         optional, framerate of saved video, default: 30.0
       --loop              optional, how many loops need to run for performance test, default: 1
       --help              usage
