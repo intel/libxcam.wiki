@@ -1,5 +1,3 @@
-libXCam is a project for extended camera features and focus on image quality improvement and video analysis. There are lots features supported in image pre-processing, image post-processing and smart analysis. This library makes GPU/CPU/ISP working together to improve image quality. OpenCL is used to improve performance in different platforms.
-
 ## libxcam 1.2.2 release
 2019/04/02: release libxcam [version 1.2.2](https://github.com/intel/libxcam/releases/tag/release_1.2.2)
  * DNN inference framwork enabling.
