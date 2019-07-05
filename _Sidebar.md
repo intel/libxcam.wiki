@@ -6,7 +6,6 @@
 
 <details>
   <summary>Releases</summary>
-
   - [libxcam 1.2.2 release](Releases#libxcam-122-release)
   - [libxcam 1.2.1 release](Releases#libxcam-121-release)
   - [libxcam 1.2.0 release](Releases#libxcam-120-release)
@@ -25,7 +24,6 @@
 
 <details>
   <summary>Tests</summary>
-
   - [1. Test-surround-view](Tests#1-test-surround-view)
   - [2. Test-image-stitching](Tests#2-test-image-stitching)
   - [3. Test-gles-handler](Tests#3-test-gles-handler)
