@@ -1,5 +1,4 @@
 ### 1. Test-surround-view
-```Shell
     Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
       --module            processing module, selected from: soft, gles, vulkan
                           read calibration files from exported path $FISHEYE_CONFIG_PATH
@@ -23,7 +22,7 @@
       --save-topview      optional, save top view video, select from [true/false], default: false
       --loop              optional, how many loops need to run, default: 1
       --help              usage
-```
+
 The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
