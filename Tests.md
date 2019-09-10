@@ -1,11 +1,8 @@
 ### 1. Test-surround-view
-    Usage: test-surround-view --module MODULE --input0 input.nv12 --input1 input1.nv12 --input2 input2.nv12 ...
+    Usage: test-surround-view --module MODULE --input input0.nv12 --input input1.nv12 --input input2.nv12 ...
       --module            processing module, selected from: soft, gles, vulkan
                           read calibration files from exported path $FISHEYE_CONFIG_PATH
-      --input0            input image(NV12)
-      --input1            input image(NV12)
-      --input2            input image(NV12)
-      --input3            input image(NV12)
+      --input             input image(NV12)
       --output            output image(NV12/MP4)
       --in-w              optional, input width, default: 1280
       --in-h              optional, input height, default: 800
@@ -13,22 +10,65 @@
       --out-h             optional, output height, default: 640
       --topview-w         optional, output width, default: 1280
       --topview-h         optional, output height, default: 720
+      --fisheye-num       optional, the number of fisheye lens, default: 4
+      --res-mode          optional, image resolution mode
+                          select from [1080p2cams/1080p4cams/8k3cams], default: 1080p4cams
+      --blend-pyr-levels  optional, the pyramid levels of blender, default: 2
+      --dewarp-mode       optional, fisheye dewarp mode, select from [sphere/bowl], default: bowl
+      --scopic-mode       optional, scopic mode, select from [mono/stereoleft/stereoright], default: mono
       --scale-mode        optional, scaling mode for geometric mapping,
                           select from [singleconst/dualconst/dualcurve], default: singleconst
       --fm-mode           optional, feature match mode,
                           select from [none/default/cluster/capi], default: none
+      --fm-frames         optional, how many frames need to run feature match at the beginning, default: 100
+      --fm-status         optional, running status of feature match,
+                          select from [wholeway/halfway/fmfirst], default: wholeway
+                          wholeway: run feature match during the entire runtime
+                          halfway: run feature match with stitching in the first --fm-frames frames
+                          fmfirst: run feature match without stitching in the first --fm-frames frames
       --frame-mode        optional, times of buffer reading, select from [single/multi], default: multi
       --save              optional, save file or not, select from [true/false], default: true
       --save-topview      optional, save top view video, select from [true/false], default: false
       --loop              optional, how many loops need to run, default: 1
       --help              usage
 
+##### 1.1 2cameras tests
+
+    1) GLES module
+      a. NV12 output
+       $ test-surround-view --module gles --input input.nv12 --output output.nv12 --in-w 1920 --in-h 1080 --out-w 1920 --out-h 960 --fisheye-num 2 --res-mode 1080p2cams --blend-pyr-levels 2 --dewarp-mode sphere --scopic-mode mono --scale-mode dualconst --fm-mode default --fm-frames 120 --fm-status fmfirst --frame-mode multi --save true --save-topview false --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module gles --input input.nv12 --output output.mp4 --in-w 1920 --in-h 1080 --out-w 1920 --out-h 960 --fisheye-num 2 --res-mode 1080p2cams --blend-pyr-levels 2 --dewarp-mode sphere --scopic-mode mono --scale-mode dualconst --fm-mode default --fm-frames 120 --fm-status fmfirst --frame-mode multi --save true --save-topview false --loop 1
+
+    2) CPU module
+      a. NV12 output
+       $ test-surround-view --module soft --input input.nv12 --output output.nv12 --in-w 1920 --in-h 1080 --out-w 1920 --out-h 960 --fisheye-num 2 --res-mode 1080p2cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode mono --scale-mode dualconst --fm-mode capi --fm-frames 120 --fm-status fmfirst --frame-mode multi --save true --save-topview false --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module soft --input input.nv12 --output output.mp4 --in-w 1920 --in-h 1080 --out-w 1920 --out-h 960 --fisheye-num 2 --res-mode 1080p2cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode mono --scale-mode dualconst --fm-mode capi --fm-frames 120 --fm-status fmfirst --frame-mode multi --save true --save-topview false --loop 1
+
+##### 1.2 3cameras tests
+
+    1) GLES module
+      a. NV12 output
+       $ test-surround-view --module gles --input input1.nv12 --input input3.nv12 --input input5.nv12 --output output.nv12 --in-w 3840 --in-h 2880 --out-w 7680 --out-h 3840 --fisheye-num 3 --res-mode 8k3cams --blend-pyr-levels 2 --dewarp-mode sphere --scopic-mode stereoleft --scale-mode dualconst --frame-mode multi --fm-mode cluster --fm-frames 120 --fm-status fmfirst --save true --save-topview false --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module gles --input input1.nv12 --input input3.nv12 --input input5.nv12 --output output.mp4 --in-w 3840 --in-h 2880 --out-w 7680 --out-h 3840 --fisheye-num 3 --res-mode 8k3cams --blend-pyr-levels 2 --dewarp-mode sphere --scopic-mode stereoleft --scale-mode dualconst --frame-mode multi --fm-mode cluster --fm-frames 120 --fm-status fmfirst --save true --save-topview false --loop 1
+
+    2) CPU module
+      a. NV12 output
+       $ test-surround-view --module soft --input input1.nv12 --input input3.nv12 --input input5.nv12 --output output.nv12 --in-w 3840 --in-h 2880 --out-w 7680 --out-h 3840 --fisheye-num 3 --res-mode 8k3cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode stereoleft --scale-mode dualconst --frame-mode multi --fm-mode cluster --fm-frames 120 --fm-status fmfirst --save true --save-topview false --loop 1
+
+      b. MP4 output
+       $ test-surround-view --module soft --input input1.nv12 --input input3.nv12 --input input5.nv12 --output output.mp4 --in-w 3840 --in-h 2880 --out-w 7680 --out-h 3840 --fisheye-num 3 --res-mode 8k3cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode stereoleft --scale-mode dualconst --frame-mode multi --fm-mode cluster --fm-frames 120 --fm-status fmfirst --save true --save-topview false --loop 1
+
+##### 1.3 4cameras tests
 The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
-
+```Shell
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
-
-##### 1.1 Quality tests
-
+```
     1) GLES module
       a. NV12 output
        $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --fm-mode default --frame-mode multi --save true --save-topview true --loop 1
@@ -49,18 +89,6 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
 
       b. MP4 output
        $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualcurve --fm-mode capi --frame-mode multi --save true --save-topview true --loop 1
-
-##### 1.2 Performance tests
-
-    1) GLES module
-     $ test-surround-view --module gles --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualconst --fm-mode default --frame-mode multi --save false --save-topview false --loop 1000
-
-    2) Vulkan module
-     $ test-surround-view --module vulkan --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode singleconst --fm-mode default --frame-mode multi --save false --save-topview false --loop 1000
-
-    3) CPU module
-     $ test-surround-view --module soft --input0 input0.nv12 --input1 input1.nv12 --input2 input2.nv12 --input3 input3.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --scale-mode dualcurve --fm-mode capi --frame-mode multi --save false --save-topview false --loop 1000
-
 
 ### 2. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
