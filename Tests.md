@@ -98,8 +98,9 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
       --input-h           optional, input height, default: 1080
       --output-w          optional, output width, default: 1920
       --output-h          optional, output width, default: 960
-      --res-mode          optional, image resolution mode, select from [1080p/1080p4/4k/8k6], default: 1080p
-      --surround-mode     optional, stitching surround mode, select from [sphere, bowl], default: sphere
+      --res-mode          optional, image resolution mode
+                          select from [1080p2cams/1080p4cams/4k2cams/8k6cams], default: 1080p2cams
+      --dewarp-mode       optional, fisheye dewarp mode, select from [sphere, bowl], default: sphere
       --scale-mode        optional, image scaling mode, select from [local/global], default: local
       --enable-seam       optional, enable seam finder in blending area, default: no
       --enable-fisheyemap optional, enable fisheye map, default: no
