@@ -23,20 +23,21 @@
         --enable-libcl          enable libcl image processor, [default=yes]
         --enable-gles           enable gles, [default=no]
         --enable-vulkan         enable vulkan, [default=no]
+        --enable-avx512         enable avx512, [default=no]
         --enable-opencv         enable opencv library, [default=no]
         --enable-capi           enable libxcam-capi library, [default=no]
         --enable-render         enable texture render with OpenSceneGraph library,
                                 [default=no]
         --enable-dnn            enable dnn with OpenVino library, [default=no]
-        --enable-docs           build Doxygen documentation, [default=no]
+        --enable-docs           build Doxygen documentation [default=no]
         --enable-3alib          enable 3A lib build, [default=no]
         --enable-smartlib       enable smart analysis lib build, [default=no]
 
    *Example:*
 
-        $ ./autogen.sh --prefix=/usr --enable-gst --enable-libcl --enable-opencv \
-           --enable-gles --enable-vulkan --enable-render --enable-smartlib \
-           --enable-profiling
+        $ ./autogen.sh --prefix=/usr  --enable-drm --enable-gst --enable-avx512 \
+           --enable-libcl --enable-opencv --enable-gles --enable-vulkan --enable-render \
+           --enable-dnn --enable-smartlib --enable-profiling
 
 * **`$ make`**
 
