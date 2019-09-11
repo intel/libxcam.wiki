@@ -10,6 +10,7 @@
   * If --enable-gles, need to install [Mesa3D](https://www.mesa3d.org) library
   * If --enable-vulkan, need to install [Mesa3D](https://www.mesa3d.org) library
   * If --enable-dnn, need to compile [OpenVino](https://github.com/opencv/dldt) [inference-engine](https://github.com/opencv/dldt/blob/2018/inference-engine)
+  * If --enable-avx512, the processors shoud support [AVX-512](https://www.intel.com/content/www/us/en/architecture-and-technology/avx-512-overview.html)
 
 * **`$ ./autogen.sh [options]`**
 
