@@ -35,7 +35,7 @@
 
    *Example:*
 
-        $ ./autogen.sh --prefix=/usr  --enable-drm --enable-gst --enable-avx512 \
+        $ ./autogen.sh --prefix=/usr --enable-drm --enable-gst --enable-avx512 \
            --enable-libcl --enable-opencv --enable-gles --enable-vulkan \
            --enable-render --enable-dnn --enable-smartlib --enable-profiling
 
