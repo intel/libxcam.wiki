@@ -1,3 +1,121 @@
+### 1. FFmpeg-xcam
+ Common parameters:
+
+    inputs      : The number of inputs
+                  Range   : [1 - 6]
+                  Default : 1
+    w           : Output video width. If the value is 0, the corresponding input width is used for the output.
+                  Range   : [0 - INT_MAX]
+                  Default : 0
+    h           : Output video height. If the value is 0, the corresponding input height is used for the output.
+                  Range   : [0 - INT_MAX]
+                  Default : 0
+    fmt         : Pixel format
+                  Range   : [auto, nv12, yuv420]
+                  Default : auto
+    name        : Handler name
+                  Range   : [3dnr, waveletnr, fisheye, defog, dvs, stitch, stitchcl]
+                  Default : stitch
+    allocoutbuf : Whether or not to allocate output buffer
+                  Range   : [0, 1]
+                  Default : 1
+    params       : Private parameters for each handler. Usage: params=help=1 field0=value0 field1=value1 ...
+
+##### 1.1 3D denoising test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=3dnr:fmt=nv12" output.mp4
+
+##### 1.2 Wavelet denoising test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=waveletnr:fmt=nv12" output.mp4
+
+##### 1.3 Fisheye calibration test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=fisheye:fmt=nv12" output.mp4
+
+##### 1.4 Fog removal test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=defog:fmt=nv12" output.mp4
+
+##### 1.5 Soft, GLES and Vulkan stitching
+Private parameters:
+
+    module      : Processing module
+                  Range   : [soft, gles, vulkan]
+                  Default : soft
+    fisheyenum  : Number of fisheye lens
+                  Range   : [2 - 6]
+                  Default : 3
+    cammodel    : Camera model
+                  Range   : [cama2c1080p, camb4c1080p, camc3c8k, camd3c8k]
+                  Default : camc3c8k
+    levels      : The pyramid levels of blender
+                  Range   : [1 - 4]
+                  Default : 1
+    dewarp      : Fisheye dewarp mode
+                  Range   : [sphere, bowl]
+                  Default : sphere
+    scopic      : Scopic mode
+                  Range   : [mono, stereoleft, stereoright]
+                  Default : mono
+    scale       : Scaling mode for geometric mapping
+                  Range   : [singleconst, dualconst, dualcurve]
+                  Default : singleconst
+    fm          : Feature match mode
+                  Range   : [none, default, cluster, capi]
+                  Default : default
+    fmframes    : How many frames need to run feature match at the beginning
+                  Range   : [0 - INT_MAX]
+                  Default : 120
+    fmstatus    : Running status of feature match
+                  Range   : [fmfirst, halfway, wholeway]
+                  Default : wholeway
+    help        : Printf usage
+                  Range   : [0, 1]
+                  Default : 0
+
+    1) Soft stitching with three inputs
+       $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=nv12:params=help=1 module=soft cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=120 fmstatus=wholeway scopic=stereoleft" output.mp4
+
+    2) GLES stitching with three inputs
+       $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=nv12:params=help=1 module=gles cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=120 fmstatus=wholeway scopic=stereoleft" output.mp4
+
+    3) Vulkan stitching test
+
+##### 1.6 OpenCL stitching test
+Private parameters:
+
+    res         : Resolution mode
+                  Range   : [1080p2cams, 1080p4cams, 4k2cams, 8k3cams, 8k6cams]
+                  Default : 1080p2cams
+    dewarp      : Fisheye dewarp mode
+                  Range   : [sphere, bowl]
+                  Default : sphere
+    scale       : Scaling mode for geometric mapping
+                  Range   : [local, global]
+                  Default : local
+    fisheyenum  : Number of fisheye lens
+                  Range   : [2 - 6]
+                  Default : 2
+    fisheyemap  : Enable fisheye map
+                  Range   : [0, 1]
+                  Default : 0
+    fm          : Enable feature match
+                  Range   : [0, 1]
+                  Default : 1
+    lsc         : Enable lens shading correction
+                  Range   : [0, 1]
+                  Default : 0
+    seam        : Enable seam finder in blending area
+                  Range   : [0, 1]
+                  Default : 0
+    help        : Printf usage
+                  Range   : [0, 1]
+                  Default : 0
+
+    1) Opencl stitching with one input:
+       $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitchcl:w=1920:h=960:fmt=nv12:params=help=1 res=1080p2cams dewarp=sphere scale=local fisheyenum=2 fisheyemap=1 fm=1" output.mp4
+
 ### 1. Test-surround-view
     Usage: test-surround-view --module MODULE --input input0.nv12 --input input1.nv12 --input input2.nv12 ...
       --module            processing module, selected from: soft, gles, vulkan
