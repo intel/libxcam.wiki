@@ -27,6 +27,7 @@
 <details>
   <summary>Tests</summary>
 
+  - [1. FFmpeg-xcam](Tests#1-ffmpeg-xcam)
   - [2. Test-surround-view](Tests#2-test-surround-view)
   - [3. Test-image-stitching](Tests#3-test-image-stitching)
   - [4. Test-gles-handler](Tests#4-test-gles-handler)
