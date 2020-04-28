@@ -116,7 +116,7 @@ Private parameters:
     1) Opencl stitching with one input:
        $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitchcl:w=1920:h=960:fmt=nv12:params=help=1 res=1080p2cams dewarp=sphere scale=local fisheyenum=2 fisheyemap=1 fm=1" output.mp4
 
-### 1. Test-surround-view
+### 2. Test-surround-view
     Usage: test-surround-view --module MODULE --input input0.nv12 --input input1.nv12 --input input2.nv12 ...
       --module            processing module, selected from: soft, gles, vulkan
                           read calibration files from exported path $FISHEYE_CONFIG_PATH
@@ -150,7 +150,7 @@ Private parameters:
       --loop              optional, how many loops need to run, default: 1
       --help              usage
 
-##### 1.1 2cameras tests
+##### 2.1 2cameras tests
 
     1) GLES module
       a. NV12 output
@@ -166,7 +166,7 @@ Private parameters:
       b. MP4 output
        $ test-surround-view --module soft --input input.nv12 --output output.mp4 --in-w 1920 --in-h 1080 --out-w 1920 --out-h 960 --fisheye-num 2 --res-mode 1080p2cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode mono --scale-mode dualconst --fm-mode capi --fm-frames 120 --fm-status fmfirst --frame-mode multi --save true --save-topview false --loop 1
 
-##### 1.2 3cameras tests
+##### 2.2 3cameras tests
 
     1) GLES module
       a. NV12 output
@@ -182,7 +182,7 @@ Private parameters:
       b. MP4 output
        $ test-surround-view --module soft --input input1.nv12 --input input3.nv12 --input input5.nv12 --output output.mp4 --in-w 3840 --in-h 2880 --out-w 7680 --out-h 3840 --fisheye-num 3 --res-mode 8k3cams --blend-pyr-levels 1 --dewarp-mode sphere --scopic-mode stereoleft --scale-mode dualconst --frame-mode multi --fm-mode cluster --fm-frames 120 --fm-status fmfirst --save true --save-topview false --loop 1
 
-##### 1.3 4cameras tests
+##### 2.3 4cameras tests
 The calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 ```
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
@@ -209,7 +209,7 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
        $ test-surround-view --module soft --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1920 --out-h 640 --topview-w 1280 --topview-h 720 --fisheye-num 4 --res-mode 1080p4cams --blend-pyr-levels 1 --dewarp-mode bowl --scopic-mode mono --scale-mode dualcurve --frame-mode multi --fm-mode capi --fm-frames 120 --fm-status fmfirst --save true --save-topview true --loop 1
 
 
-### 2. Test-image-stitching
+### 3. Test-image-stitching
     Usage: test-image-stitching --input file --output file  [--output-w width] [--input-h height] ...
       --input             input image(NV12)
       --output            output image(NV12)
@@ -233,14 +233,14 @@ The calibration files(intrinsic paramters and extrinsic parameters) should be st
       --loop              optional, how many loops need to run for performance test, default: 1
       --help              usage
 
-##### 2.1 2cameras tests
+##### 3.1 2cameras tests
       a. NV12 output
        $ test-image-stitching --input input.nv12 --output output.nv12 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --dewarp-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p2cams --framerate 30.0 --fm true --save true --save-topview false --save-freeview false --loop 1
 
       b. MP4 output
        $ test-image-stitching --input input.nv12 --output output.mp4 --input-w 1920 --input-h 1080 --output-w 1920 --output-h 960 --dewarp-mode sphere --scale-mode local --enable-fisheyemap --res-mode 1080p2cams --framerate 30.0 --fm true --save true --save-topview false --save-freeview false --loop 1
 
-##### 2.1 4cameras tests
+##### 3.2 4cameras tests
 For surround view mode, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 ```
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
@@ -252,45 +252,8 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
        $ test-image-stitching --input input0.nv12 --input input1.nv12 --input input2.nv12 --input input3.nv12 --output output.mp4 --input-w 1280 --input-h 800 --output-w 1920 --output-h 640 --fisheye-num 4 --dewarp-mode bowl --scale-mode local --enable-fisheyemap --res-mode 1080p4cams --fm true --framerate 30.0 --save true --save-topview true --save-freeview true --loop 1
 
 
-### 3. Test-gles-handler
+### 4. Test-gles-handler
     Usage: test-gles-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
-      --type              processing type, selected from: copy, remap, blend
-      --input0            input image(NV12)
-      --input1            input image(NV12)
-      --output            output image(NV12/MP4)
-      --in-w              optional, input width, default: 1280
-      --in-h              optional, input height, default: 800
-      --out-w             optional, output width, default: 1280
-      --out-h             optional, output height, default: 800
-      --save              optional, save file or not, select from [true/false], default: true
-      --loop              optional, how many loops need to run, default: 1
-      --help              usage
-
-##### 3.1 Quality tests
-
-    1) Copy test
-     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
-
-    2) Remap test
-     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
-
-    3) Blend test
-     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
-
-##### 3.2 Performance tests
-
-    1) Copy test
-     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
-
-    2) Remap test
-     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
-
-    3) Blend test
-     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
-
-
-### 4. Test-vk-handler
-    Usage: test-vk-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
       --type              processing type, selected from: copy, remap, blend
       --input0            input image(NV12)
       --input1            input image(NV12)
@@ -306,29 +269,29 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 ##### 4.1 Quality tests
 
     1) Copy test
-     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     2) Remap test
-     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     3) Blend test
-     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1
+     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
 ##### 4.2 Performance tests
 
     1) Copy test
-     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-gles-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     2) Remap test
-     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-gles-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
     3) Blend test
-     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+     $ test-gles-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.mp4 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
-### 5. Test-soft-image
-    Usage: test-soft-image --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
-      --type              processing type, selected from: blend, remap
+### 5. Test-vk-handler
+    Usage: test-vk-handler --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
+      --type              processing type, selected from: copy, remap, blend
       --input0            input image(NV12)
       --input1            input image(NV12)
       --output            output image(NV12/MP4)
@@ -342,13 +305,50 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
 
 ##### 5.1 Quality tests
 
+    1) Copy test
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    2) Remap test
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
+
+    3) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1
+
+##### 5.2 Performance tests
+
+    1) Copy test
+     $ test-vk-handler --type copy --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    2) Remap test
+     $ test-vk-handler --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+    3) Blend test
+     $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
+
+
+### 6. Test-soft-image
+    Usage: test-soft-image --type TYPE --input0 input.nv12 --input1 input1.nv12 --output output.nv12 ...
+      --type              processing type, selected from: blend, remap
+      --input0            input image(NV12)
+      --input1            input image(NV12)
+      --output            output image(NV12/MP4)
+      --in-w              optional, input width, default: 1280
+      --in-h              optional, input height, default: 800
+      --out-w             optional, output width, default: 1280
+      --out-h             optional, output height, default: 800
+      --save              optional, save file or not, select from [true/false], default: true
+      --loop              optional, how many loops need to run, default: 1
+      --help              usage
+
+##### 6.1 Quality tests
+
     1) Remap test
      $ test-soft-image --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
     2) Blend test
      $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save true --loop 1000
 
-##### 5.2 Performance tests
+##### 6.2 Performance tests
 
     1) Remap test
      $ test-soft-image --type remap --input0 input0.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
@@ -357,7 +357,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
      $ test-vk-handler --type blend --input0 input0.nv12 --input1 input1.nv12 --output output.nv12 --in-w 1280 --in-h 800 --out-w 1280 --out-h 800 --save false --loop 1000
 
 
-### 6. Test-video-stabilization
+### 7. Test-video-stabilization
     Usage: test-video-stabilization --input file --output file [--input-w width] [--input-h height] ...
       --input        input image(NV12)
       --output       output image(NV12)
@@ -368,14 +368,14 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       --loop         optional, how many loops need to run for performance test, default: 1
       --help         usage
 
-##### 6.1 Quality tests
+##### 7.1 Quality tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save true
 
-##### 6.2 Performance tests
+##### 7.2 Performance tests
     $ test-video-stabilization --input input.nv12 --output output.mp4 --gyro gyro-data.csv --save false --loop 100
 
 
-### 7. Test-cl-image
+### 8. Test-cl-image
     Usage: test-cl-image [-t type] [-f format] ... [-i input] [-o output]
       -t type            specify image handler type
                          select from [demo, csc, dcp, wavelet-haar, 3d-denoise, fisheye]
@@ -390,7 +390,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
                          select from [rgbatonv12, yuyvtorgba, nv12torgba]
       -h                 help
 
-##### 7.1 Image processing tests
+##### 8.1 Image processing tests
     1) Demo test
      $ test-cl-image -t demo -f BA10 -i <inputfile> -o <outputfile>
        e.g.: $ test-cl-image -t demo -f BA10 -i capture.raw -o demo.raw
@@ -422,16 +422,16 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
        e.g.: $ test-cl-image  -t fisheye -f NV12 -i input.nv12 -o output.nv12
 
 
-### 8. xcamfilter plugin
+### 9. xcamfilter plugin
 
-##### 8.1 Preview with videotestsrc plugin
+##### 9.1 Preview with videotestsrc plugin
     Command on linux PC:
       $ gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
     Command on camera device:
       $ gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12,width=1920,height=1080 ! xcamfilter copy-mode=1 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 8.2 Preview with filesrc plugin
+##### 9.2 Preview with filesrc plugin
     Command on linux PC:
       $ gst-launch-1.0 -v tcpserversrc host=0.0.0.0 port=3000 ! queue max-size-bytes=0 ! h264parse ! queue ! avdec_h264 ! videoconvert ! video/x-raw, format=BGRx ! ximagesink sync=false
 
@@ -460,7 +460,7 @@ For surround view mode, the calibration files(intrinsic paramters and extrinsic 
       8) Stitch preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-stitch=true stitch-scale=local stitch-fisheye-map=true stitch-lsc=true stitch-fm-ocl=true stitch-res-mode=1080p ! video/x-raw, foramt=NV12, width=1920, height=960 ! queue ! vaapiencode_h264 rate-control=cbr ! tcpclientsink host="192.168.1.3" port=3000 blocksize=1024000 sync=false
 
-##### 8.3 Record videos
+##### 9.3 Record videos
     Command on camera device:
       1) Normal preview
        $ gst-launch-1.0 filesrc location=input.nv12 ! videoparse width=1920 height=1080 format=nv12 ! xcamfilter copy-mode=1 enable-wireframe=true ! queue ! vaapiencode_h264 rate-control=cbr ! qtmux ! filesink location=test.mp4
