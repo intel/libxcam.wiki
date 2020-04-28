@@ -1,4 +1,6 @@
 ### 1. FFmpeg-xcam
+ To enable compilation of _xcam_ filter you need to configure FFmpeg with **--enable-libxcam**.
+
  Common parameters:
 
     inputs      : The number of inputs
