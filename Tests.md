@@ -40,6 +40,11 @@
     $ ffmpeg -i input.mp4 -vf "xcam=name=defog:fmt=nv12" output.mp4
 
 ##### 1.5 Soft, GLES and Vulkan stitching
+For four inputs, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
+```
+        export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
+```
+
 Private parameters:
 
     module      : Processing module
@@ -97,6 +102,11 @@ Private parameters:
          $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitch:w=1920:h=640:fmt=nv12:allocoutbuf=1:params=help=1 module=vulkan cammodel=camb4c1080p fisheyenum=4 levels=1 dewarp=bowl scale=singleconst fm=default fmframes=120 fmstatus=fmfirst scopic=mono" soft-stitch.mp4
 
 ##### 1.6 OpenCL stitching
+For four inputs, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
+```
+        export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
+```
+
 Private parameters:
 
     res         : Resolution mode
