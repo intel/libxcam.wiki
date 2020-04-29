@@ -78,17 +78,23 @@ Private parameters:
 
     1) Soft stitching
       a. One input
-         $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitch:w=1920:h=960:fmt=auto:allocoutbuf=1:params=help=1 module=soft cammodel=cama2c1080p fisheyenum=2 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=30 fmstatus=fmfirst scopic=mono" output.mp4
+         $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitch:w=1920:h=960:fmt=auto:allocoutbuf=1:params=help=1 module=soft cammodel=cama2c1080p fisheyenum=2 levels=1 dewarp=sphere scale=dualconst fm=capi fmframes=120 fmstatus=fmfirst scopic=mono" output.mp4
       b. Three inputs
-       $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=auto:allocoutbuf=1:params=help=1 module=soft cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=30 fmstatus=fmfirst scopic=stereoleft" output.mp4
+         $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=auto:allocoutbuf=1:params=help=1 module=soft cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=capi fmframes=120 fmstatus=fmfirst scopic=stereoleft" output.mp4
+      c. Four inputs
+         $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitch:w=1920:h=640:fmt=auto:allocoutbuf=1:params=help=1 module=soft cammodel=camb4c1080p fisheyenum=4 levels=1 dewarp=bowl scale=dualconst fm=capi fmframes=120 fmstatus=fmfirst scopic=mono" soft-stitch.mp4
 
     2) GLES stitching
       a. One input
-         $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitch:w=1920:h=960:fmt=nv12:allocoutbuf=1:params=help=1 module=gles cammodel=cama2c1080p fisheyenum=2 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=30 fmstatus=fmfirst scopic=mono" output.mp4
+         $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitch:w=1920:h=960:fmt=nv12:allocoutbuf=1:params=help=1 module=gles cammodel=cama2c1080p fisheyenum=2 levels=1 dewarp=sphere scale=dualconst fm=default fmframes=120 fmstatus=fmfirst scopic=mono" output.mp4
       b. Three inputs
-       $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=nv12:allocoutbuf=1:params=help=1 module=gles cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=cluster fmframes=30 fmstatus=fmfirst scopic=stereoleft" output.mp4
+         $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -filter_complex "xcam=inputs=3:name=stitch:w=7680:h=3840:fmt=nv12:allocoutbuf=1:params=help=1 module=gles cammodel=camc3c8k fisheyenum=3 levels=1 dewarp=sphere scale=dualconst fm=default fmframes=120 fmstatus=fmfirst scopic=stereoleft" output.mp4
+      c. Four inputs
+         $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitch:w=1920:h=640:fmt=nv12:allocoutbuf=1:params=help=1 module=gles cammodel=camb4c1080p fisheyenum=4 levels=1 dewarp=bowl scale=dualconst fm=default fmframes=120 fmstatus=fmfirst scopic=mono" soft-stitch.mp4
 
     3) Vulkan stitching test
+      c. Four inputs
+         $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitch:w=1920:h=640:fmt=nv12:allocoutbuf=1:params=help=1 module=vulkan cammodel=camb4c1080p fisheyenum=4 levels=1 dewarp=bowl scale=singleconst fm=default fmframes=120 fmstatus=fmfirst scopic=mono" soft-stitch.mp4
 
 ##### 1.6 OpenCL stitching test
 Private parameters:
@@ -121,8 +127,12 @@ Private parameters:
                   Range   : [0, 1]
                   Default : 0
 
-    1) Opencl stitching with one input:
+    1) One input
        $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitchcl:w=1920:h=960:fmt=nv12:params=help=1 res=1080p2cams dewarp=sphere scale=local fisheyenum=2 fisheyemap=1 fm=1" output.mp4
+
+    2) Four inputs
+       $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitchcl:w=1920:h=640:fmt=nv12:allocoutbuf=1:params=help=1 res=1080p4cams dewarp=bowl scale=local fisheyenum=4 fisheyemap=1 fm=1" soft-stitch.mp4
+
 
 ### 2. Test-surround-view
     Usage: test-surround-view --module MODULE --input input0.nv12 --input input1.nv12 --input input2.nv12 ...
