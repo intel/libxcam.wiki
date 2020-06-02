@@ -11,7 +11,7 @@
 * Limit OpenCV version to [3.0.0, 4.0.0)
 * Extend the functionality of capi module
   - support soft/GLES/Vulkan image stitching
-- implement new FFmpeg xcam video filter
+* implement new FFmpeg xcam video filter
 
 ## libxcam 1.3.0 release
 2019/09/11: release libxcam [version 1.3.0](https://github.com/intel/libxcam/releases/tag/release_1.3.0)
