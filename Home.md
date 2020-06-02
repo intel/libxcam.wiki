@@ -10,7 +10,7 @@ Features:
     - Advanced features.
        - 360-degree video stitching.
            - support ultra-high resolution (8K) video stitching.
-           - support 2/3/4 fish-eye camera (FoV >180 degree) video stitching.
+           - support 2/3/4 fish-eye cameras (FoV >180 degree) video stitching.
            - stitching image adopts equirectangular projection (ERP).
            - algorithms are optimized by AVX512 instruction, GLES and Vulkan.
            - stitching quality tuning supports OpenCV fisheye camera calibration parameters.
