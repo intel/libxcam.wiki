@@ -8,15 +8,18 @@ libXCam code is accepted by Google and merged into [AOSP](https://android.google
 Features:
   * Image processing features.
     - Advanced features.
-       - Automotive surround view(360) stitching (OpenCL/CPU/GLES/Vulkan).
+       - 360-degree video stitching.
+           - support ultra-high resolution (8K) video stream stitching.
+           - support 2/3/4-fisheye (>180 degree) video stream stitching.
+           - stitching image adopts equirectangular projection (ERP).
+           - algorithms are optimized by AVX512 instruction, GLES and Vulkan.
+           - stitching quality tuning supports OpenCV fisheye camera calibration parameters.
+       - Automotive surround view (360-degree) stitching (OpenCL/CPU/GLES/Vulkan).
            - support bowl view mode 3D-stitching by 4 video input.
            - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
            - enable 3D surround view scene rendering and manipulation (CPU/GLES/Vulkan).
            - quality and performance improved (OpenCL/CPU/GLES).
            - CPU version upstreamed into AOSP for automotive surround view.
-       - 360 video stitching (Equirectangular mode via OpenCL).
-           - support 2-fisheye (>180 degree) video stream stitching.
-           - performance and quality improved.
        - Digital video stabilization.
            - OpenCV feature-match homograph based video stabilization. 
            - gyroscope 3-DoF (orientation) based video stabilization.
