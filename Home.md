@@ -15,7 +15,7 @@ Features:
            - algorithms are optimized by AVX512 instruction, GLES and Vulkan.
            - stitching quality tuning supports OpenCV fisheye camera calibration parameters.
        - Automotive surround view (360-degree) stitching (OpenCL/CPU/GLES/Vulkan).
-           - support bowl view mode 3D-stitching by 4 video input.
+           - support bowl view mode 3D-stitching by 4 intput videos.
            - enable geometry remap for WFoV camera calibration(intrinsic and extrinsic data).
            - enable 3D surround view scene rendering and manipulation (CPU/GLES/Vulkan).
            - quality and performance improved (OpenCL/CPU/GLES).
