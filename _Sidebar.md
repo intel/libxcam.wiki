@@ -7,6 +7,7 @@
 <details>
   <summary>Releases</summary>
 
+  - [libxcam 1.4.0 release](Releases#libxcam-140-release)
   - [libxcam 1.3.0 release](Releases#libxcam-130-release)
   - [libxcam 1.2.2 release](Releases#libxcam-122-release)
   - [libxcam 1.2.1 release](Releases#libxcam-121-release)
