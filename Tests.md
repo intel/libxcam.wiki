@@ -77,7 +77,7 @@ Private parameters:
     fmstatus    : Running status of feature match
                   Range   : [fmfirst, halfway, wholeway]
                   Default : wholeway
-    help        : Printf usage
+    help        : Print usage
                   Range   : [0, 1]
                   Default : 0
 
@@ -133,7 +133,7 @@ Private parameters:
     seam        : Enable seam finder in blending area
                   Range   : [0, 1]
                   Default : 0
-    help        : Printf usage
+    help        : Print usage
                   Range   : [0, 1]
                   Default : 0
 
