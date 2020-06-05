@@ -21,7 +21,7 @@
     allocoutbuf : Whether or not to allocate output buffer
                   Range   : [0, 1]
                   Default : 1
-    params       : Private parameters for each handler. Usage: params=help=1 field0=value0 field1=value1 ...
+    params      : Private parameters for each handler. Usage: params=help=1 field0=value0 field1=value1 ...
 
 ##### 1.1 3D denoising test
 
