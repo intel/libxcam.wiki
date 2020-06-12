@@ -1,17 +1,18 @@
 ## libxcam 1.4.0 release
 2020/06/01: release libxcam [version 1.4.0](https://github.com/intel/libxcam/releases/tag/release_1.4.0)
-* 360 stitching supports processing YUV420p pixel format
-* 360 degree image stitching quality tuning
+* 360-degree video stitching supports processing YUV420p pixel format
+* 360-degree video stitching quality tuning
   - support json parse to apply OpenCV fisheye camera calibration parameters
-* 8K 360 degree image stitching performance improvement
+* 8K 360-degree video stitching performance improvement
   - optimized AVX pixel data loading instructions
-* Simplify configure.ac
-  - extract macros to m4 file
-* Remove Beignet dependence
-* Limit OpenCV version to [3.0.0, 4.0.0)
-* Extend the functionality of capi module
+* Implement new FFmpeg xcam video filter
+  - extend capis to expose video stitching functionality
   - support soft/GLES/Vulkan image stitching
-  - implement new FFmpeg xcam video filter
+* Misc
+  - simplify configure.ac
+  - extract macros to m4 file
+  - remove Beignet dependence
+  - limit OpenCV version to [3.0.0, 4.0.0)
 
 ## libxcam 1.3.0 release
 2019/09/11: release libxcam [version 1.3.0](https://github.com/intel/libxcam/releases/tag/release_1.3.0)
