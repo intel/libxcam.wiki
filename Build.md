@@ -1,5 +1,5 @@
 * **`Prerequisite`**
-  * install gcc/g++, automake, autoconf, libtool, gawk, pkg-config
+  * install build-essential, gcc/g++, automake, autoconf, libtool, gawk, pkg-config
   * Linux kernel > 3.10
   * install ocl-icd-dev, ocl-icd-opencl-dev, opencl-header(>=2.0)
   * If --enable-gst, need install libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev
