@@ -148,13 +148,14 @@ Private parameters:
 
 
 ### 2. Test-surround-view
-    Usage: test-surround-view --module MODULE --input input0.nv12 --input input1.nv12 --input input2.nv12 ...
+    Usage: test-surround-view --module MODULE --input input0.yuv --input input1.yuv --input input2.yuv ...
       --module            processing module, selected from: soft, gles, vulkan
                           read calibration files from exported path $FISHEYE_CONFIG_PATH
-      --input             input image(NV12)
-      --output            output image(NV12/MP4)
+      --input             input image(NV12/YUV420)
+      --output            output image(NV12/YUV420/MP4)
       --in-w              optional, input width, default: 1280
       --in-h              optional, input height, default: 800
+      --in-format         optional, input format, default: NV12
       --out-w             optional, output width, default: 1920
       --out-h             optional, output height, default: 640
       --topview-w         optional, output width, default: 1280
