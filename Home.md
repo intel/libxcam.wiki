@@ -66,5 +66,5 @@ Features:
 #### LibXCam IPU/GPU Dataflow Diagram
 ![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_dataflow_20160930.png)
 
-#### LibXCam Stitch processing flow
+#### LibXCam Stitch Processing Flow
 ![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_image_stitching.png)
