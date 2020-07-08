@@ -1,5 +1,5 @@
 ### 1. FFmpeg-xcam
- To enable compilation of **xcam** filter you need to configure FFmpeg with **--enable-libxcam**.
+ To enable compilation of **xcam** video filter you need to configure FFmpeg with **--enable-libxcam**.
 
  Common parameters:
 
