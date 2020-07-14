@@ -36,7 +36,7 @@
 
     $ ffmpeg -i input.mp4 -vf "xcam=name=defog:fmt=nv12" output.mp4
 
-##### 1.5 Soft, GLES and Vulkan stitching
+##### 1.5 CPU, GLES and Vulkan stitching
 For four inputs, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 ```
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
@@ -78,7 +78,7 @@ Private parameters:
                   Range   : [0, 1]
                   Default : 0
 
-    1) Soft stitching
+    1) CPU stitching
       a. One input
          $ ffmpeg -i input.mp4 -vf "xcam=inputs=1:name=stitch:w=1920:h=960:fmt=nv12:params=help=1 module=soft cammodel=cama2c1080p fisheyenum=2 levels=1 dewarp=sphere scale=dualconst fm=capi fmframes=120 fmstatus=fmfirst scopic=mono" output.mp4
       b. Three inputs
