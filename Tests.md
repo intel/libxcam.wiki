@@ -16,27 +16,11 @@
                   Range   : [auto, nv12, yuv420]
                   Default : nv12
     name        : Handler name
-                  Range   : [3dnr, waveletnr, fisheye, defog, dvs, stitch, stitchcl]
+                  Range   : [stitch, stitchcl, fisheye, 3dnr, waveletnr, dvs, defog]
                   Default : stitch
     params      : Private parameters for each handler. Usage: params=help=1 field0=value0 field1=value1 ...
 
-##### 1.1 3D denoising test
-
-    $ ffmpeg -i input.mp4 -vf "xcam=name=3dnr:fmt=nv12" output.mp4
-
-##### 1.2 Wavelet denoising test
-
-    $ ffmpeg -i input.mp4 -vf "xcam=name=waveletnr:fmt=nv12" output.mp4
-
-##### 1.3 Fisheye calibration test
-
-    $ ffmpeg -i input.mp4 -vf "xcam=name=fisheye:fmt=nv12" output.mp4
-
-##### 1.4 Fog removal test
-
-    $ ffmpeg -i input.mp4 -vf "xcam=name=defog:fmt=nv12" output.mp4
-
-##### 1.5 CPU, GLES and Vulkan stitching
+##### 1.1 CPU, GLES and Vulkan stitching
 For four inputs, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 ```
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
@@ -98,7 +82,7 @@ Private parameters:
       a. Four inputs
          $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -filter_complex "xcam=inputs=4:name=stitch:w=1920:h=640:fmt=nv12:params=help=1 module=vulkan cammodel=camb4c1080p fisheyenum=4 levels=1 dewarp=bowl scale=singleconst fm=default fmframes=120 fmstatus=fmfirst scopic=mono" soft-stitch.mp4
 
-##### 1.6 OpenCL stitching
+##### 1.2 OpenCL stitching
 For four inputs, the calibration files(intrinsic paramters and extrinsic parameters) should be stored in "**FISHEYE_CONFIG_PATH**" directory, and then export the path:
 ```
         export FISHEYE_CONFIG_PATH=/etc/xcam/calibration
@@ -142,6 +126,22 @@ Private parameters:
 
     3) Six inputs
        $ ffmpeg -i input0.mp4 -i input1.mp4 -i input2.mp4 -i input3.mp4 -i input4.mp4 -i input5.mp4 -filter_complex "xcam=inputs=6:name=stitchcl:w=7680:h=3840:fmt=nv12:params=help=1 res=8k6cams dewarp=sphere scale=local fisheyenum=6 fisheyemap=1 fm=1" output.mp4
+
+##### 1.3 Fisheye calibration test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=fisheye:fmt=nv12" output.mp4
+
+##### 1.4 3D denoising test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=3dnr:fmt=nv12" output.mp4
+
+##### 1.5 Wavelet denoising test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=waveletnr:fmt=nv12" output.mp4
+
+##### 1.6 Fog removal test
+
+    $ ffmpeg -i input.mp4 -vf "xcam=name=defog:fmt=nv12" output.mp4
 
 
 ### 2. Test-surround-view
