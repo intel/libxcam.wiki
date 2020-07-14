@@ -14,7 +14,7 @@
                   Default : 0
     fmt         : Pixel format
                   Range   : [auto, nv12, yuv420]
-                  Default : auto
+                  Default : nv12
     name        : Handler name
                   Range   : [3dnr, waveletnr, fisheye, defog, dvs, stitch, stitchcl]
                   Default : stitch
