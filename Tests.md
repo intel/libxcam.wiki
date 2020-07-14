@@ -13,7 +13,7 @@
                   Range   : [0 - INT_MAX]
                   Default : 0
     fmt         : Pixel format
-                  Range   : [auto, nv12, yuv420]
+                  Range   : [auto, nv12, yuv420], only CPU stitching supports yuv420
                   Default : nv12
     name        : Handler name
                   Range   : [stitch, stitchcl, fisheye, 3dnr, waveletnr, dvs, defog]
