@@ -67,5 +67,5 @@ Features:
 ![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_dataflow_20160930.png)
 
 #### LibXCam Stitch Processing Flow
-![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_2_cams.png)
-![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_3_cams.png)
+![3 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_3_cams.png)
+![2 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_2_cams.png)
