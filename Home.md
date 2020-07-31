@@ -46,6 +46,15 @@ Features:
      - `xcamfilter`; improve image quality by advanced features and smart analysis.
   * Enable ffmpeg-xcam modules and webRTC VR stitching (WIP)
 
+#### LibXCam Stitch Processing Flow
+  * 3 cameras input stitching
+![3 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_3_cams.png)
+
+
+  * 2 cameras input stitching
+![2 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_2_cams.png)
+
+
 #### GSoC (Google Summer of Code) sponsored students work
   * Enable [blind deblurring](https://github.com/01org/libxcam/issues/433) feature in libXCam [[GSoC 2017](https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/)]. 
 
@@ -65,11 +74,3 @@ Features:
 
 #### LibXCam IPU/GPU Dataflow Diagram
 ![xcam dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_dataflow_20160930.png)
-
-#### LibXCam Stitch Processing Flow
-  * 3 cameras input stitching
-![3 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_3_cams.png)
-
-
-  * 2 cameras input stitching
-![2 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_2_cams.png)
