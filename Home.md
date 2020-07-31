@@ -70,5 +70,6 @@ Features:
   * 3 cameras input stitching
 ![3 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_3_cams.png)
 
+
   * 2 cameras input stitching
 ![2 cameras input stitching dataflow](https://github.com/intel/libxcam/blob/master/doc/xcam_360_video_stitching_2_cams.png)
