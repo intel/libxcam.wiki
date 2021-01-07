@@ -1,3 +1,7 @@
+## libxcam 1.5.0 release
+2020/12/24: release libxcam [version 1.5.0](https://github.com/intel/libxcam/releases/tag/release_1.5.0)
+* 360 stitching GLES pipeline supports processing YUV420p pixel format
+
 ## libxcam 1.4.0 release
 2020/06/01: release libxcam [version 1.4.0](https://github.com/intel/libxcam/releases/tag/release_1.4.0)
 * 360-degree video stitching supports processing YUV420p pixel format
