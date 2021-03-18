@@ -9,7 +9,7 @@
   * If --enable-render, need compile [OpenSceneGraph](https://github.com/openscenegraph/OpenSceneGraph) library with configure option "-DOSG_WINDOWING_SYSTEM=X11"
   * If --enable-gles, need to install [Mesa3D](https://www.mesa3d.org) library
   * If --enable-vulkan, need to install [Mesa3D](https://www.mesa3d.org) library
-  * If --enable-dnn, clone source code [OpenVino](https://github.com/openvinotoolkit/openvino.git), compile [inference-engine](https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md#build-on-linux-systems) library, set compile environment variables export OPENVINO_IE_INC_PATH="openvino_root/inference-engine" and export OPENVINO_IE_LIBS_PATH="openvino_root/bin/intel64/Release/lib"
+  * If --enable-dnn, clone source code [OpenVino](https://github.com/openvinotoolkit/openvino.git), compile [inference-engine](https://github.com/openvinotoolkit/openvino/wiki/BuildingForLinux) library, set compile environment variables export OPENVINO_IE_INC_PATH="openvino_root/inference-engine" and export OPENVINO_IE_LIBS_PATH="openvino_root/bin/intel64/Release/lib"
   * If --enable-avx512, the processors shoud support [AVX-512](https://www.intel.com/content/www/us/en/architecture-and-technology/avx-512-overview.html)
 
 * **`$ ./autogen.sh [options]`**
