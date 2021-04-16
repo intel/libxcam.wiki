@@ -57,7 +57,7 @@ Features:
 
 #### GSoC (Google Summer of Code) sponsored students work
   * Enable [blind deblurring](https://github.com/01org/libxcam/issues/433) feature in libXCam [[GSoC 2017](https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/)].
-  * Enable [Super Resolution image from low resolution image](https://github.com/intel/libxcam/tree/gsoc-sr) feature in libXCam [[GSoC 2019](https://summerofcode.withgoogle.com/archive/2019/projects/6138831282110464/)].
+  * Enable [Super Resolution image from low resolution image](https://github.com/intel/libxcam/pull/665) feature in libXCam [[GSoC 2019](https://summerofcode.withgoogle.com/archive/2019/projects/6138831282110464/)].
 
 #### Mailing List
   * To register libxcam public maillist, please go to [registration](https://lists.01.org/mailman/listinfo/libxcam) page<BR>
