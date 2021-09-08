@@ -58,7 +58,7 @@ Features:
 #### GSoC (Google Summer of Code) sponsored students work
   * Enable [blind deblurring](https://github.com/01org/libxcam/issues/433) feature in libXCam [[GSoC 2017](https://summerofcode.withgoogle.com/archive/2017/projects/6440371911393280/)].
   * Enable [Super Resolution image from low resolution image](https://github.com/intel/libxcam/pull/665) feature in libXCam [[GSoC 2019](https://summerofcode.withgoogle.com/archive/2019/projects/6138831282110464/)].
-
+  * Enable [Equirectangular Projection (ERP) and Cubemap Projection (CMP) conversion](https://github.com/intel/libxcam/pull/778) feature in libXCam [[GSoC 2021](https://summerofcode.withgoogle.com/projects/#4637812755791872)].
 #### Mailing List
   * To register libxcam public maillist, please go to [registration](https://lists.01.org/mailman/listinfo/libxcam) page<BR>
   * To post a message to all the list members, please send email to libxcam@lists.01.org.
